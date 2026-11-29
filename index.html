@@ -1052,6 +1052,15 @@ html.hc #hubnav{background:#07050d;border-top-color:#9d93cf}
 .st-guerra{color:#ff8a96!important}.st-alianca{color:#7ee2a0!important}.st-paz{color:#9fd3ff!important}.st-tregua{color:#ffd28a!important}.st-rendida{color:#c9c2db!important}
 .dip45 .opb span{font-size:12.5px;color:var(--mute)}
 .chipb.warnb{border-color:#ff8a9655;color:#ffb3bc}
+/* ===== Atualização 46: aba Pessoas ===== */
+.psnow{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.psn{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:84px;padding:10px 8px;border-radius:14px;border:1px solid color-mix(in srgb,var(--c) 45%,var(--line));background:var(--ink2);color:var(--paper);font:inherit;cursor:pointer}
+.psn b{font-size:13.5px}.psn em{font-style:normal;font-size:11.5px;color:var(--mute)}
+.pslist{display:flex;flex-direction:column;gap:8px}
+.psrow{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:8px 10px;border-radius:14px;border:1px solid var(--line);border-left:3px solid var(--c);background:var(--ink2)}
+.psmain{display:flex;gap:10px;align-items:center;background:none;border:0;color:var(--paper);font:inherit;text-align:left;padding:0;cursor:pointer;min-width:0}
+.psm{display:flex;flex-direction:column;gap:2px;min-width:0}.psm b{font-size:15px}.psm small{font-size:11px;color:var(--mute);font-weight:400}
+.psrow .hts svg{width:13px;height:13px}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -9409,7 +9418,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 45 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 46 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -12095,7 +12104,6 @@ hzMark=function(){
         var t=(x.textContent||"").trim(),z="lugar";
         if((x.classList&&x.classList.contains("mapwrap"))||x.id==="plSheet"||/^Toque num lugar/.test(t)||(x.tagName==="DETAILS"&&/^Como viajar/.test(t)))z="mapa";
         else if(x.classList&&x.classList.contains("sec"))z="lugar mapa";
-        else if(x.tagName==="DETAILS"&&/^Pessoas aqui agora/.test(t)){pc.appendChild(x);x.setAttribute("data-hz","pess");return}
         x.setAttribute("data-hz",z);
       });
       return;
@@ -12164,10 +12172,23 @@ function bindR(el){
 }
 /* ---------- cartão Pessoas ---------- */
 function pessRender(el){
-  if(!el.querySelector(".pshead"))el.insertAdjacentHTML("afterbegin",'<div class="pshead"><div class="sec" style="margin:0">Pessoas</div><button class="btn small" id="psRel">Relacionamentos</button></div>');
-  var b=el.querySelector("#psRel");if(b)b.onclick=function(){RLUI.sel=null;openMenu("Romance")};
-  var dr=el.querySelector("details");if(!dr&&!el.querySelector(".psnone"))el.insertAdjacentHTML("beforeend",'<p class="fine psnone" style="margin:6px 0 0">Ninguém por aqui agora. Veja na agenda de cada pessoa onde ela costuma estar.</p>');
-  if(dr&&el.querySelector(".psnone"))el.querySelector(".psnone").remove();
+  var free=S&&S.mode==="free";if(!free){el.innerHTML="";return}
+  var t=Math.min(S.t,2),here=L().loc,ids=REL_ORDER.concat(FR_ORDER).filter(function(id){var C=REL_C[id];return C&&charOk(id)&&arcReach()>=C.arc});
+  var at=function(id){try{return placeOf(id,S.day,t)}catch(e){return null}};
+  var now=ids.filter(function(id){return at(id)===here});
+  var h='<div class="pshead"><div class="sec" style="margin:0">Pessoas</div><button class="btn small" id="psRel">Relacionamentos</button></div>';
+  h+='<p class="sec" style="margin:4px 0 6px">Aqui com você</p>'+(now.length?'<div class="psnow">'+now.map(function(id){var C=REL_C[id],c=relOf(id);return '<button class="psn" data-pm="'+id+'" style="--c:'+C.c+'"><span class="rpic">'+esc(C.n.charAt(0))+'</span><b>'+esc(C.n)+'</b><em>'+(c.last===S.day?"já conversou":"conversar")+'</em></button>'}).join("")+'</div>':'<p class="fine" style="margin:0 0 6px">Ninguém por aqui agora. Veja abaixo onde cada pessoa está.</p>');
+  h+='<p class="sec" style="margin:10px 0 6px">Todos</p><div class="pslist">';
+  ids.sort(function(a,b){var ha=at(a)===here,hb=at(b)===here;if(ha!==hb)return ha?-1:1;return relOf(b).rp-relOf(a).rp}).forEach(function(id){
+    var C=REL_C[id],c=relOf(id),pl=at(id),P=pl&&PLBY[pl],isHere=pl===here,go=P&&!isHere&&P.arc<=arcReach()&&!placeOcc(pl);
+    h+='<div class="psrow" style="--c:'+C.c+'"><button class="psmain" data-pp="'+id+'"><span class="rpic">'+esc(C.n.charAt(0))+'</span><span class="psm"><b>'+esc(C.n)+(C.fr?' <small>amizade</small>':'')+'</b>'+heartsHTML(id)+'<span class="fine" style="margin:0">'+(isHere?"Aqui com você":P?"Agora: "+esc(P.s||P.n):"Em casa, descansando")+(c.last===S.day?" · já conversaram hoje":"")+'</span></span></button>'+
+      (isHere?'<button class="btn small primary" data-pm="'+id+'">Conversar</button>':go?'<button class="btn small" data-pgo="'+pl+'">Ir · '+esc(tShort(travelH(here,pl))||"")+'</button>':'')+'</div>';
+  });
+  h+='</div>';el.innerHTML=h;
+  $("#psRel").onclick=function(){RLUI.sel=null;openMenu("Romance")};
+  el.querySelectorAll("[data-pm]").forEach(function(b){b.onclick=function(e){e.stopPropagation();personMenu(b.getAttribute("data-pm"))}});
+  el.querySelectorAll("[data-pp]").forEach(function(b){b.onclick=function(){RLUI.sel=b.getAttribute("data-pp");openMenu("Romance")}});
+  el.querySelectorAll("[data-pgo]").forEach(function(b){b.onclick=function(e){e.stopPropagation();goPlace(b.getAttribute("data-pgo"))}});
 }
 /* rivais andam a cada dia */
 var _rh44=renderHub;

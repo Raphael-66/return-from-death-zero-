@@ -323,3 +323,9 @@ Pedido do dono: a guerra do fim estava confusa porque ninguém estava no trono. 
 - Saves que já estavam em guerra levam o dono de cada território para as cidades.
 - **Correção da 44**: as abas Mapa e Atividades mostravam tudo, porque a classe da aba era apagada logo depois de aplicada.
 - Testes: `tests/v45_guerra2.js`; `tests/v25_guerra.js` ficou só com os campos da Seleção.
+
+## Atualização 46 — relacionamentos de volta à mão
+O dono notou que, depois da 44, as ações de relacionamento tinham sumido do hub.
+- A gaveta "Pessoas aqui agora" voltou para Aqui › Lugar, como antes (a 44 tinha mudado ela para a aba Pessoas).
+- A aba **Pessoas** virou uma página própria (`pessRender`): quem está aqui com você (toque para conversar e fazer as ações), e a lista de todo mundo já conhecido com corações, onde a pessoa está agora, botão "Conversar" quando ela está no mesmo lugar e "Ir" para viajar até ela. Tocar no nome abre o perfil em Relacionamentos.
+- Teste: `tests/v46_pessoas.js`.
