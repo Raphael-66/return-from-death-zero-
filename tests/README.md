@@ -26,6 +26,7 @@ node tests/harness.js tests/trip.js   # viagens em horas e noite na estrada
 node tests/harness.js tests/v40_hub_guia.js   # barra do Modo Livre, guia da primeira vez, alto contraste
 node tests/harness.js tests/v41_selecao.js   # quartel do campo: missões, doações, tarefa do dia
 node tests/harness.js tests/v42_chefes_desafio.js   # falas dos chefes e Modo Desafio
+node tests/harness.js tests/v43_estrada_mercado.js   # notícias do mercado e encontros na estrada
 ```
 
 Saída esperada no fim: `no page errors`. Linhas `FAIL` indicam passo de teste quebrado.

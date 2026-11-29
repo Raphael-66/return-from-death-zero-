@@ -1006,6 +1006,10 @@ html.hc #hubnav{background:#07050d;border-top-color:#9d93cf}
 @keyframes say42{from{opacity:0;transform:translateY(4px)}}
 .destag{color:#ffb38a;font-weight:700}
 #bDes{border-color:#ff9a6a55}
+/* ===== Atualização 43: mercado e estrada ===== */
+.mev43{display:flex;flex-direction:column;gap:4px;border:1px solid #6a5a2a;background:rgba(217,178,111,.08);border-radius:12px;padding:9px 12px}
+.mev43 b{font-size:13.5px;color:#e8c98a}.mev43 span{font-size:13.5px;line-height:1.4;color:#efe7d6}.mev43 em{font-style:normal;color:var(--mute);font-size:12px}
+.mevtag{color:#e8c98a;font-weight:600}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -9363,7 +9367,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 42 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 43 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -11714,6 +11718,110 @@ titlePolish=function(){_tp42();try{var b=$("#bDes");if(!desOk()){if(b)b.hidden=t
   if(!b){var rgn=$("#bRGn");b=document.createElement("button");b.id="bDes";b.className="btn small";b.type="button";b.onclick=desMenu;if(rgn&&rgn.parentNode)rgn.parentNode.appendChild(b)}
   var r=desSave();b.hidden=false;b.textContent=r&&r.rg?"Modo Desafio · Arco "+Math.min(r.rg.arc,8):"Modo Desafio · sem bônus por morte";
 }catch(e){}};
+
+
+/* ===== Atualização 43: encontros na estrada e notícias do mercado ===== */
+
+/* ---------- 1. Notícias do mercado: escassez, safra farta, feira e caravana roubada ---------- */
+function MEV(){var m=PF.mev||(PF.mev={day:-1,list:[]});if(!m.list)m.list=[];return m}
+var MEVT={
+ esc:{f:1.45,days:3,t:function(e){return "Falta "+TGBY[e.g].n.toLowerCase()+" em "+PLBY[e.c].n+". Quem tiver, vende caro."}},
+ far:{f:0.7,days:2,t:function(e){return PLBY[e.c].n+" produziu "+TGBY[e.g].n.toLowerCase()+" demais. Está barato lá."}},
+ fei:{f:0.88,days:1,t:function(e){return "Dia de feira em "+PLBY[e.c].n+": tudo mais barato hoje."}},
+ rou:{f:1.25,days:2,t:function(e){return "Uma caravana de "+TGBY[e.g].n.toLowerCase()+" foi roubada. O preço subiu em todo lugar."}}
+};
+function mevActive(){var m=MEV();m.list=m.list.filter(function(e){return e.end>=S.day&&TGBY[e.g||"ferro"]&&(!e.c||PLBY[e.c])});return m.list}
+function mevAdd(k,g,c){var e={k:k,g:g||null,c:c||null,end:S.day+MEVT[k].days-1};MEV().list.push(e);pfSave();return e}
+function mevRoll(){
+  if(!S||S.mode!=="free")return;var m=MEV();if(m.day===S.day)return;m.day=S.day;
+  var act=mevActive(),cities=TCITY.filter(function(c){return tradeOk(c)});if(!cities.length){pfSave();return}
+  if(act.length<2&&Math.random()<0.55){
+    var k=rnd(["esc","esc","far","fei","rou"]),g=rnd(tgReach()),c;
+    if(k==="far"){c=g.mk.filter(function(x){return cities.indexOf(x)>=0})[0];if(!c){k="esc"}}
+    if(k!=="far")c=rnd(cities);
+    if(k==="rou")c=null;if(k==="fei")g=null;
+    mevAdd(k,g?g.id:null,c);
+  }
+  pfSave();
+}
+function mevF(gid,city){var f=1;mevActive().forEach(function(e){
+  if(e.k==="fei"&&e.c===city)f*=MEVT.fei.f;
+  else if(e.k==="rou"&&e.g===gid)f*=MEVT.rou.f;
+  else if((e.k==="esc"||e.k==="far")&&e.g===gid&&e.c===city)f*=MEVT[e.k].f});return f}
+var _po43=priceOf;
+priceOf=function(gid,city){var p=_po43(gid,city);try{if(S&&S.mode==="free")p*=mevF(gid,city)}catch(e){}return p};
+function mevHTML(){var a=mevActive();if(!a.length)return "";return '<div class="mev43"><b>Notícias do mercado</b>'+a.map(function(e){return '<span>'+esc(MEVT[e.k].t(e))+(e.end>S.day?' <em>até '+esc(calShort?calShort(e.end):"dia "+e.end)+'</em>':' <em>só hoje</em>')+'</span>'}).join("")+'</div>'}
+var _tm43=tradeMenu;
+tradeMenu=function(){_tm43();try{var f=$("#overlay .fine");if(f&&!$("#overlay .mev43"))f.insertAdjacentHTML("afterend",mevHTML())}catch(e){}};
+var _rh43=renderHub;
+renderHub=function(){try{mevRoll()}catch(e){}_rh43();try{
+  if(!S||S.mode!=="free")return;var b=$('#hub [data-ac="trade"] span');if(!b)return;var here=L().loc,hit=mevActive().filter(function(e){return e.c===here||e.k==="rou"})[0];
+  if(hit)b.insertAdjacentHTML("beforeend",' · <b class="mevtag">'+(hit.k==="fei"?"feira hoje":hit.k==="esc"?"escassez aqui":hit.k==="far"?"safra farta":"caravana roubada")+'</b>');
+}catch(e){}};
+/* Mundo › Mercado: as notícias em qualquer lugar */
+WSEC.push({id:"mev",n:"Mercado",render:function(b){
+  if(!S||S.mode!=="free"){b.innerHTML="";return}mevRoll();var a=mevActive();
+  b.innerHTML='<p class="fine" style="margin:0 0 8px">O que está acontecendo nos mercados do reino. Use para decidir onde comprar e onde vender.</p>'+
+   (a.length?a.map(function(e){return '<div class="item"><div><b>'+({esc:"Escassez",far:"Safra farta",fei:"Feira",rou:"Caravana roubada"}[e.k])+'</b><span>'+esc(MEVT[e.k].t(e))+' '+(e.end>S.day?"Até "+(calShort?calShort(e.end):"dia "+e.end)+".":"Só hoje.")+'</span></div></div>'}).join(""):'<div class="item"><div><b>Tudo calmo</b><span>Nenhuma notícia hoje. Os preços seguem o normal.</span></div></div>');
+}});
+
+/* ---------- 2. Encontros na estrada ---------- */
+function tgReach(){var r=TG.filter(function(g){return g.mk.some(function(c){try{return tradeOk(c)}catch(e){return false}})});return r.length?r:TG}
+function cargoRoom(){try{return Math.max(0,cargoCap()-cargoN())}catch(e){return 0}}
+function addCargo(gid,n){var t=TRD(),k=Math.min(n,cargoRoom());if(k<=0)return 0;var p=Math.round(priceOf(gid,L().loc)*0.5);t.cost[gid]=((t.cost[gid]||0)*(t.cargo[gid]||0)+p*k)/((t.cargo[gid]||0)+k);t.cargo[gid]=(t.cargo[gid]||0)+k;pfSave();return k}
+var ROAD=[
+ {id:"atolada",t:"Carroça atolada",x:"Um mercador empurra uma carroça presa na lama e já está sem fôlego.",ok:function(){return true},
+  ch:[{l:"Ajudar a empurrar · 1h",run:function(){advanceTime(1);var g=rnd(tgReach()),k=addCargo(g.id,2),e=applyLF({rep:3,san:-1,xp:8});return ["Com um último empurrão, a roda sai da lama. O mercador ri, aliviado, e insiste em pagar"+(k?" com um pouco da carga.":" com um aperto de mão, já que sua carroça está cheia."),e+(k?" · "+TGBY[g.id].n+" ×"+k+" na carroça":"")]}},
+      {l:"Seguir viagem",run:function(){return ["Você deseja boa sorte e segue. Atrás, ainda dá para ouvir o mercador xingando a lama.",""]}}]},
+ {id:"ferido",t:"Viajante ferido",x:"Um rapaz está sentado na beira da estrada, com o tornozelo inchado.",ok:function(){return true},
+  ch:[{l:"Cuidar dele · 1h",run:function(){advanceTime(1);var e=applyLF({rep:4,xp:12,san:2});return ["Você improvisa uma tala e o ajuda a chegar até a próxima carroça. Ele promete contar para todo mundo.",e]}},
+      {l:"Indicar o caminho",run:function(){var e=applyLF({rep:1});return ["Você mostra onde fica a vila mais próxima. Ele agradece e manca até lá.",e]}}]},
+ {id:"pedagio",t:"Pedágio de mentira",x:"Três sujeitos com porretes atravessam uma tora na estrada. 'Pedágio', diz o mais alto.",ok:function(){return true},
+  ch:[{l:"Pagar e passar",cost:function(){return Math.round(25*arcMul())},run:function(){var c=Math.round(25*arcMul()),e=applyLF({c:-c});return ["Eles contam as moedas devagar, rindo. Pelo menos ninguém se machucou.",e]}},
+      {l:"Recusar e lutar",run:function(){return ["fight"]}}]},
+ {id:"bardo",t:"Bardo da estrada",x:"Sentado numa pedra, um bardo afina o alaúde e sorri para você.",ok:function(){return true},
+  ch:[{l:"Ouvir uma música · ¤ 10",cost:function(){return 10},run:function(){var e=applyLF({c:-10,san:8});return ["É uma canção sobre alguém que tenta de novo, e de novo. Por algum motivo, você sente o peito mais leve.",e]}},
+      {l:"Só acenar",run:function(){var e=applyLF({san:2});return ["Ele toca alguns acordes alegres enquanto você passa.",e]}}]},
+ {id:"atalho",t:"Atalho pela mata",x:"Uma trilha estreita sai da estrada. Parece encurtar caminho. Ou não.",ok:function(){return true},
+  ch:[{l:"Arriscar o atalho",run:function(){if(Math.random()<0.6){var id=(LP.floresta||LP.casa)[Math.random()<0.25?1:0];gotGood(id,1);var e=applyLF({xp:6});return ["A trilha é bonita e cheia de coisas úteis pelo chão.",e+" · "+GOODS[id].n]}advanceTime(1);var e2=applyLF({san:-3});return ["Você se perde entre as árvores e leva uma hora para achar a estrada de novo.",e2+" · Tempo +1h"]}},
+      {l:"Ficar na estrada",run:function(){return ["Melhor não inventar. A estrada pode ser longa, mas é conhecida.",""]}}]},
+ {id:"saque",t:"Caravana saqueada",x:"Restos de uma caravana estão espalhados pela estrada. Ninguém à vista.",ok:function(){return true},
+  ch:[{l:"Avisar a guarda",run:function(){var g=rnd(tgReach());mevAdd("rou",g.id,null);var e=applyLF({rep:4,xp:8});return ["A guarda agradece o aviso. Na cidade, a notícia corre: a carga era de "+g.n.toLowerCase()+", e o preço vai subir.",e]}},
+      {l:"Recolher o que sobrou",run:function(){var g=rnd(tgReach()),k=addCargo(g.id,1+Math.floor(Math.random()*2)),e=applyLF({rep:-2});return [k?"Você junta o que dá para salvar. Não é bonito, mas ninguém vai voltar para buscar.":"Sua carroça está cheia. Você deixa tudo onde estava.",e+(k?" · "+g.n+" ×"+k+" na carroça":"")]}}]},
+ {id:"ambulante",t:"Mercador ambulante",x:"Um mercador com uma mula carregada oferece um lote com desconto.",ok:function(){return cargoRoom()>0},
+  ch:[{l:"Comprar o lote",lot:1,run:function(o){var g=TGBY[o.g],p=o.p;if(S.coin<p*o.n)return ["Você conta as moedas e não fecha a conta. Fica para a próxima.",""];var k=Math.min(o.n,cargoRoom());S.coin-=p*k;var t=TRD();t.cost[o.g]=((t.cost[o.g]||0)*(t.cargo[o.g]||0)+p*k)/((t.cargo[o.g]||0)+k);t.cargo[o.g]=(t.cargo[o.g]||0)+k;pfSave();save();return ["Negócio fechado. Ele jura que é a melhor mercadoria da região.","¤ −"+p*k+" · "+g.n+" ×"+k+" na carroça"]}},
+      {l:"Agradecer e seguir",run:function(){return ["Ele dá de ombros e puxa a mula para o próximo viajante.",""]}}]},
+ {id:"campo",t:"Apoiadores na estrada",x:"",ok:function(){try{return campOk()&&!!CP().id}catch(e){return false}},
+  ch:[{l:"Conversar com eles · 1h",run:function(){advanceTime(1);campAdd(3);var e=applyLF({xp:6});return ["Vocês trocam histórias sobre a campanha. Eles prometem espalhar o seu nome.","Influência +3"+(e?" · "+e:"")]}},
+      {l:"Cumprimentar e seguir",run:function(){campAdd(1);return ["Um aceno já é o bastante para animar o grupo.","Influência +1"]}}]}
+];
+function roadOk(){var r=L().road||(L().road={day:-1,n:0});if(r.day!==S.day){r.day=S.day;r.n=0}return r.n<2}
+function roadEvent(to){
+  var pool=ROAD.filter(function(e){return e.ok()});if(!pool.length)return;var ev=rnd(pool),r=L().road;r.n++;pfSave();
+  var x=ev.x,lot=null;
+  if(ev.id==="campo")x="Um grupo com as cores do "+CAMP[CP().id].n+" descansa à sombra de uma árvore e acena para você.";
+  if(ev.id==="ambulante"){var g=rnd(tgReach());lot={g:g.id,n:3,p:Math.max(1,Math.round(priceOf(g.id,to)*0.7))};x+=" Hoje: "+g.n.toLowerCase()+", 3 por ¤ "+lot.p+" cada.";}
+  var h='<p class="sec" style="margin:0">Estrada · a caminho de '+esc(PLBY[to].n)+'</p><h2 style="margin:0">'+esc(ev.t)+'</h2><p style="margin:0;font-size:17px;line-height:1.55">'+esc(x)+'</p>';
+  ev.ch.forEach(function(c,i){var cost=c.cost?c.cost():0,lc=c.lot&&lot?lot.p*lot.n:0,dis=(cost&&S.coin<cost)||(lc&&S.coin<lot.p);h+='<button class="btn'+(i===0?" primary":"")+'" data-rd="'+i+'"'+(dis?" disabled":"")+'>'+esc(c.l)+(c.lot&&lot?" · ¤ "+lc:"")+'</button>'});
+  var o=ovl(h);
+  o.querySelectorAll("[data-rd]").forEach(function(b){b.onclick=function(){
+    var c=ev.ch[+b.getAttribute("data-rd")],res=c.run(lot);
+    if(res[0]==="fight"){o.hidden=true;startHunt({enemy:"Salteadores do pedágio",arch:"bruto",lv:refLv()},1);return}
+    dj("vida","Na estrada para "+PLBY[to].n+": "+ev.t.toLowerCase()+".");save();uaOv("Estrada",ev.t,res[0],res[1]);
+  }});
+}
+var _gp43=goPlace;
+goPlace=function(id){
+  var l0=S&&L().loc,h0=S&&S.h,t0=S&&!!L().trip;var r=_gp43.apply(this,arguments);
+  try{
+    if(S&&S.mode==="free"&&L().loc===id&&id!==l0&&!L().trip&&!t0&&S.h-h0>=1&&S.h<21&&roadOk()&&Math.random()<0.25&&!(PLBY[id]&&PLBY[id].dg))
+      setTimeout(function(){if($("#overlay").hidden&&!B&&$("#hub")&&!$("#hub").hidden)roadEvent(id)},90);
+  }catch(e){}
+  return r;
+};
+ACH.estrada=["Gente da estrada","Viva 10 encontros na estrada."];
+var _uo43=uaOv;
+uaOv=function(tag,title,txt,eff,next){if(tag==="Estrada"){var c=PF.roadN=(PF.roadN||0)+1;if(c>=10)unlock("estrada");pfSave()}return _uo43(tag,title,txt,eff,next)};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */
