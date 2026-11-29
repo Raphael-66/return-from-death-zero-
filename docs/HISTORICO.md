@@ -278,3 +278,12 @@ O dono notou (em vídeo) que dava para comprar e vender a mesma mercadoria no me
 - **Guia da primeira vez** (`TUT`, `tutShow`, camada `#tut`): 2 ou 3 telas curtas por sistema (Modo Livre, barra, Retornos, batalha, pesca, negócios, comércio, masmorra, grupo, relacionamentos, correio, guerra). Usa o mesmo registro das dicas antigas (`META.tips`): quem já viu a dica de um sistema não vê o guia de novo. Ajustes ganhou a seção "Guia" para rever qualquer um e a chave dos guias.
 - **Alto contraste** (`SET.hc`, `html.hc`): textos mais claros, fundos mais escuros, bordas mais fortes, botões desativados tracejados e foco branco bem visível.
 - Testes: `tests/v40_hub_guia.js`; `tests/v28_zoom.js` abre a aba Mapa antes de dar zoom.
+
+## Atualização 41 — apoio à Seleção Real: missões e doações
+Ideia do dono: usar o apoio à Seleção Real para criar uma lista de missões e doações de itens, porque a história é sobre isso também.
+- **Quartel do campo** (`campHQ`, ação `camphq` na sede do campo e no Salão da Capital), com três abas: Missões, Doações e Tarefa do dia (a tarefa antiga, que continua só na sede).
+- **Missões** (`MKIND`, `mBoard`, `PF.camp.mb`): três por vez, com título próprio de cada campo. Tipos: vencer lutas, explorar, pescar, lucrar no comércio e visitar um lugar. Contadores em `PF.camp.cnt` (`endBattle`, `fResult`, `explore`). Recompensa: influência, moedas e XP. Receber no quartel ou em Mundo › Seleção. A vaga volta no dia seguinte. Conquista "Voz da campanha" (10 missões).
+- **Doações** (`DON`, `donGive`, `PF.camp.don`): 4 pacotes por campo (20 no total), em ordem, como os pacotes do Stardew. Cada espaço pede um tipo: item exato, um entre vários, espólios de uma raridade, peixes, mercadorias da carroça ou moedas. Doar só na sede ou no Salão. Recompensas crescentes (`DRW`). Conquistas: primeiro pacote, os quatro de um campo, os vinte.
+- Perfeição ganhou a categoria "Pacotes da Seleção" (20).
+- Guia novo: "Seleção Real".
+- Teste: `tests/v41_selecao.js`.

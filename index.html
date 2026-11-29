@@ -980,6 +980,23 @@ html.hc .btn[disabled],html.hc .act[disabled]{opacity:.55;border-style:dashed!im
 html.hc .fine,html.hc .item span{font-size:max(13.5px,1em)}
 html.hc :focus-visible{outline:3px solid #fff!important;outline-offset:2px}
 html.hc #hubnav{background:#07050d;border-top-color:#9d93cf}
+/* ===== Atualização 41: quartel do campo ===== */
+.inf41{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--ink2)}
+.inf41 b{display:block}.inf41 span{font-size:13px;color:var(--mute)}
+.inf41 i{position:absolute;left:0;bottom:0;height:3px;background:var(--c)}
+.seg41{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.2)}
+.seg41 button{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:9px 4px;border-radius:9px;cursor:pointer}
+.seg41 button[aria-selected="true"]{background:var(--ink3);color:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.bar41{height:5px;border-radius:3px;background:rgba(255,255,255,.07);margin:6px 0 4px;overflow:hidden}
+.bar41 i{display:block;height:100%;background:var(--cristal);border-radius:3px}
+.ms41.wait{opacity:.6}
+.don41{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--ink2);display:flex;flex-direction:column;gap:8px}
+.don41 .dh b{display:block;font-size:15.5px}.don41 .dh span{font-size:13px;color:var(--mute)}
+.don41.done{opacity:.75}.don41.done .dh b::after{content:" ✓";color:var(--cristal)}
+.don41.lock{opacity:.5}
+.don41 .ds{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)}
+.don41 .ds b{display:block;font-size:14px}.don41 .ds span{font-size:12.5px;color:var(--mute)}
+.ok41{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#062625;background:var(--goldgrad);font-weight:700}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -9337,7 +9354,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 40 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 41 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -11372,6 +11389,221 @@ paneSet=function(p){
     $("#tutTg").onclick=function(e){e.stopPropagation();SET.tips=!tipsOn();gset("rpm_set",SET);sfx("ok");paneSet(p)};
   }catch(e){if(window.console)console.error(e)}
 };
+
+
+/* ===== Atualização 41: apoio à Seleção Real — missões e doações =====
+   A história do Arco 3 em diante é sobre ganhar apoio para uma candidata. Agora o campo que
+   você apoia tem um quadro de missões e pacotes de doação (como os pacotes do Stardew). */
+function CP41(){var c=CP();if(!c.don)c.don={};if(!c.cnt)c.cnt={win:0,fish:0,exp:0};if(!c.mb)c.mb={camp:null,sl:[]};return c}
+/* ---------- contadores para as missões ---------- */
+var _eb41=endBattle;
+endBattle=function(win){var was=B&&B.done;_eb41(win);try{if(!was&&win&&S&&S.mode==="free"&&campOk())CP41().cnt.win++}catch(e){}};
+var _fr41=fResult;
+fResult=function(f){_fr41(f);try{if(f&&!f.junk&&S&&S.mode==="free"&&campOk())CP41().cnt.fish++}catch(e){}};
+var _ex41=explore;
+explore=function(){var h0=S&&S.h;var r=_ex41.apply(this,arguments);try{if(S&&S.mode==="free"&&campOk()&&S.h!==h0)CP41().cnt.exp++}catch(e){}return r};
+
+/* ---------- quadro de missões ---------- */
+var MKIND={
+ win:{n:[2,3,4,5,6],d:"Vença {n} lutas.",t:{emilia:"Proteger as estradas de Irlam",crusch:"Treinar com a guarda de Karsten",priscilla:"Mostrar quem manda",anastasia:"Escoltar uma caravana da Companhia",felt:"Acertar contas pelo Bairro Pobre"}},
+ exp:{n:[2,3,3,4,5],d:"Explore os arredores {n} vezes.",t:{emilia:"Procurar apoio pelas trilhas",crusch:"Patrulhar as fronteiras",priscilla:"Achar um presente à altura",anastasia:"Mapear mercados novos",felt:"Revirar a cidade atrás de pistas"}},
+ fish:{n:[2,3,4,5,6],d:"Pesque {n} peixes.",t:{emilia:"Peixe para a cozinha da mansão",crusch:"Abastecer o quartel",priscilla:"Um banquete para o sol",anastasia:"Estoque para a feira",felt:"Comida para a garotada"}},
+ trade:{n:[150,250,400,600,900],d:"Lucre ¤ {n} no comércio entre cidades.",t:{emilia:"Arrecadar fundos honestos",crusch:"Pagar o soldo da guarda",priscilla:"Um tributo digno",anastasia:"Lucro para a Companhia",felt:"Caixinha da virada"}},
+ visit:{n:[1,1,1,1,1],d:"Vá até {p}.",t:{emilia:"Levar uma carta de Emilia até {p}",crusch:"Entregar o selo de Crusch em {p}",priscilla:"Anunciar Priscilla em {p}",anastasia:"Fechar um acordo em {p}",felt:"Espalhar a palavra em {p}"}}
+};
+var MFLAV=["O pessoal do campo comemora. Cada pedaço de apoio conta.","Seu nome começa a circular entre os apoiadores. Com respeito.","Não é heroico, mas é assim que se chega a um trono: uma tarefa de cada vez.","Um velho apoiador aperta sua mão e diz que fazia tempo que não via alguém tão dedicado."];
+function mCount(k){var c=CP41();if(k==="trade")return Math.round(TRD().profit||0);return c.cnt[k]||0}
+function mTowns(){var cur=L().loc;return Object.keys(PLBY).filter(function(k){var p=PLBY[k];return p.arc<=arcReach()&&!p.dg&&!p.post&&k!==cur&&k!=="casa"&&TRAVEL_OK(k)})}
+function TRAVEL_OK(k){try{return !placeOcc(k)}catch(e){return true}}
+function mNew(slot){
+  var c=CP41(),id=c.id,r=campRank(),kinds=Object.keys(MKIND),used=c.mb.sl.map(function(s){return s&&s.k});
+  var pool=kinds.filter(function(k){return used.indexOf(k)<0});if(!pool.length)pool=kinds;
+  var k=pool[Math.floor(Math.random()*pool.length)],K=MKIND[k],n=K.n[Math.min(r,4)],m={k:k,n:n,base:mCount(k),day:S.day};
+  if(k==="visit"){var ts=mTowns();if(!ts.length){m.k="exp";k="exp";K=MKIND.exp;m.n=K.n[Math.min(r,4)];m.base=mCount("exp")}else{m.p=ts[Math.floor(Math.random()*ts.length)];m.got=0}}
+  m.t=K.t[id].replace("{p}",k==="visit"?(PLBY[m.p].s||PLBY[m.p].n):"");
+  m.inf=6+r*2+(k==="trade"?2:0);m.coin=Math.round(45*arcMul()*(1+r*.25));m.xp=12+r*4;
+  return m;
+}
+function mBoard(){
+  var c=CP41();if(!c.id)return [];
+  if(c.mb.camp!==c.id){c.mb={camp:c.id,sl:[null,null,null]};}
+  for(var i=0;i<3;i++){var s=c.mb.sl[i];if(!s||(s.wait!=null&&s.wait<=S.day))c.mb.sl[i]=mNew(i)}
+  pfSave();return c.mb.sl;
+}
+function mProg(m){if(!m||m.wait!=null)return 0;if(m.k==="visit")return m.got?1:0;return Math.max(0,mCount(m.k)-m.base)}
+function mDone(m){return m&&m.wait==null&&mProg(m)>=m.n}
+function mDesc(m){return MKIND[m.k].d.replace("{n}",m.k==="trade"?m.n:m.n).replace("{p}",m.p&&PLBY[m.p]?PLBY[m.p].n:"")}
+function mClaim(i){
+  var c=CP41(),m=c.mb.sl[i];if(!mDone(m))return;
+  S.coin+=m.coin;gainXP(m.xp,true);campAdd(m.inf);c.mb.sl[i]={wait:S.day+1};c.mdone=(c.mdone||0)+1;
+  if(c.mdone>=10)unlock("miss10");sfx("win");dj("vida","Missão do "+CAMP[c.id].n+": "+m.t+".");pfSave();save();
+  return "Influência +"+m.inf+" · ¤ +"+m.coin+" · XP +"+m.xp;
+}
+ACH.miss10=["Voz da campanha","Conclua 10 missões de um campo da Seleção."];
+/* visitar: conta ao chegar no lugar */
+var _rh41=renderHub;
+renderHub=function(){
+  try{if(S&&S.mode==="free"&&campOk()){var c=CP41();if(c.id&&c.mb.camp===c.id)c.mb.sl.forEach(function(m){if(m&&m.k==="visit"&&!m.got&&m.wait==null&&L().loc===m.p&&!L().trip){m.got=1;pfSave();setTimeout(function(){toast("Missão cumprida: "+m.t+". Receba no quadro do campo.")},400)}})}}catch(e){}
+  _rh41();
+};
+
+/* ---------- pacotes de doação ---------- */
+/* tipos de espaço: g (item exato), any (um destes), t (qualquer espólio de raridade t), fish, cargo (mercadoria da carroça), coin */
+var DON={
+ emilia:[
+  {n:"Mesa farta em Irlam",d:"Comida para a vila que ainda desconfia de uma meia-elfa.",s:[{any:["pao","fruta"],n:4,l:"Pães ou frutas"},{fish:3},{cargo:"la",n:2}]},
+  {n:"Livros para todos",d:"Uma biblioteca aberta, para qualquer criança aprender a ler.",s:[{g:"pc1",n:3},{cargo:"livros",n:2},{coin:150}]},
+  {n:"Ponte entre os povos",d:"Presentes para as aldeias de semi-humanos.",s:[{t:2,n:3},{g:"pf2",n:2},{coin:300}]},
+  {n:"Coroa sem julgamento",d:"O último empurrão para um reino onde a origem não importa.",s:[{t:3,n:1},{fish:8},{coin:600}]}],
+ crusch:[
+  {n:"Ração da guarda",d:"Quem protege o povo precisa comer bem.",s:[{any:["pao","fruta"],n:4,l:"Pães ou frutas"},{fish:3},{g:"lp1",n:3}]},
+  {n:"Armaria honesta",d:"Armas e couro para os novos cavaleiros de Karsten.",s:[{cargo:"ferro",n:3},{g:"lb1",n:3},{coin:150}]},
+  {n:"Juramento de Karsten",d:"Medalhas e lâminas para o juramento dos recrutas.",s:[{t:2,n:3},{cargo:"armas",n:1},{g:"pk2",n:1}]},
+  {n:"Estandarte do Leão",d:"Um estandarte que não mente sobre quem o carrega.",s:[{t:3,n:1},{g:"lc1",n:2},{coin:600}]}],
+ priscilla:[
+  {n:"Banquete do sol",d:"Um banquete à altura da candidata. Nada menos.",s:[{fish:4},{any:["bebida","fruta"],n:3,l:"Bebida ou frutas"},{coin:100}]},
+  {n:"Tecidos dignos",d:"Roupas que brilham como ela exige.",s:[{cargo:"seda",n:2},{g:"pk1",n:3},{coin:200}]},
+  {n:"Joias para a corte",d:"Brilho para o salão de Priscilla.",s:[{g:"pv2",n:2},{t:2,n:3},{cargo:"vinho",n:2}]},
+  {n:"Tributo da coroa",d:"O mundo gira a favor de quem manda nele.",s:[{t:3,n:1},{g:"pk3",n:1},{coin:700}]}],
+ anastasia:[
+  {n:"Estoque da feira",d:"Uma banca cheia é a melhor propaganda.",s:[{cargo:"la",n:3},{any:["pao","fruta"],n:3,l:"Pães ou frutas"},{coin:100}]},
+  {n:"Contratos da Companhia",d:"Moedas antigas e minério para fechar negócios.",s:[{cargo:"ferro",n:3},{g:"pv1",n:3},{coin:200}]},
+  {n:"Rota de ouro",d:"Mercadorias finas para abrir uma rota nova.",s:[{cargo:"seda",n:2},{cargo:"vinho",n:2},{t:2,n:2}]},
+  {n:"Cofre da Companhia",d:"Prosperidade para todos. E um bom lucro para quem soube ver.",s:[{coin:1200},{t:3,n:1},{cargo:"livros",n:2}]}],
+ felt:[
+  {n:"Sopa do bairro",d:"Ninguém faz revolução de barriga vazia.",s:[{any:["pao","fruta"],n:4,l:"Pães ou frutas"},{fish:3},{g:"lf1",n:3}]},
+  {n:"Ferramentas para todos",d:"Para consertar as casas do Bairro Pobre.",s:[{cargo:"ferro",n:2},{g:"lp2",n:2},{coin:120}]},
+  {n:"Teto para a garotada",d:"Madeira boa para um abrigo de verdade.",s:[{cargo:"madeira",n:3},{t:2,n:3},{coin:250}]},
+  {n:"Reino de cabeça para baixo",d:"O que faltava para os de baixo subirem.",s:[{t:3,n:1},{fish:6},{coin:500}]}]
+};
+var DRW=[{inf:10,coin:80,xp:20},{inf:15,coin:150,xp:30},{inf:22,coin:260,xp:45},{inf:32,coin:420,xp:70}];
+function dSt(id,b){var c=CP41(),d=c.don[id]||(c.don[id]={p:{},done:[]});var k=String(b);return d.p[k]||(d.p[k]=[0,0,0,0])}
+function dDone(id,b){var c=CP41(),d=c.don[id];return !!(d&&d.done&&d.done[b])}
+function slotLabel(x){
+  if(x.g)return GOODS[x.g]?GOODS[x.g].n:x.g;
+  if(x.any)return x.l||x.any.map(function(i){return GOODS[i]?GOODS[i].n:i}).join(" ou ");
+  if(x.t)return "Espólios "+RAR[x.t-1].toLowerCase()+"s";
+  if(x.fish)return "Peixes";
+  if(x.cargo)return (TGBY[x.cargo]?TGBY[x.cargo].n:x.cargo)+" (na carroça)";
+  if(x.coin)return "Moedas";
+  return "?";
+}
+function slotNeed(x){return x.coin||x.fish||x.n||1}
+function slotHave(x){
+  if(x.g)return LT()[x.g]||0;
+  if(x.any)return x.any.reduce(function(a,i){return a+(LT()[i]||0)},0);
+  if(x.t){var n=0,lt=LT();for(var k in lt){var g=GOODS[k];if(g&&g.r===x.t)n+=lt[k]}return n}
+  if(x.fish){var f=0;FISH.forEach(function(q){if(!q.junk)f+=S.fish[q.id]||0});return f}
+  if(x.cargo)return TRD().cargo[x.cargo]||0;
+  if(x.coin)return S.coin;
+  return 0;
+}
+function slotTake(x,q){
+  var lt=LT(),left=q;
+  function take(id,n){var h=lt[id]||0,k=Math.min(h,n);if(k){lt[id]=h-k;if(!lt[id])delete lt[id]}return k}
+  if(x.g)left-=take(x.g,left);
+  else if(x.any)x.any.forEach(function(i){if(left>0)left-=take(i,left)});
+  else if(x.t){Object.keys(lt).filter(function(k){return GOODS[k]&&GOODS[k].r===x.t}).sort(function(a,b){return GOODS[a].v-GOODS[b].v}).forEach(function(k){if(left>0)left-=take(k,left)})}
+  else if(x.fish){FISH.filter(function(f){return !f.junk&&(S.fish[f.id]||0)>0}).sort(function(a,b){return (a.v||1)-(b.v||1)}).forEach(function(f){if(left<=0)return;var k=Math.min(S.fish[f.id],left);S.fish[f.id]-=k;left-=k})}
+  else if(x.cargo){var t=TRD(),h=t.cargo[x.cargo]||0,k=Math.min(h,left);t.cargo[x.cargo]=h-k;if(!t.cargo[x.cargo]){delete t.cargo[x.cargo];delete t.cost[x.cargo];if(t.src)delete t.src[x.cargo]}left-=k}
+  else if(x.coin){var k2=Math.min(S.coin,left);S.coin-=k2;left-=k2}
+  return q-left;
+}
+function donGive(id,b,i){
+  var B1=DON[id][b],x=B1.s[i],st=dSt(id,b),need=slotNeed(x)-st[i];if(need<=0)return 0;
+  var q=Math.min(need,slotHave(x));if(q<=0)return 0;var got=slotTake(x,q);st[i]+=got;
+  var full=B1.s.every(function(s,j){return st[j]>=slotNeed(s)}),msg=null;
+  if(full&&!dDone(id,b)){var d=CP41().don[id];d.done=d.done||[];d.done[b]=1;var rw=DRW[b];S.coin+=Math.round(rw.coin*arcMul());gainXP(rw.xp,true);
+    if(CP().id===id)campAdd(rw.inf);else{CP().inf[id]=(CP().inf[id]||0)+rw.inf}
+    dj("vida","Pacote completo para o "+CAMP[id].n+": "+B1.n+".");msg="Influência +"+rw.inf+" · ¤ +"+Math.round(rw.coin*arcMul())+" · XP +"+rw.xp;
+    unlock("don1");if(DON[id].every(function(_,j){return dDone(id,j)}))unlock("don_"+id);
+    var all=0;Object.keys(DON).forEach(function(k){DON[k].forEach(function(_,j){if(dDone(k,j))all++})});if(all>=20)unlock("donall")}
+  sfx(msg?"win":"buy");pfSave();save();return msg||true;
+}
+ACH.don1=["Primeira doação completa","Complete um pacote de doação da Seleção Real."];
+Object.keys(CAMP).forEach(function(k){ACH["don_"+k]=["Pilar do "+CAMP[k].n,"Complete os quatro pacotes de doação do "+CAMP[k].n+"."]});
+ACH.donall=["Mecenas do reino","Complete os vinte pacotes de doação, de todos os campos."];
+function donHere(){var c=CP();if(!c.id)return false;var l=L().loc;return l==="capital"||l===CAMP[c.id].hq}
+
+/* ---------- sede do campo: missões, doações e tarefa do dia ---------- */
+var HQT="miss";
+function campHQ(tab){
+  var c=CP41();if(!c.id||!campOk())return;HQT=tab||HQT;var k=CAMP[c.id],r=campRank(),nx=CRK[r+1];
+  var h='<p class="sec" style="margin:0">'+esc(k.n)+' · '+CRK[r][0]+'</p><h2 style="margin:0">Quartel do campo</h2>'+
+    '<div class="inf41" style="--c:'+k.c+'"><div><b>Influência '+campInf()+'</b><span>'+(nx?"Próximo posto, "+nx[0]+", em "+nx[1]:"Posto máximo")+'</span></div><i style="width:'+(nx?Math.min(100,Math.round((campInf()-CRK[r][1])/(nx[1]-CRK[r][1])*100)):100)+'%"></i></div>'+
+    '<div class="seg41" role="tablist">'+[["miss","Missões"],["don","Doações"],["task","Tarefa do dia"]].map(function(t){return '<button role="tab" data-hq="'+t[0]+'" aria-selected="'+(HQT===t[0])+'">'+t[1]+'</button>'}).join("")+'</div>';
+  if(HQT==="miss"){
+    h+='<p class="fine" style="margin:0">Três missões por vez. Cumpra em qualquer lugar e receba aqui ou em Mundo › Seleção. Missões novas chegam no dia seguinte.</p>';
+    mBoard().forEach(function(m,i){
+      if(m.wait!=null){h+='<div class="item ms41 wait"><div><b>Nova missão amanhã</b><span>O campo está preparando o próximo pedido.</span></div></div>';return}
+      var p=Math.min(mProg(m),m.n),ok=p>=m.n;
+      h+='<div class="item ms41'+(ok?" got":"")+'"><div><b>'+esc(m.t)+'</b><span>'+esc(mDesc(m))+'</span><div class="bar41"><i style="width:'+Math.round(p/m.n*100)+'%"></i></div><span class="fine" style="margin:0">'+(m.k==="trade"?"¤ "+p+" de ¤ "+m.n:p+" de "+m.n)+' · Recompensa: influência +'+m.inf+', ¤ '+m.coin+'</span></div>'+
+        (ok?'<button class="btn small primary" data-mc="'+i+'">Receber</button>':'')+'</div>';
+    });
+  }else if(HQT==="don"){
+    var here=donHere();
+    h+='<p class="fine" style="margin:0">'+(here?"Doe os itens que você tem. Cada pacote completo dá influência, moedas e experiência.":"Para doar, leve os itens até a sede ("+esc(PLBY[k.hq].n)+") ou ao Salão da Seleção, na Capital. Aqui você vê o que falta.")+'</p>';
+    DON[c.id].forEach(function(B1,b){
+      var st=dSt(c.id,b),done=dDone(c.id,b),lock=b>0&&!dDone(c.id,b-1);
+      h+='<div class="don41'+(done?" done":"")+(lock?" lock":"")+'" style="--c:'+k.c+'"><div class="dh"><b>'+esc(B1.n)+'</b><span>'+(done?"Completo":lock?"Complete o pacote anterior":esc(B1.d))+'</span></div>';
+      if(!lock&&!done)B1.s.forEach(function(x,i){var need=slotNeed(x),got=Math.min(st[i],need),have=slotHave(x),full=got>=need;
+        h+='<div class="ds"><div><b>'+esc(slotLabel(x))+'</b><span>'+(x.coin?"¤ "+got+" de ¤ "+need:got+" de "+need)+(full?"":" · você tem "+(x.coin?"¤ ":"")+have)+'</span><div class="bar41"><i style="width:'+Math.round(got/need*100)+'%"></i></div></div>'+
+          (full?'<span class="ok41" aria-label="Completo">✓</span>':'<button class="btn small" data-dg="'+b+':'+i+'"'+((!here||have<=0)?" disabled":"")+'>Doar</button>')+'</div>'});
+      if(!lock&&!done)h+='<p class="fine" style="margin:4px 0 0">Recompensa: influência +'+DRW[b].inf+', ¤ '+Math.round(DRW[b].coin*arcMul())+', XP +'+DRW[b].xp+'</p>';
+      h+='</div>';
+    });
+  }else{
+    var ts=campTasks(),done=c.task===S.day,atHq=L().loc===k.hq;
+    h+='<p class="fine" style="margin:0">'+(atHq?"Uma tarefa por dia, aqui na sede.":"A tarefa do dia é feita na sede: "+esc(PLBY[k.hq].n)+".")+'</p>';
+    ts.forEach(function(t,i){var bad=!atHq||done||(t[3].c&&S.coin<-t[3].c)||(t[3].need==="san"&&S.san<30);h+='<button class="btn" data-ct="'+i+'"'+(bad?" disabled":"")+'><b>'+esc(t[0])+'</b><br><span class="fine" style="margin:0">'+esc(t[1])+'</span></button>'});
+    if(done)h+='<p class="fine" style="margin:0">Você já ajudou hoje. Volte amanhã.</p>';
+  }
+  h+='<button class="btn" id="hqX">Voltar</button>';
+  var o=ovl(h);
+  $("#hqX").onclick=function(){o.hidden=true;renderHub()};
+  o.querySelectorAll("[data-hq]").forEach(function(b){b.onclick=function(){sfx("swipe");campHQ(b.getAttribute("data-hq"));$("#overlay").scrollTop=0}});
+  o.querySelectorAll("[data-mc]").forEach(function(b){b.onclick=function(){var m=c.mb.sl[+b.getAttribute("data-mc")],t=m.t,e=mClaim(+b.getAttribute("data-mc"));if(e)uaOv(k.n,t,rnd(MFLAV),e,function(){campHQ("miss")})}});
+  o.querySelectorAll("[data-dg]").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-dg").split(":"),bi=+v[0],r2=donGive(c.id,bi,+v[1]),y=o.scrollTop;
+    if(typeof r2==="string"){uaOv(k.n,"Pacote completo: "+DON[c.id][bi].n,"O pessoal do campo se junta para ver. "+k.cand+" fica sabendo, e isso conta muito.",r2,function(){campHQ("don")});return}
+    campHQ("don");$("#overlay").scrollTop=y}});
+  o.querySelectorAll("[data-ct]").forEach(function(b){b.onclick=function(){
+    var t=campTasks()[+b.getAttribute("data-ct")],x=t[3];c.task=S.day;pfSave();
+    if(x.fight){o.hidden=true;campAdd(x.inf);startHunt({enemy:"Encrenqueiros contratados",arch:"padrao",lv:refLv()},1);return}
+    if(t[2])advanceTime(t[2]);var fx={};if(x.c)fx.c=x.c;if(x.rep)fx.rep=x.rep;if(x.san)fx.san=x.san;if(x.xp)fx.xp=x.xp;var e=applyLF(fx);campAdd(x.inf);
+    uaOv(k.n,t[0],rnd(MFLAV),"Influência +"+x.inf+(e?" · "+e:""),function(){campHQ("task")});
+  }});
+  tip("camp");
+}
+campTaskMenu=function(){campHQ("task")};
+/* botão na sede e no Salão (Capital) */
+PAX.push(function(lf){
+  if(!campOk())return "";var c=CP41();if(!c.id)return "";var hq=CAMP[c.id].hq===lf.loc;if(!hq&&lf.loc!=="capital")return "";
+  var ready=mBoard().filter(mDone).length;
+  return '<button class="act" data-ac="camphq"><b>Quartel do campo</b><span>Missões, doações'+(hq?" e tarefa do dia":"")+(ready?" · "+ready+" missão(ões) para receber":"")+'</span></button>';
+});
+PAH.push(function(a){if(a==="camphq"){campHQ();return true}return false});
+ACAT.forEach(function(c){if(c[0]==="polit")c[2]=/^(camp|ctask|camphq|war|warfront)$/});
+/* a tarefa antiga vira parte do quartel: o botão "Tarefa do campo" some */
+/* Mundo › Seleção: missões e pacotes em qualquer lugar */
+WSEC.forEach(function(w){if(w.id!=="camp")return;var r0=w.render;w.render=function(b){r0(b);try{
+  var c=CP41();if(!c.id||!campOk())return;var k=CAMP[c.id];
+  var h='<p class="sec" style="margin:12px 0 6px">Missões do '+esc(k.n)+'</p>';
+  mBoard().forEach(function(m,i){if(m.wait!=null){h+='<div class="item"><div><b>Nova missão amanhã</b></div></div>';return}var p=Math.min(mProg(m),m.n),ok=p>=m.n;
+    h+='<div class="item'+(ok?" got":"")+'"><div><b>'+esc(m.t)+'</b><span>'+esc(mDesc(m))+' · '+(m.k==="trade"?"¤ "+p+"/"+m.n:p+"/"+m.n)+'</span></div>'+(ok?'<button class="btn small primary" data-wmc="'+i+'">Receber</button>':'')+'</div>'});
+  var dn=DON[c.id].filter(function(_,j){return dDone(c.id,j)}).length;
+  h+='<p class="sec" style="margin:12px 0 6px">Pacotes de doação</p><div class="item"><div><b>'+dn+' de 4 completos</b><span>Doe na sede ('+esc(PLBY[k.hq].n)+') ou no Salão da Seleção.</span></div></div>';
+  b.insertAdjacentHTML("beforeend",h);
+  b.querySelectorAll("[data-wmc]").forEach(function(x){x.onclick=function(e){e.stopPropagation();var e2=mClaim(+x.getAttribute("data-wmc"));if(e2){toast("Missão recebida: "+e2);w.render(b)}}});
+}catch(e){}}});
+/* o botão antigo "Tarefa do campo" dá lugar ao quartel */
+var _rh41b=renderHub;
+renderHub=function(){_rh41b();try{if(S&&S.mode==="free"){var t=document.querySelector('#hub [data-ac="ctask"]');if(t&&document.querySelector('#hub [data-ac="camphq"]'))t.remove()}}catch(e){}};
+/* perfeição: pacotes de doação */
+var _pc41=perfCats;
+perfCats=function(){var c=_pc41();try{var n=0;Object.keys(DON).forEach(function(k){DON[k].forEach(function(_,j){if(dDone(k,j))n++})});if(arcReach()>=3||n)c.push({k:"don",n:"Pacotes da Seleção",got:n,tot:20,w:4})}catch(e){}return c};
+/* guia */
+TUT.camp=[["⚑","Seu campo","Missões e doações ajudam a candidata que você apoia. A influência dá postos e bônus."],["✓","Missões","Três por vez. Cumpra em qualquer lugar e receba no quartel ou em Mundo › Seleção."],["❖","Doações","Leve itens, peixes, mercadorias e moedas até a sede ou o Salão da Seleção para completar os pacotes."]];
+TUTN.camp="Seleção Real";
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */
