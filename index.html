@@ -997,6 +997,15 @@ html.hc #hubnav{background:#07050d;border-top-color:#9d93cf}
 .don41 .ds{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding-top:8px;border-top:1px solid rgba(255,255,255,.06)}
 .don41 .ds b{display:block;font-size:14px}.don41 .ds span{font-size:12.5px;color:var(--mute)}
 .ok41{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#062625;background:var(--goldgrad);font-weight:700}
+/* ===== Atualização 42: falas dos chefes e Desafio ===== */
+.say42{display:flex;flex-direction:column;gap:2px;margin:6px auto 4px;max-width:92%;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);text-align:center;animation:say42 .35s ease both}
+.say42 b{font-size:11.5px;color:var(--mute);font-weight:600}
+.say42 span{font-family:var(--display);font-size:16.5px;line-height:1.35;color:#f3ecff}
+.say42.nar{background:none;border-style:dashed}.say42.nar span,.say42.nar{font-style:italic;color:#d8cfee}
+.say42.end{margin:0 0 4px}
+@keyframes say42{from{opacity:0;transform:translateY(4px)}}
+.destag{color:#ffb38a;font-weight:700}
+#bDes{border-color:#ff9a6a55}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -9354,7 +9363,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 41 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 42 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -11604,6 +11613,107 @@ perfCats=function(){var c=_pc41();try{var n=0;Object.keys(DON).forEach(function(
 /* guia */
 TUT.camp=[["⚑","Seu campo","Missões e doações ajudam a candidata que você apoia. A influência dá postos e bônus."],["✓","Missões","Três por vez. Cumpra em qualquer lugar e receba no quartel ou em Mundo › Seleção."],["❖","Doações","Leve itens, peixes, mercadorias e moedas até a sede ou o Salão da Seleção para completar os pacotes."]];
 TUTN.camp="Seleção Real";
+
+
+/* ===== Atualização 42: falas dos chefes e Modo Desafio =====
+   Falas escritas para o jogo (texto próprio, não são falas da obra original). */
+var BOSSL=[
+ {re:/Elsa/,start:"Que noite boa para uma dança de lâminas. Você aguenta o ritmo?",half:"Você sangra bonito. Continue assim.",p2:"Agora sim. Não me faça perder o interesse.",low:"Já cansou? A dança mal começou.",win:"Que pena... eu queria mais uma música.",lose:"Obrigada pela dança."},
+ {re:/Matilha|Mabeast/,nar:1,start:"Uivos cercam a clareira. São muitos olhos no escuro.",half:"A matilha recua um passo, mas não desiste.",low:"Os lobos sentem o cheiro do seu cansaço.",win:"O último uivo se perde entre as árvores.",lose:"A floresta fica em silêncio."},
+ {re:/Baleia Branca/,nar:1,start:"Um canto grave atravessa a névoa. O céu inteiro prende o fôlego.",half:"A Baleia mergulha na névoa e volta mais perto.",p2:"Sombras se soltam do corpo dela. Agora são várias.",low:"A névoa tenta apagar nomes. Segure firme o seu.",win:"A Baleia Branca despenca. A névoa, enfim, se desfaz.",lose:"A névoa engole a planície."},
+ {re:/Petelgeuse|Culto das Bruxas/,start:"Que esforço bonito! Mostre até onde vai a sua dedicação!",half:"Doeu? Que maravilha! A dor prova o seu empenho!",low:"Está fraquejando? Não ouse ficar preguiçoso agora!",win:"Impossível... a minha devoção... não pode acabar assim...",lose:"Viu? Amor de verdade nunca descansa!"},
+ {re:/Garfiel/,start:"Ninguém passa pela barreira enquanto eu estiver de pé!",half:"Hah! Até que você bate forte, pra alguém tão magrelo.",p2:"Agora eu paro de me segurar!",low:"Desiste logo, que dói menos.",win:"Tá... tá bom. Você ganhou essa. Só essa.",lose:"Eu avisei. Esta terra é minha."},
+ {re:/Regulus/,start:"Você está atrapalhando a minha paz. Isso é uma ofensa.",half:"Você encostou em mim? Que falta de respeito.",p2:"Isso... dói? Ninguém tem o direito de me ferir!",low:"Viu? Quem está satisfeito não precisa se esforçar.",win:"Não é justo... eu só queria ser deixado em paz...",lose:"Pronto. Agora estamos de acordo."},
+ {re:/Reid|Guardiões da Torre/,start:"Um desafiante! Finalmente algo pra passar o tempo.",half:"Opa, essa foi boa. Faz de novo!",low:"Já? Eu nem comecei a me esforçar.",win:"Hahaha! Gostei de você. Pode passar.",lose:"Volta quando tiver treinado mais."},
+ {re:/Soldados do Império/,start:"Em nome do Império: abaixe a arma ou caia com ela.",half:"Formação! Não deixem ele respirar!",p2:"Reforços! Fechem o cerco!",low:"O Império não perdoa quem hesita.",win:"Recuar! Recuar!",lose:"Levem o prisioneiro."},
+ {re:/Sphinx|praga dos mortos/,start:"Variável inesperada. Vou corrigir isso.",half:"Interessante. O seu padrão de ataque mudou.",low:"Chance de sobreviver: baixa. Recomendo desistir.",win:"Erro... nos meus cálculos...",lose:"Hipótese confirmada."},
+ {re:/Roswaal/,start:"Que divertido! Vamos ver se você segue o roteiro.",half:"Ora, ora. Você me surpreendeu um pouquinho.",low:"Não fique triste. Estava tudo escrito.",win:"Hmm... então foi isso que o livro não me contou.",lose:"Exatamente como previsto."},
+ {re:/Sirius/,start:"Vamos dividir tudo, inclusive a dor! Não é lindo?",half:"Sua dor é a minha dor! Que alegria!",low:"Sinta comigo! Sinta tudo!",win:"Por quê... ninguém... sente comigo...",lose:"Juntos, para sempre!"}
+];
+function bossL(cfg){if(!cfg)return null;var n=(cfg.canon||"")+" "+(cfg.enemy||"");for(var i=0;i<BOSSL.length;i++)if(BOSSL[i].re.test(n))return BOSSL[i];return null}
+function bSay(k){if(!B)return;var L1=bossL(B.cfg);if(!L1||!L1[k])return;B.say={t:L1[k],turn:B.turn,nar:!!L1.nar,k:k}}
+var _sb42=startBattle;
+startBattle=function(cfg){_sb42(cfg);try{if(B){B.sk={};bSay("start");renderBattle()}}catch(e){}};
+var _rb42=renderBattle;
+renderBattle=function(){
+  _rb42();
+  try{
+    if(!B)return;var L1=bossL(B.cfg);if(!L1)return;B.sk=B.sk||{};var mx=B.emax||B.cfg.hp||1;B.emax=B.emax||B.ehp;
+    if(!B.done){
+      if(!B.sk.half&&B.ehp<=B.emax*.5&&B.ehp>0){B.sk.half=1;bSay("half")}
+      if(!B.sk.p2&&B.p2&&L1.p2){B.sk.p2=1;bSay("p2")}
+      var ph=maxHp();if(!B.sk.low&&B.php>0&&B.php<=ph*.3){B.sk.low=1;bSay("low")}
+    }
+    var s=B.say,lg=$("#log");if(!s||!lg||B.done)return;if(B.turn-s.turn>1)return;
+    var old=lg.querySelector(".say42");if(old)old.remove();
+    var el=document.createElement("div");el.className="say42"+(s.nar?" nar":"");el.setAttribute("role","status");
+    el.innerHTML=(s.nar?"":'<b>'+esc(String(B.cfg.canon||B.cfg.enemy||"").split(",")[0])+'</b>')+'<span>'+(s.nar?esc(s.t):"“"+esc(s.t)+"”")+'</span>';
+    var sg=lg.querySelector("#bSig");if(sg)sg.insertAdjacentElement("afterend",el);else lg.insertBefore(el,lg.firstChild);
+  }catch(e){}
+};
+var _eb42=endBattle;
+endBattle=function(win){
+  var was=B&&B.done,cfg=B&&B.cfg;_eb42(win);
+  try{if(was||!cfg)return;var L1=bossL(cfg);if(!L1)return;var t=win?L1.win:L1.lose;if(!t)return;
+    var ov=$("#overlay"),h=ov&&ov.querySelector(".in h2,.in p");if(!h||ov.hidden)return;
+    h.insertAdjacentHTML("afterend",'<p class="say42 end'+(L1.nar?" nar":"")+'">'+(L1.nar?esc(t):'<b>'+esc(String(cfg.canon||cfg.enemy).split(",")[0])+'</b><span>“'+esc(t)+'”</span>')+'</p>');
+  }catch(e){}
+};
+
+/* ---------- Modo Desafio: o Retornos sem os bônus de morrer ---------- */
+function desOk(){try{return !!(META.ends&&META.ends.some(function(e){return /^fim_(emilia|rem|amigos|rg_)/.test(e)}))||!!(META.ach&&META.ach.indexOf("rg8")>=0)}catch(e){return false}}
+function desSave(){return gget(skey("rgd"),null)}
+function desNew(){
+  S=freshRG();RG=S.rg;pfPull(S);RG.m=startMeters();RG.ch=true;S.slot="rgd";save();
+  META.des=META.des||{runs:0,best:0};META.des.runs++;gset("rpm_meta",META);
+  rgArcIntro();setTimeout(function(){toast("Modo Desafio: sem Determinação nem memória dos chefes.")},600);
+}
+function desMenu(){
+  var r=desSave(),rg=r&&r.rg,best=(META.des&&META.des.best)||0;
+  var h='<p class="sec" style="margin:0">Modo Retornos</p><h2 style="margin:0">Modo Desafio</h2>'+
+   '<p style="margin:0;font-size:16px;line-height:1.55">A história inteira de novo, só que morrer não ajuda. Para quem já viu o final.</p>'+
+   '<div class="item"><div><b>O que muda</b><span>A Determinação não cresce quando você morre. Os chefes não ficam mais fracos depois das derrotas. As memórias da história continuam valendo.</span></div></div>'+
+   '<div class="item"><div><b>Recompensa</b><span>Fragmentos em dobro no fim de cada arco e conquistas próprias.'+(best?" Seu recorde: Arco "+best+".":"")+'</span></div></div>'+
+   '<p class="fine" style="margin:0">É um save separado: o seu Modo Retornos normal continua como está.</p>'+
+   (rg?'<button class="btn primary" id="dsGo">Continuar desafio · Arco '+Math.min(rg.arc,8)+' · retorno '+rg.ret+'</button>':'')+
+   '<button class="btn'+(rg?"":" primary")+'" id="dsNew">'+(rg?"Começar outro desafio":"Começar o desafio")+'</button><button class="btn" id="dsX">Voltar</button>';
+  var o=ovl(h);
+  $("#dsX").onclick=function(){o.hidden=true};
+  var g=$("#dsGo");if(g)g.onclick=function(){o.hidden=true;S=normalize(desSave());RG=S.rg;RG.ch=true;S.slot="rgd";rgOpen(S)};
+  $("#dsNew").onclick=function(){var b=$("#dsNew");if(rg&&b.getAttribute("data-arm")!=="1"){b.setAttribute("data-arm","1");b.textContent="Confirmar: apagar o desafio atual";return}o.hidden=true;desNew()};
+}
+/* sem Determinação ao morrer */
+var _rd42=rgDie;
+rgDie=function(id){
+  var ch=RG&&RG.ch,d0=RG?RG.det:0;_rd42(id);
+  if(ch){RG.det=d0;save();try{var o=$("#overlay");[].forEach.call(o.querySelectorAll(".in p"),function(p){if(/Determinação/.test(p.textContent))p.textContent="Você guardou 1 fragmento. Desafio: a Determinação não cresce."})}catch(e){}}
+};
+/* sem memória dos chefes */
+var _bm42=bossMemo;
+bossMemo=function(){if(RG&&RG.ch)return {};return _bm42()};
+/* fim de arco: fragmentos em dobro, recorde e conquistas */
+var _ra42=rgArcEnd;
+rgArcEnd=function(){
+  var ch=RG&&RG.ch&&!RG.infinite,n=RG?RG.arc:0,f0=S?S.frags:0;
+  var r=_ra42.apply(this,arguments);
+  if(ch){try{var got=S.frags-f0;if(got>0){S.frags+=got;save()}
+    META.des=META.des||{runs:0,best:0};if(n>META.des.best){META.des.best=n;gset("rpm_meta",META)}
+    if(n>=4)unlock("des4");if(n>=8)unlock("des8");
+    var b=$("#bArc");if(b)b.insertAdjacentHTML("beforebegin",'<p class="sec" style="margin:0;color:#ffb38a">Desafio: fragmentos em dobro (◆ +'+got+' extra)</p>');
+  }catch(e){}}
+  return r;
+};
+ACH.des4=["Sem rede de proteção","Termine o Arco 4 no Modo Desafio."];
+ACH.des8=["Retorno puro","Termine a história no Modo Desafio."];
+/* selo "Desafio" no topo do Retornos */
+var _rs42=rgShow;
+rgShow=function(c,r){_rs42(c,r);try{var rg=$("#rg");if(!rg)return;rg.classList.toggle("des42",!!(RG&&RG.ch));var sm=rg.querySelector(".modesw small");if(RG&&RG.ch&&sm&&!/^Desafio/.test(sm.textContent))sm.innerHTML='<span class="destag">Desafio</span> '+esc(sm.textContent.replace(/ · trocar$/,""))}catch(e){}};
+/* botão na tela inicial */
+var _tp42=titlePolish;
+titlePolish=function(){_tp42();try{var b=$("#bDes");if(!desOk()){if(b)b.hidden=true;return}
+  if(!b){var rgn=$("#bRGn");b=document.createElement("button");b.id="bDes";b.className="btn small";b.type="button";b.onclick=desMenu;if(rgn&&rgn.parentNode)rgn.parentNode.appendChild(b)}
+  var r=desSave();b.hidden=false;b.textContent=r&&r.rg?"Modo Desafio · Arco "+Math.min(r.rg.arc,8):"Modo Desafio · sem bônus por morte";
+}catch(e){}};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

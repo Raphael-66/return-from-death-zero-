@@ -287,3 +287,9 @@ Ideia do dono: usar o apoio à Seleção Real para criar uma lista de missões e
 - Perfeição ganhou a categoria "Pacotes da Seleção" (20).
 - Guia novo: "Seleção Real".
 - Teste: `tests/v41_selecao.js`.
+
+## Atualização 42 — falas dos chefes e Modo Desafio
+- **Falas dos chefes** (`BOSSL`, `bossL`, `bSay`): texto próprio (não são falas da obra) para Elsa, a matilha, a Baleia Branca, Petelgeuse, Garfiel, Regulus, Reid, os soldados do Império, Sphinx, Roswaal e Sirius. Momentos: início, metade da vida, fase 2, vida baixa de Subaru, vitória e derrota. A fala aparece num balão abaixo do emblema do inimigo (`.say42`) por até uma rodada; feras e a Baleia têm narração em vez de fala. Vale nos dois modos (Ecos lendários do Livre incluídos).
+- **Modo Desafio** (`desMenu`, `desNew`, save separado `rpm_slot_rgd`, `RG.ch`): liberado depois de ver um final do Retornos. A Determinação não cresce ao morrer e os chefes não enfraquecem com as derrotas (`bossMemo` devolve vazio); as memórias da história continuam valendo. Fragmentos em dobro no fim de cada arco, recorde em `META.des.best`, conquistas "Sem rede de proteção" (Arco 4) e "Retorno puro" (Arco 8). O botão fica na tela inicial e o topo do Retornos mostra "Desafio".
+- `tests/v22_refino.js` atualizado para o guia da Atualização 40.
+- Teste: `tests/v42_chefes_desafio.js`.

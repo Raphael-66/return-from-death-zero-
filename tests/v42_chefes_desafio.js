@@ -1,0 +1,27 @@
+// Atualização 42: falas dos chefes nas batalhas e Modo Desafio do Retornos.
+module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const o=[];const sh=async n=>{await p.waitForTimeout(450);await p.screenshot({path:'/tmp/shots/'+n+'.png'})};
+ const st=async(n,c)=>{try{o.push(n+': '+JSON.stringify(await ev(c)).slice(0,500))}catch(e){o.push('FAIL '+n+': '+e.message.slice(0,300))}};
+ await ev(`SET.tips=false;try{localStorage.removeItem("rpm_slot_rgd")}catch(e){}`);
+ await ev(`document.querySelector('#bRG').click()`);await p.waitForTimeout(300);
+ await st('chefe fala ao começar',`(function(){document.querySelector('#overlay').hidden=true;rgBattle("elsa");var s=document.querySelector('#log .say42');return s?s.innerText.replace(/\\n/g," / "):"sem fala"})()`);
+ await sh('v42_fala');
+ await st('metade da vida',`(function(){B.ehp=Math.floor(B.emax*0.4);renderBattle();return document.querySelector('#log .say42').innerText.replace(/\\n/g," / ")})()`);
+ await st('vida baixa',`(function(){B.turn++;B.php=3;renderBattle();return document.querySelector('#log .say42').innerText.replace(/\\n/g," / ")})()`);
+ await st('derrota do chefe',`(function(){B.ehp=0;endBattle(true);var s=document.querySelector('#overlay .say42');return s?s.innerText.replace(/\\n/g," / "):"sem fala"})()`);
+ await st('narração (Baleia)',`(function(){document.querySelector('#overlay').hidden=true;B=null;rgBattle("baleia");var s=document.querySelector('#log .say42');return [s&&s.className,s&&s.innerText]})()`);
+ await st('todos os chefes do Retornos falam',`Object.keys(BAT).filter(function(k){return BAT[k]&&BAT[k].enemy}).map(function(k){return k+":"+(bossL(BAT[k])?"sim":"não")}).join(" ")`);
+ await ev(`(function(){document.querySelector('#overlay').hidden=true;B=null;toTitle()})()`);
+ await st('desafio trancado',`(function(){META.ends=[];META.ach=META.ach.filter(function(a){return a!=="rg8"});titlePolish();var b=document.querySelector('#bDes');return !b||b.hidden})()`);
+ await st('desafio liberado',`(function(){META.ends=["fim_emilia"];titlePolish();var b=document.querySelector('#bDes');return b&&!b.hidden&&b.textContent})()`);
+ await st('menu do desafio',`(function(){document.querySelector('#bDes').click();return [].map.call(document.querySelectorAll('#overlay button'),function(b){return b.textContent}).join(" | ")})()`);
+ await sh('v42_menu');
+ await st('começar',`(function(){document.querySelector('#dsNew').click();return [S.slot,RG.ch,RG.arc,!!localStorage.getItem("rpm_slot_rgd")]})()`);
+ await p.waitForTimeout(700);
+ await st('selo',`(function(){document.querySelector('#overlay').hidden=true;rgShow(RG.cur||narrCard("t","x"),true);var x=document.querySelector('#rg .modesw small');return x&&x.textContent})()`);
+ await sh('v42_selo');
+ await st('morrer não dá Determinação',`(function(){var d0=RG.det;rgDie("m0_0");var t=[].map.call(document.querySelectorAll('#overlay .in p'),function(p){return p.textContent}).join(" ");return [RG.det-d0,/Desafio/.test(t)]})()`);
+ await st('chefe não enfraquece',`(function(){document.querySelector('#overlay').hidden=true;RG.battleCfg={enemy:"Elsa, a Estripadora",tier:"super",die:"elsa3"};N["_rgl"].run();document.querySelector('#overlay').hidden=true;rgBattle("elsa");return [B.cfg.hp,(B.log||"").indexOf("lembra")>=0]})()`);
+ await st('fim de arco em dobro',`(function(){document.querySelector('#overlay').hidden=true;B=null;var f0=S.frags;rgArcEnd();var t=document.querySelector('#overlay').innerText;return [S.frags-f0,/fragmentos em dobro/i.test(t),META.des.best]})()`);
+ await st('save normal intacto',`(function(){var r=gget("rpm_slot_rg",null);return r?[r.slot,!!r.rg.ch]:"sem save normal"})()`);
+ o.forEach(x=>console.log(x));
+};
