@@ -269,3 +269,12 @@ O dono notou (em vídeo) que dava para comprar e vender a mesma mercadoria no me
 - `openMenu` com aba que não existe no Modo Livre abre o Perfil, e não a antiga página de Vínculos.
 - `tests/trip.js` reescrito para as viagens em horas (curta, longa com noite na estrada, montaria).
 - Teste: `tests/v39_correcoes.js`.
+
+## Atualização 40 — hub em abas, guia da primeira vez e alto contraste
+- **Barra fixa no rodapé** do Modo Livre (`#hubnav`, `HZ`): Aqui (dia, pessoas, ações do lugar), Mapa (mapa, ficha do lugar, como viajar), Atividades (as gavetas grandes) e Menu. A aba fica em `PF.ui.hz`. O hub caiu de ~2.770 px para ~1.570 (Aqui), ~850 (Mapa) e ~840 (Atividades).
+  - `hzMark` marca cada bloco do hub com `data-hz` depois do `renderHub`; o CSS esconde o que não é da aba. Blocos novos sem marca caem em "Aqui".
+  - Ao chegar num lugar, a barra volta para "Aqui". Ao abrir "Mapa", o mapa centraliza em você (`centerMap`).
+  - Toast e dicas sobem para não ficar atrás da barra (`body.hasnav`).
+- **Guia da primeira vez** (`TUT`, `tutShow`, camada `#tut`): 2 ou 3 telas curtas por sistema (Modo Livre, barra, Retornos, batalha, pesca, negócios, comércio, masmorra, grupo, relacionamentos, correio, guerra). Usa o mesmo registro das dicas antigas (`META.tips`): quem já viu a dica de um sistema não vê o guia de novo. Ajustes ganhou a seção "Guia" para rever qualquer um e a chave dos guias.
+- **Alto contraste** (`SET.hc`, `html.hc`): textos mais claros, fundos mais escuros, bordas mais fortes, botões desativados tracejados e foco branco bem visível.
+- Testes: `tests/v40_hub_guia.js`; `tests/v28_zoom.js` abre a aba Mapa antes de dar zoom.

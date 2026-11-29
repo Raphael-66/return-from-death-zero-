@@ -23,6 +23,7 @@ node tests/harness.js tests/v38_radio.js   # rádio aleatório do Modo Livre
 node tests/harness.js tests/v38_comercio.js   # revender na mesma cidade não dá lucro
 node tests/harness.js tests/v39_correcoes.js   # menu no topo, amizades em corações, estalagens, aba desconhecida
 node tests/harness.js tests/trip.js   # viagens em horas e noite na estrada
+node tests/harness.js tests/v40_hub_guia.js   # barra do Modo Livre, guia da primeira vez, alto contraste
 ```
 
 Saída esperada no fim: `no page errors`. Linhas `FAIL` indicam passo de teste quebrado.

@@ -946,6 +946,40 @@ html.calm #credits .crroll{overflow:auto;-webkit-mask-image:none;mask-image:none
 html.calm #credits .crsky{animation:none}
 /* ===== Atualização 39 ===== */
 #overlay .in.menuin{margin-top:0}
+/* ===== Atualização 40: barra do Modo Livre, guia e alto contraste ===== */
+#hub.hz-aqui [data-hz]:not([data-hz~="aqui"]),#hub.hz-mapa [data-hz]:not([data-hz~="mapa"]),#hub.hz-ativ [data-hz]:not([data-hz~="ativ"]){display:none!important}
+#hubnav{position:fixed;left:0;right:0;bottom:0;z-index:18;display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:rgba(16,12,27,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:6px max(8px,calc(50vw - 240px)) calc(6px + env(safe-area-inset-bottom,0px))}
+#hubnav[hidden]{display:none}
+#hubnav button{background:none;border:0;color:var(--mute);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font:inherit;font-size:11.5px;letter-spacing:.01em;min-height:52px;border-radius:12px;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#hubnav button[aria-current="true"]{color:#c6f7f1;background:rgba(127,227,224,.09)}
+#hubnav button[aria-current="true"] svg{stroke:#7fe3e0}
+#hubnav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#hubnav button:focus-visible{outline:2px solid var(--cristal);outline-offset:-2px}
+body.hasnav #hub{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
+body.hasnav #toast{bottom:calc(86px + env(safe-area-inset-bottom,0px))}
+body.hasnav #tipbox{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
+#tut{position:fixed;inset:0;z-index:45;display:grid;place-items:center;padding:20px;background:rgba(8,6,16,.72);animation:crIn .25s ease both}
+#tut.out{animation:crOut .22s ease both}
+#tut .tutc{width:min(360px,100%);background:linear-gradient(180deg,#221a38,#17122a);border:1px solid #3d3363;border-radius:18px;padding:20px 20px 14px;text-align:center;box-shadow:0 20px 50px -20px #000}
+#tut .tutk{margin:0;font-size:12.5px;color:var(--mute)}
+#tut .tutg{width:64px;height:64px;margin:12px auto 8px;border-radius:50%;display:grid;place-items:center;font-size:28px;color:#7fe3e0;background:radial-gradient(circle at 50% 35%,rgba(127,227,224,.18),rgba(127,227,224,.03));border:1px solid rgba(127,227,224,.35)}
+#tut h3{margin:0 0 6px;font-family:var(--display);font-size:23px;font-weight:400}
+#tut .tutx{margin:0;font-size:15.5px;line-height:1.55;color:#ddd5ee}
+#tut .tutd{display:flex;justify-content:center;gap:6px;margin:14px 0 12px}
+#tut .tutd i{width:7px;height:7px;border-radius:50%;background:#4a3f72}#tut .tutd i.on{background:#7fe3e0;width:18px;border-radius:4px}
+#tut .tutb{display:flex;gap:8px;justify-content:center}#tut .tutb .btn.primary{flex:1}
+#tut .tutoff{margin-top:10px;background:none;border:0;color:var(--mute);font:inherit;font-size:12.5px;text-decoration:underline;cursor:pointer;padding:6px}
+.tutlist{display:flex;flex-wrap:wrap;gap:6px}
+html.hc{--mute:#e4def4;--line:#8a7fbf}
+html.hc body{background:#07050d}
+html.hc .fine,html.hc .item span,html.hc .sec,html.hc .hubcard p,html.hc #hubnav button{color:#eee8fb}
+html.hc .item,html.hc .hubcard,html.hc .act,html.hc .drawer,html.hc .btn:not(.primary),html.hc .chipb,html.hc .tab{border-color:#9d93cf!important}
+html.hc .hubcard,html.hc .item,html.hc .act,html.hc .drawer{background:#100c1c!important}
+html.hc .btn,html.hc .act,html.hc .chipb{border-width:1.5px}
+html.hc .btn[disabled],html.hc .act[disabled]{opacity:.55;border-style:dashed!important}
+html.hc .fine,html.hc .item span{font-size:max(13.5px,1em)}
+html.hc :focus-visible{outline:3px solid #fff!important;outline-offset:2px}
+html.hc #hubnav{background:#07050d;border-top-color:#9d93cf}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -9303,7 +9337,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 39 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 40 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -11213,6 +11247,131 @@ tradeMenu=function(){_tm381();try{if(tr("r2")){var f=$("#overlay .fine");if(f&&!
    Menu: a barra de abas fica sempre no topo, mesmo em abas com pouco conteúdo. */
 var _om39=openMenu;
 openMenu=function(tab){_om39(tab);try{var i=$("#overlay .in");if(i&&i.querySelector(".mhead,.tabs"))i.classList.add("menuin")}catch(e){}};
+
+
+/* ===== Atualização 40: hub em abas, guia da primeira vez e alto contraste ===== */
+
+/* ---------- 1. Barra fixa no rodapé do Modo Livre: Aqui, Mapa, Atividades, Menu ---------- */
+var HZ=[
+ ["aqui","Aqui",'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>'],
+ ["mapa","Mapa",'<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>'],
+ ["ativ","Atividades",'<path d="M4 6.5h1.5M4 12h1.5M4 17.5h1.5M9 6.5h11M9 12h11M9 17.5h11"/>'],
+ ["menu","Menu",'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>']
+];
+function hzCur(){var u=UI();return u.hz==="mapa"||u.hz==="ativ"?u.hz:"aqui"}
+function hzSet(k){var u=UI();u.hz=k;pfSave();hzMark();navSync();try{window.scrollTo(0,0);var se=document.scrollingElement;if(se)se.scrollTop=0}catch(e){}if(k==="mapa")try{centerMap()}catch(e){}}
+function hzMark(){
+  var hub=$("#hub");if(!hub)return;
+  if(!S||S.mode!=="free"){hub.classList.remove("hz","hz-aqui","hz-mapa","hz-ativ");return}
+  [].forEach.call(hub.children,function(c){
+    if(c.tagName==="HEADER")return;
+    if(c.id==="hMapCard"){
+      c.setAttribute("data-hz","aqui mapa");
+      [].forEach.call(c.children,function(x){
+        var t=(x.textContent||"").trim(),z="aqui";
+        if((x.classList&&x.classList.contains("mapwrap"))||x.id==="plSheet"||/^Toque num lugar/.test(t)||(x.tagName==="DETAILS"&&/^Como viajar/.test(t)))z="mapa";
+        else if(x.classList&&x.classList.contains("sec"))z="aqui mapa";
+        x.setAttribute("data-hz",z);
+      });
+      return;
+    }
+    if(c.tagName==="DETAILS"&&c.classList.contains("big")){c.setAttribute("data-hz","ativ");return}
+    c.setAttribute("data-hz","aqui");
+  });
+  var k=hzCur();hub.classList.add("hz");["aqui","mapa","ativ"].forEach(function(x){hub.classList.toggle("hz-"+x,k===x)});
+  if(k==="ativ"){var ds=hub.querySelectorAll(':scope > details.big');if(ds.length&&![].some.call(ds,function(d){return d.open}))ds[0].open=true}
+}
+function navEl(){
+  var n=$("#hubnav");if(n)return n;
+  n=document.createElement("nav");n.id="hubnav";n.setAttribute("aria-label","Seções do Modo Livre");n.hidden=true;
+  n.innerHTML=HZ.map(function(h){return '<button type="button" data-hz="'+h[0]+'"><svg viewBox="0 0 24 24" aria-hidden="true">'+h[2]+'</svg><span>'+h[1]+'</span></button>'}).join("");
+  n.onclick=function(e){var b=e.target.closest&&e.target.closest("button[data-hz]");if(!b)return;var k=b.getAttribute("data-hz");sfx("swipe");
+    if(k==="menu"){openMenu("Perfil");return}
+    hzSet(k)};
+  document.body.appendChild(n);return n;
+}
+function navSync(){
+  var on=!!(S&&S.mode==="free"&&$("#hub")&&!$("#hub").hidden),n=navEl();
+  n.hidden=!on;document.body.classList.toggle("hasnav",on);
+  var k=hzCur();[].forEach.call(n.querySelectorAll("button"),function(b){b.setAttribute("aria-current",b.getAttribute("data-hz")===k?"true":"false")});
+  if(on&&META.tips&&META.tips.free)tip("nav");
+}
+var _rh40=renderHub;
+renderHub=function(){_rh40();try{hzMark();navSync()}catch(e){if(window.console)console.error(e)}};
+var _sh40=show;
+show=function(id){_sh40(id);try{navSync()}catch(e){}};
+/* ao chegar num lugar novo, volta para "Aqui" para ver o que há lá */
+var _gp40=goPlace;
+goPlace=function(id){var l0=L().loc,t0=!!L().trip;var r=_gp40.apply(this,arguments);try{if(S&&S.mode==="free"&&(L().loc!==l0||(!t0&&L().trip))&&hzCur()==="mapa")hzSet("aqui")}catch(e){}return r};
+
+/* ---------- 2. Guia da primeira vez: 2 ou 3 telas curtas por sistema ---------- */
+var TUT={
+ nav:[["◉","Aqui","Tudo do lugar onde você está: o dia, as pessoas, o que fazer e onde dormir."],["▦","Mapa","Toque num lugar para ver o que tem lá e viajar. A viagem gasta horas."],["☰","Atividades e Menu","Atividades junta treinos, passeios e preparos. O Menu tem perfil, relacionamentos, mundo e ajustes."]],
+ free:[["☀","O dia corre em horas","A maioria das ações gasta 2h. Depois das 22:00 o cansaço tira sanidade. Dormir em casa rende mais."],["▦","A barra de baixo","Aqui mostra o lugar onde você está. Mapa serve para viajar. Atividades junta treinos e passeios. Menu tem o resto."],["⇄","Os dois modos se ajudam","O que você ganha aqui fortalece o Modo Retornos, e o contrário também."]],
+ rg:[["⇆","Deslize para escolher","Arraste a carta para um lado ou toque nos botões de baixo."],["◐","Quatro medidores","Mente, Corpo, Laços e Renome. Nenhum pode chegar a 0 nem a 100."],["↺","Morrer não é o fim","Subaru volta com memórias que ajudam na próxima tentativa."]],
+ battle:[["⚡","Energia e cartas","Cada rodada você tem energia. O custo de cada carta fica no canto."],["⛨","Leia o próximo ataque","O número no topo mostra o golpe que vem. Use escudo quando ele for forte."],["✦","Aliados e sinergias","Cartas de aliados ficam mais fortes com laços altos. Toque nos traços para ver o que fazem."]],
+ fish:[["〰","Lançar","Solte com a barra cheia para atrair peixes raros. Cada lançamento gasta 10 minutos."],["⇡","Puxar","Quando fisgar, segure para subir a barra verde e mantenha o peixe dentro dela."]],
+ biz:[["⌂","Seu comércio","Cada negócio produz toda noite. O relatório chega de manhã."],["☺","Equipe","Um vendedor vende sozinho. Escolha o foco e, se quiser, um gerente."]],
+ trade:[["⚖","Compre barato","Cada cidade produz algumas mercadorias. Lá elas custam menos."],["➚","Venda longe","Quanto mais longe da origem, maior o preço. Os boatos mostram onde vale mais hoje."]],
+ dungeon:[["▼","Andar por andar","Cada andar custa sanidade. A cada 5 andares há um guardião."],["◈","O saque","Saindo, você leva tudo. Caindo, perde metade."]],
+ party:[["♟","Seu grupo","Escolha até 3 parceiros para as lutas do Modo Livre."],["♥","Laço é força","Quem é mais próximo de você luta melhor."]],
+ rel:[["♥","Corações","Converse e dê presentes para encher os corações. Cada pessoa gosta de coisas diferentes."],["✿","Níveis","Namoro, noivado e casamento só aparecem para quem é de interesse romântico. Amizades vão até 10 corações."]],
+ mail:[["✉","Correio","Cartas chegam de manhã: convites, presentes e notícias. Abra pelo cartão do dia."]],
+ war:[["⚑","A guerra","Depois do fim da história, os impérios disputam territórios. Escolha onde atacar e onde defender."],["⚔","Batalhas decisivas","Cada território se decide em duas ondas. A vitória muda o mapa."]]
+};
+var TUTN={nav:"Barra do Modo Livre",free:"Modo Livre",rg:"Modo Retornos",battle:"Batalha",fish:"Pesca",biz:"Negócios",trade:"Comércio",dungeon:"Masmorra",party:"Grupo de batalha",rel:"Relacionamentos",mail:"Correio",war:"Guerra"};
+function tutShow(k,replay){
+  var steps=TUT[k];if(!steps)return false;var old=$("#tut");if(old)old.parentNode.removeChild(old);
+  var i=0,el=document.createElement("div");el.id="tut";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.setAttribute("aria-label","Guia: "+(TUTN[k]||k));
+  function close(){if(!replay){META.tips=META.tips||{};META.tips[k]=1;if(k==="free"){META.tips.nav=1;var qi=TIPQ.indexOf("nav");if(qi>=0)TIPQ.splice(qi,1)}gset("rpm_meta",META)}el.classList.add("out");setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el);setTimeout(tipShow,200)},220)}
+  function draw(){
+    var s=steps[i],last=i===steps.length-1;
+    el.innerHTML='<div class="tutc"><p class="tutk">Guia · '+esc(TUTN[k]||k)+'</p><div class="tutg" aria-hidden="true">'+esc(s[0])+'</div><h3>'+esc(s[1])+'</h3><p class="tutx">'+esc(s[2])+'</p>'+
+     '<div class="tutd" aria-hidden="true">'+steps.map(function(_,j){return '<i'+(j===i?' class="on"':'')+'></i>'}).join("")+'</div>'+
+     '<div class="tutb">'+(last?'':'<button class="btn small" id="tutSkip">Pular</button>')+'<button class="btn primary" id="tutNext">'+(last?"Entendi":"Próximo")+'</button></div>'+
+     (replay?'':'<button class="tutoff" id="tutOff">Não mostrar guias</button>')+'</div>';
+    var q=function(x){return el.querySelector(x)};
+    q("#tutNext").onclick=function(e){e.stopPropagation();sfx("swipe");if(last)close();else{i++;draw()}};
+    var sk=q("#tutSkip");if(sk)sk.onclick=function(e){e.stopPropagation();close()};
+    var of=q("#tutOff");if(of)of.onclick=function(e){e.stopPropagation();SET.tips=false;gset("rpm_set",SET);TIPQ.length=0;close()};
+    if(el.parentNode)try{q("#tutNext").focus({preventScroll:true})}catch(x){}
+  }
+  document.body.appendChild(el);draw();return true;
+}
+var _ts40=tipShow;
+tipShow=function(){
+  if($("#tut"))return;var tb=$("#tipbox");if(tb&&!tb.hidden)return;
+  var k=TIPQ[0];if(!k)return;
+  if(TUT[k]){TIPQ.shift();tutShow(k);return}
+  _ts40();
+};
+var _tip40=tip;
+tip=function(k){if(TUT[k]&&!TIPS[k]){if(!tipsOn())return;META.tips=META.tips||{};if(META.tips[k])return;if(TIPQ.indexOf(k)<0)TIPQ.push(k);tipShow();return}_tip40(k)};
+/* guias novos */
+var _om40=openMenu;
+openMenu=function(tab){_om40(tab);try{if(S&&S.mode==="free"&&tab==="Romance")tip("rel")}catch(e){}};
+var _mail40=openMail;openMail=function(){var r=_mail40.apply(this,arguments);try{tip("mail")}catch(e){}return r};
+var _war40=warRoom;warRoom=function(){var r=_war40.apply(this,arguments);try{tip("war")}catch(e){}return r};
+
+/* ---------- 3. Alto contraste ---------- */
+var _as40=applySet;
+applySet=function(){_as40();try{document.documentElement.classList.toggle("hc",SET.hc===true)}catch(e){}};
+applySet();
+var _ps40=paneSet;
+paneSet=function(p){
+  _ps40(p);
+  try{
+    var hc=SET.hc===true,row='<div class="item'+(hc?" got":"")+'"><div><b>Alto contraste</b><span>Textos mais claros, bordas mais fortes e foco bem visível. Bom no sol ou para quem enxerga pouco.</span></div><button class="btn small" id="hcTg">'+(hc?"Ligado":"Desligado")+'</button></div>';
+    var cb=$("#calmTg"),it=cb&&cb.closest(".item");if(it)it.insertAdjacentHTML("afterend",row);else p.insertAdjacentHTML("beforeend",row);
+    $("#hcTg").onclick=function(e){e.stopPropagation();SET.hc=!hc;gset("rpm_set",SET);applySet();sfx("ok");paneSet(p)};
+    var g='<p class="sec">Guia</p><p class="fine" style="margin:0 0 8px">Reveja a explicação curta de cada parte do jogo.</p><div class="chips tutlist">'+
+      Object.keys(TUT).map(function(k){return '<button class="chipb" data-tut="'+k+'">'+esc(TUTN[k]||k)+'</button>'}).join("")+'</div>'+
+      '<div class="item'+(tipsOn()?" got":"")+'" style="margin-top:8px"><div><b>Guias da primeira vez</b><span>Mostra o guia ao abrir cada sistema pela primeira vez.</span></div><button class="btn small" id="tutTg">'+(tipsOn()?"Ligado":"Desligado")+'</button></div>';
+    var ep=p.querySelector(".eplist");if(ep)ep.insertAdjacentHTML("afterend",g);else p.insertAdjacentHTML("beforeend",g);
+    [].forEach.call(p.querySelectorAll("[data-tut]"),function(b){b.onclick=function(e){e.stopPropagation();tutShow(b.getAttribute("data-tut"),true)}});
+    $("#tutTg").onclick=function(e){e.stopPropagation();SET.tips=!tipsOn();gset("rpm_set",SET);sfx("ok");paneSet(p)};
+  }catch(e){if(window.console)console.error(e)}
+};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */
