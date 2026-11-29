@@ -26,7 +26,7 @@ module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const o=[];const 
  await sh('v44_pessoas');
  await st('regiões',`(function(){hzSet("reino");RUI="regioes";renderHub();return document.querySelectorAll('#reinoCard .reg44').length})()`);
  await sh('v44_regioes');
- await st('aqui: lugar e atividades',`(function(){hzSet("aqui");UI().hzs="ativ";hzMark();var a=[].filter.call(document.querySelectorAll('#hub > details.big'),function(d){return d.offsetParent!==null}).length;UI().hzs="lugar";hzMark();var b=document.querySelector('#hMapCard').offsetParent!==null;return [a,b]})()`);
+ await st('aqui: lugar e atividades',`(function(){hzSet("aqui");UI().hzs="ativ";hzMark();var a=[].filter.call(document.querySelectorAll('#hub > details.big'),function(d){return d.offsetParent!==null}).length;var a2=document.querySelector('#hMapCard').offsetParent!==null;UI().hzs="lugar";hzMark();var b=document.querySelector('#hMapCard').offsetParent!==null;var c=[].filter.call(document.querySelectorAll('#hub > details.big'),function(d){return d.offsetParent!==null}).length;hzSet("mapa");var m=[document.querySelector('#hMapCard .mapwrap').offsetParent!==null,document.querySelector('#reinoCard').offsetParent!==null,[].filter.call(document.querySelectorAll('#hub > details.big'),function(d){return d.offsetParent!==null}).length];return {ativ:[a,a2],lugar:[b,c],mapa:m}})()`);
  await sh('v44_lugar');
  o.forEach(x=>console.log(x));
 };

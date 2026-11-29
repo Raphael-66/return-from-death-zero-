@@ -311,3 +311,15 @@ Pedido do dono: a guerra do fim estava confusa porque ninguém estava no trono. 
 - **Hub em cinco abas**: Aqui (com sub-abas Lugar e Atividades), Mapa, Reino (missão principal; sub-abas Trono, Regiões, Campo e Guerra), Pessoas (histórias e quem está no lugar, com atalho para Relacionamentos) e Menu. A Sala de guerra abre de qualquer lugar pela aba Reino.
 - Conquistas: Voz da praça, Campeão do campo, Diante dos Sábios, Longa vida à rainha. Guia novo: "Corrida ao trono".
 - Testes: `tests/v44_trono.js`; `tests/v25_guerra.js` coroa antes de abrir a guerra.
+
+## Atualização 45 — Guerra 2.0 (depois da coroação)
+- **Cidades e postos** (`PTS`, `PTBY`, `PTL`, `PF.w2.pt`): 43 pontos com dono e guarnição. 16 cidades e 3 postos de Lugunica, mais os pontos de cada povo. As ligações saem da distância no mapa e das estradas. Só dá para atacar o que está ao lado de um ponto seu ou de um aliado.
+- **Povos** (`NAT2`): Vollachia (em guerra), Gusteko (desconfiado; declara guerra se a opinião cair ou na etapa 3), Kararagi (neutro), e três novos: **Culto da Bruxa** (esconderijos dentro do reino, não negocia), **Corsários das Velas** (costa oeste, aceitam pagamento por proteção) e **Nômades de Augria** (deserto do leste, neutros).
+- **Batalhas** (`w2Battle`, `w2Result`): posto em 1 batalha (⚑2), cidade em 2 (⚑3), capital em várias vitórias (⚑4). Tomar a capital de um povo faz ele se render (tributo). Defesas e missões de front rendem Estandartes ⚑. Milícias retomam cidades do reino mal guardadas.
+- **Diplomacia** (`dipDo`): opinião de −100 a 100. Presentes (uma vez por dia), trégua (10 dias), paz (opinião 25), aliança (opinião 60; aliados ajudam a defender e atacam inimigos em comum), proteção paga aos corsários (14 dias) e declarar guerra.
+- **Etapas** (`W2CH`): Defender a coroa (repelir 2 ataques), Limpar o reino (tirar tudo do Culto), Contra-ataque (conquistar 3 pontos de outros povos) e Paz para Lugunica (nenhum povo em guerra nem só em trégua). Cada etapa dá moedas e conquista, e vira a missão principal depois da coroação.
+- **Mapa de domínio**: aba Mapa › Domínio pinta a área de cada povo, mostra frentes de guerra em vermelho, bandeiras nas cidades, escudos nos postos e ⚔ nos ataques a caminho. Tocar numa bandeira abre a ficha do ponto (atacar, reforçar, diplomacia).
+- **Sala de guerra nova**: Agora (etapa, ataques a caminho, missão de front), Frentes (o que dá para atacar e reforçar), Diplomacia e Crônica. Abre pela aba Reino de qualquer lugar.
+- Saves que já estavam em guerra levam o dono de cada território para as cidades.
+- **Correção da 44**: as abas Mapa e Atividades mostravam tudo, porque a classe da aba era apagada logo depois de aplicada.
+- Testes: `tests/v45_guerra2.js`; `tests/v25_guerra.js` ficou só com os campos da Seleção.

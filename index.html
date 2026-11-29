@@ -1032,6 +1032,26 @@ html.hc #hubnav{background:#07050d;border-top-color:#9d93cf}
 .vote44 b{font-family:var(--display);font-size:28px;color:var(--c);font-weight:400}.vote44 span{color:var(--mute)}
 .pshead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
 #pessCard details{margin-top:4px}
+/* ===== Atualização 45: guerra 2.0 ===== */
+.dom45 .zone{opacity:.24;mix-blend-mode:normal}
+.domon .dom45 .zone{filter:blur(6px)}
+.dom45 .frontl{stroke:#ff4d5e;stroke-width:3;stroke-dasharray:7 6;opacity:.85}
+.dom45m .hit{fill:transparent}
+.dom45m .flag,.dom45m .shield{stroke:#0b0816;stroke-width:1.6}
+.dom45m .wpf path:first-of-type{stroke-linejoin:round}
+.dom45m .atk .flag,.dom45m .atk .shield{animation:w45p 1.6s ease-in-out infinite}
+@keyframes w45p{50%{opacity:.55}}
+.dom45m .wplb{font-size:11px;text-anchor:middle;fill:#fff;paint-order:stroke;stroke:#0b0816;stroke-width:3px;font-weight:600}
+.dom45m [data-wp]{cursor:pointer}
+.domleg{display:flex;flex-wrap:wrap;gap:6px 12px;margin:8px 0 2px}
+.domleg .dl{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;color:#e6def6}.domleg .dl i{width:10px;height:10px;border-radius:3px}
+.domleg em{font-style:normal;color:var(--mute);font-size:11.5px}
+.dip45{border:1px solid var(--line);border-left:3px solid var(--c);border-radius:12px;padding:10px 12px;background:var(--ink2);display:flex;flex-direction:column;gap:5px}
+.dip45 .dh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.dip45 .dh b{color:var(--c)}
+.st45{font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--mute);white-space:nowrap}
+.st-guerra{color:#ff8a96!important}.st-alianca{color:#7ee2a0!important}.st-paz{color:#9fd3ff!important}.st-tregua{color:#ffd28a!important}.st-rendida{color:#c9c2db!important}
+.dip45 .opb span{font-size:12.5px;color:var(--mute)}
+.chipb.warnb{border-color:#ff8a9655;color:#ffb3bc}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -9389,7 +9409,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 44 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 45 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -12092,7 +12112,7 @@ hzMark=function(){
   /* conteúdo dos cartões novos */
   try{reinoRender(rc)}catch(e){if(window.console)console.error(e)}
   try{pessRender(pc)}catch(e){if(window.console)console.error(e)}
-  var k=hzContent();hub.classList.add("hz");keys.forEach(function(x){hub.classList.toggle("hz-"+x,k===x)});["aqui","mapa","ativ"].forEach(function(x){hub.classList.remove("hz-"+x)});hub.classList.toggle("hz-aqui",false);
+  var k=hzContent();hub.classList.add("hz");keys.forEach(function(x){hub.classList.toggle("hz-"+x,k===x)});hub.classList.remove("hz-aqui");
   if(k==="ativ"){var ds=hub.querySelectorAll(':scope > details.big');if(ds.length&&![].some.call(ds,function(d){return d.open}))ds[0].open=true}
 };
 /* a barra de baixo é recriada com as cinco abas */
@@ -12156,6 +12176,317 @@ renderHub=function(){try{thrDay()}catch(e){}var pc=$("#pessCard");if(pc)pc.inner
 TUT.trono=[["👑","Corrida ao trono","As cinco candidatas disputam o apoio das cinco regiões de Lugunica. As rivais também fazem campanha todo dia."],["✦","Como ganhar apoio","Faça campanha nas cidades, cumpra missões, complete doações e vença as três provas na Capital."],["⚖","A votação","Com as provas feitas, liderando 3 regiões e depois de ver um final do Retornos, o Conselho vota. Aí começa o reinado."]];
 TUTN.trono="Corrida ao trono";
 var _hzs44=hzSet;hzSet=function(k){_hzs44(k);if(k==="reino"&&campOk())tip("trono")};
+
+
+/* ===== Atualização 45: Guerra 2.0 — cidades e postos, novos povos, diplomacia e etapas =====
+   Começa depois da coroação. Cada cidade e cada posto tem dono e guarnição. O mapa mostra o
+   domínio de cada povo. Diplomacia com opinião, trégua, paz e aliança. Quatro etapas com objetivo. */
+
+/* ---------- 1. Povos ---------- */
+var NAT2={
+ lug:{n:"Lugunica",c:"#6fa8ff"},
+ vol:{n:"Vollachia",c:"#ff5a5a",gen:"General do Império",st:"guerra",op:-40,mor:70},
+ gus:{n:"Gusteko",c:"#e8f1ff",gen:"Comandante Sagrado de Gusteko",st:"tensa",op:-25,mor:70},
+ kar:{n:"Kararagi",c:"#e4b867",gen:"Almirante de Kararagi",st:"tensa",op:10,mor:60},
+ cul:{n:"Culto da Bruxa",c:"#9a7cf0",gen:"Arcebispo encapuzado",st:"guerra",op:-100,mor:60,nodip:1,d:"Seitas escondidas dentro do reino. Não negociam."},
+ cor:{n:"Corsários das Velas",c:"#36c2b4",gen:"Capitã dos Corsários",st:"guerra",op:-30,mor:55,d:"Piratas da costa oeste. Atacam portos e aceitam pagamento por proteção."},
+ dun:{n:"Nômades de Augria",c:"#d98a4e",gen:"Chefe das Dunas",st:"tensa",op:0,mor:60,d:"Clãs do deserto do leste. Orgulhosos e desconfiados."}
+};
+NAT2.vol.d="O império do sul. Testa as fronteiras desde a coroação.";NAT2.gus.d="O reino sagrado do norte. Vê com maus olhos uma rainha nova.";NAT2.kar.d="As cidades-estado do oeste. Fazem contas antes de escolher um lado.";
+/* ---------- 2. Cidades e postos ---------- */
+var PTS=[
+ /* Lugunica */
+ ["capital","cap","lug"],["bairro","cid","lug"],["karsten","cid","lug"],["liphas","cid","lug"],["pedraferro","cid","lug"],["criadouro","cid","lug"],["vale","cid","lug"],["casa","cid","lug"],["vila","cid","lug"],["moinho","cid","lug"],["santuario","cid","lug"],["pristella","cid","lug"],["ribeirinha","cid","lug"],["farol","cid","lug"],["caravana","cid","lug"],["torre","cid","lug"],
+ ["p_sul","posto","lug","Forte da Fronteira Sul",[490,715]],["p_norte","posto","lug","Torre de Vigia do Norte",[430,320]],["p_oeste","posto","lug","Posto do Oeste",[245,420]],
+ /* Vollachia */
+ ["guaral","cid","vol"],["vollachia","cap","vol"],["acampamento","cid","vol"],["cinzas","cid","vol"],["p_vfort","posto","vol","Fortaleza do Sul",[415,895]],["p_vfront","posto","vol","Acampamento da Fronteira",[615,770]],
+ /* Gusteko */
+ ["passo","cid","gus"],["gusteko","cap","gus"],["mosteiro","cid","gus"],["p_gmur","posto","gus","Muralha Branca",[575,175]],["p_gvig","posto","gus","Vigia do Gelo",[395,245]],
+ /* Kararagi */
+ ["banok","cap","kar"],["porto","cid","kar"],["oasis","cid","kar"],["p_kar","posto","kar","Posto das Areias",[150,600]],
+ /* Culto da Bruxa: esconderijos dentro do reino */
+ ["p_cul1","posto","cul","Esconderijo da Floresta",[700,725]],["p_cul2","posto","cul","Cripta Profanada",[455,375]],["p_cul3","posto","cul","Túneis do Aqueduto",[255,555]],
+ /* Corsários */
+ ["p_cor1","posto","cor","Enseada dos Corsários",[225,330]],["p_cor2","posto","cor","Recife Negro",[110,880]],["p_corC","cap","cor","Ilha das Velas",[45,985]],
+ /* Nômades */
+ ["p_dun1","posto","dun","Oásis do Leste",[850,255]],["p_dun2","posto","dun","Acampamento das Dunas",[855,470]],["p_dunC","cap","dun","Grande Tenda",[860,360]]
+];
+var PTBY={};PTS.forEach(function(a){var p={id:a[0],t:a[1],n0:a[2],n:a[3]||(PLBY[a[0]]?PLBY[a[0]].n:a[0]),xy:a[4]||POS[a[0]],pl:PLBY[a[0]]?a[0]:null};PTBY[p.id]=p});
+var PTL={};(function(){var ids=Object.keys(PTBY);ids.forEach(function(a){PTL[a]=[]});
+  function d(a,b){var x=PTBY[a].xy,y=PTBY[b].xy;return Math.hypot(x[0]-y[0],x[1]-y[1])}
+  ids.forEach(function(a){ids.forEach(function(b){if(a<b&&d(a,b)<=175){PTL[a].push(b);PTL[b].push(a)}})});
+  ROADS.forEach(function(r){if(PTBY[r[0]]&&PTBY[r[1]]&&PTL[r[0]].indexOf(r[1])<0){PTL[r[0]].push(r[1]);PTL[r[1]].push(r[0])}});
+  /* cada ponto liga pelo menos ao vizinho mais perto */
+  ids.forEach(function(a){if(PTL[a].length)return;var best=null,bv=1e9;ids.forEach(function(b){if(b!==a&&d(a,b)<bv){bv=d(a,b);best=b}});PTL[a].push(best);PTL[best].push(a)});
+})();
+var W2NEW=false;
+function showDom(){var u=UI();u.mapd="dom";u.hz="mapa";pfSave();$("#overlay").hidden=true;renderHub();hzSet("mapa")}
+function G0(t,n){return n==="lug"?(t==="cap"?100:t==="posto"?60:60):(t==="cap"?90:t==="posto"?45:60)}
+function W2(){
+  var w=PF.w2;
+  if(!w){w=PF.w2={pt:{},rel:{},atk:[],ban:(PF.war&&PF.war.ban)||0,log:[],ch:0,c:{def:0,cap:0},fr:-1,gift:{},d0:S?S.day:0};
+    /* saves que já estavam em guerra: o dono dos territórios passa para as cidades */
+    var old=!W2NEW&&PF.war&&PF.war.on&&PF.war.ter;
+    PTS.forEach(function(a){var p=PTBY[a[0]],o=p.n0;if(old&&p.pl&&TEROF[p.pl]&&old[TEROF[p.pl]]&&p.n0!=="cul"&&p.n0!=="cor"&&p.n0!=="dun")o=old[TEROF[p.pl]].o;w.pt[p.id]={o:o,g:G0(p.t,o)}});
+    Object.keys(NAT2).forEach(function(n){if(n==="lug")return;var N=NAT2[n],st=N.st;if(old&&PF.war.rel&&PF.war.rel[n]){var r=PF.war.rel[n];st=r==="neutro"?"tensa":r==="alianca"?"alianca":r==="paz"?"paz":"guerra"}w.rel[n]={st:st,op:N.op,mor:N.mor,until:0}});
+  }
+  PTS.forEach(function(a){if(!w.pt[a[0]])w.pt[a[0]]={o:a[2],g:G0(a[1],a[2])}});
+  Object.keys(NAT2).forEach(function(n){if(n!=="lug"&&!w.rel[n])w.rel[n]={st:NAT2[n].st,op:NAT2[n].op,mor:NAT2[n].mor,until:0}});
+  if(!w.c)w.c={def:0,cap:0};if(!w.gift)w.gift={};if(!w.log)w.log=[];if(!w.atk)w.atk=[];
+  return w;
+}
+function w2on(){return !!(S&&S.mode==="free"&&PF.war&&PF.war.on&&PF.thr&&PF.thr.crowned)}
+function own(id){return W2().pt[id].o}
+function atWar(n){if(n==="lug")return false;var r=W2().rel[n];return !!r&&r.st==="guerra"}
+function friendly(n){if(n==="lug")return true;var r=W2().rel[n];return !!r&&r.st==="alianca"}
+function w2log(t){var w=W2();w.log.unshift({d:S.day,t:t});if(w.log.length>40)w.log.length=40}
+function natPts(n){return PTS.filter(function(a){return own(a[0])===n}).map(function(a){return a[0]})}
+function canAttack(id){var o=own(id);if(o==="lug"||!atWar(o))return false;return PTL[id].some(function(x){return friendly(own(x))})}
+function ptCost(id){var t=PTBY[id].t;return t==="cap"?4:t==="posto"?2:3}
+/* placeOcc e o dono do território seguem as cidades */
+placeOcc=function(loc){if(!w2on())return false;var p=PTBY[loc];if(!p)return false;var o=own(loc);return o!=="lug"&&!friendly(o)&&p.n0==="lug"};
+function w2Sync(){try{var w=WAR(),W=W2();TER.forEach(function(t){var cnt={};t.pl.forEach(function(p){if(PTBY[p]){var o=W.pt[p].o;cnt[o]=(cnt[o]||0)+1}});var best=null,bv=0;Object.keys(cnt).forEach(function(k){if(cnt[k]>bv){bv=cnt[k];best=k}});if(best&&NAT[best])w.ter[t.id].o=best})}catch(e){}}
+plSheetHTML=(function(prev){return function(id){var h=prev(id);if(!w2on()||!PTBY[id])return h;h=h.replace(/<p class="pp" style="color:[^"]*">Território:[^<]*<\/p>/,"");var o=own(id),N=NAT2[o];return h.replace('</p>','</p><p class="pp" style="color:'+N.c+'">Domínio: '+esc(N.n)+' · guarnição '+Math.round(W2().pt[id].g)+(placeOcc(id)?" (ocupado)":"")+'</p>')}})(plSheetHTML);
+
+/* ---------- 3. Etapas da guerra ---------- */
+var W2CH=[
+ {n:"Defender a coroa",d:"Repila 2 ataques contra cidades e postos de Lugunica.",ok:function(w){return w.c.def>=2},rw:500},
+ {n:"Limpar o reino",d:"Tome os esconderijos do Culto da Bruxa, e qualquer lugar que ele tenha tomado.",ok:function(){return natPts("cul").length===0},rw:800},
+ {n:"Contra-ataque",d:"Conquiste 3 cidades ou postos de outros povos.",ok:function(w){return w.c.cap>=3},rw:1100},
+ {n:"Paz para Lugunica",d:"Nenhum povo em guerra nem só em trégua: vença as capitais, assine a paz ou faça alianças.",ok:function(){return Object.keys(NAT2).every(function(n){return n==="lug"||n==="cul"||(!atWar(n)&&W2().rel[n].st!=="tregua")})&&natPts("cul").length===0},rw:2000}
+];
+function w2chCheck(){
+  var w=W2();while(w.ch<W2CH.length&&W2CH[w.ch].ok(w)){var c=W2CH[w.ch],rw=Math.round(c.rw*arcMul());S.coin+=rw;gainXP(80,true);w2log("Etapa concluída: "+c.n+".");unlock("w2ch"+(w.ch+1));
+    (function(c,rw,i){setTimeout(function(){if(!$("#overlay").hidden){toast("Etapa concluída: "+c.n+" (¤ +"+rw+")");return}uaOv("Guerra · etapa "+(i+1),"Etapa concluída: "+c.n,i===W2CH.length-1?"Os sinos tocam de novo, agora por outro motivo. Pela primeira vez desde a coroação, nenhum exército marcha contra Lugunica.":"A rainha agradece em público. A próxima etapa já começa.","¤ +"+rw+" · XP +80")},400)})(c,rw,w.ch);
+    w.ch++;if(w.ch===2){var g=w.rel.gus;if(g.st==="tensa"&&g.op<20){g.st="guerra";w2log("Gusteko rompe o silêncio e declara guerra.");setTimeout(function(){toast("⚔ Gusteko declarou guerra a Lugunica!")},2200)}}
+    if(w.ch>=W2CH.length)unlock("warpaz");}
+  pfSave();
+}
+ACH.w2ch1=["Coroa defendida","Conclua a etapa Defender a coroa."];ACH.w2ch2=["Reino limpo","Tome todos os esconderijos do Culto."];ACH.w2ch3=["Contra-ataque","Conquiste 3 cidades ou postos de outros povos."];ACH.w2ch4=["Paz para Lugunica","Termine a guerra sem nenhum povo em guerra com o reino."];
+
+/* ---------- 4. Começo, turno diário e ataques ---------- */
+warStart=function(){
+  if(!(PF.thr&&PF.thr.crowned))return;var w=WAR();if(w.on&&PF.w2)return;var fresh=!w.on;w.on=true;w.d0=S.day;postOpen();W2NEW=fresh;W2();W2NEW=false;w2Sync();pfSave();
+  var q=CAMP[PF.thr.crowned].cand;
+  var o=ovl('<p class="sec" style="margin:0">Depois da coroação · uma história "e se..."</p><h2 style="margin:0">O reinado de '+esc(q)+' começa sob ataque</h2><p style="margin:0;font-size:16.5px;line-height:1.55">Mal os sinos pararam e Vollachia já marcha no sul. Dentro do reino, o Culto da Bruxa sai das sombras. Na costa, os corsários farejam portos sem defesa. Gusteko, Kararagi e os nômades das dunas observam.</p>'+
+    '<div class="item"><div><b>Como funciona</b><span>Cada cidade e cada posto tem um dono. Veja o domínio no Mapa (aba Domínio). Ataque o que está ao lado do que é seu, defenda o que é atacado e use a diplomacia. A Sala de guerra fica na aba Reino.</span></div></div>'+
+    '<div class="item"><div><b>Primeira etapa: Defender a coroa</b><span>Repila 2 ataques contra Lugunica.</span></div></div><button class="btn primary" id="wsOk">Pela rainha!</button>');
+  sfx("bad");$("#wsOk").onclick=function(){o.hidden=true;UI().hz="reino";RUI="guerra";renderHub()};
+};
+function lugBonus2(){var c=CP(),b=0;if(c.id)b+=campRank()*3;b+=Math.min(15,Math.floor((PF.lvl||1)/2));Object.keys(NAT2).forEach(function(n){if(n!=="lug"&&friendly(n))b+=10});return b}
+warTick=function(){
+  if(!w2on())return;var w=W2();
+  /* ataques que chegaram */
+  var keep=[];w.atk.forEach(function(a){if(a.day>S.day){keep.push(a);return}
+    var pt=w.pt[a.to];if(!pt||!friendly(pt.o)){return}
+    if(a.def){w.c.def++;w2log("O ataque de "+NAT2[a.n].n+" a "+PTBY[a.to].n+" foi barrado em batalha.");return}
+    var def=pt.g+lugBonus2()+Math.random()*25,atk=a.p*(0.6+w.rel[a.n].mor/150)+Math.random()*25;
+    if(atk>def){pt.o=a.n;pt.g=30;w2log(NAT2[a.n].n+" tomou "+PTBY[a.to].n+".");toast("⚔ "+NAT2[a.n].n+" tomou "+PTBY[a.to].n+"!")}
+    else{pt.g=Math.max(10,pt.g-8);w.rel[a.n].mor=Math.max(5,w.rel[a.n].mor-5);w.c.def++;w2log(PTBY[a.to].n+" resistiu ao ataque de "+NAT2[a.n].n+".")}
+  });w.atk=keep;
+  /* novos ataques */
+  Object.keys(NAT2).forEach(function(n){if(!atWar(n))return;var r=w.rel[n];if(w.atk.some(function(a){return a.n===n}))return;if(Math.random()>(n==="cul"?0.18:0.24))return;
+    var opts=[];natPts(n).forEach(function(id){PTL[id].forEach(function(x){if(friendly(own(x))&&opts.indexOf(x)<0)opts.push(x)})});if(!opts.length)return;
+    var to=rnd(opts),p=40+Math.round(Math.random()*30)+Math.min(25,Math.round((S.day-(w.d0||0))/10));w.atk.push({n:n,to:to,day:S.day+2,p:p});w2log(NAT2[n].n+" marcha contra "+PTBY[to].n+". Chega em 2 dias.");
+    setTimeout(function(){toast("⚔ "+NAT2[n].n+" marcha contra "+PTBY[to].n+" (2 dias)")},1400);
+  });
+  /* aliados atacam inimigos em comum */
+  Object.keys(NAT2).forEach(function(n){if(!friendly(n)||n==="lug"||Math.random()>0.3)return;var t=[];natPts(n).forEach(function(id){PTL[id].forEach(function(x){if(atWar(own(x)))t.push(x)})});if(t.length){var x=rnd(t);w.pt[x].g=Math.max(5,w.pt[x].g-10);w2log(NAT2[n].n+", aliada, atacou "+PTBY[x].n+".")}});
+  /* tréguas que vencem, opinião que muda */
+  Object.keys(w.rel).forEach(function(n){var r=w.rel[n];if(r.st==="tregua"&&r.until<=S.day){r.st=r.op<0?"guerra":"tensa";w2log("A trégua com "+NAT2[n].n+" acabou"+(r.st==="guerra"?" e a guerra recomeça.":"."))}
+    if(r.st==="tensa"){r.op+=n==="gus"&&w.ch>=1?-2:(r.op<0?1:0);if(r.op<=-45){r.st="guerra";w2log(NAT2[n].n+" declarou guerra a Lugunica.");setTimeout(function(){toast("⚔ "+NAT2[n].n+" declarou guerra!")},2400)}}
+    r.mor=Math.min(100,r.mor+1)});
+  PTS.forEach(function(a){var x=w.pt[a[0]];x.g=Math.min(a[1]==="cap"?100:80,x.g+(x.o==="lug"?2:3))});
+  /* milícias locais retomam cidades do reino mal guardadas */
+  PTS.forEach(function(a){var x=w.pt[a[0]];if(PTBY[a[0]].n0!=="lug"||friendly(x.o)||x.g>=55||Math.random()>0.15)return;if(!PTL[a[0]].some(function(y){return own(y)==="lug"}))return;var was=x.o;x.o="lug";x.g=30;w2log("Milícias de "+PTBY[a[0]].n+" expulsaram "+NAT2[was].n+".");setTimeout(function(){toast("⚑ "+PTBY[a[0]].n+" foi retomada pelas milícias!")},1800)});
+  w2Sync();w2chCheck();pfSave();
+};
+
+/* ---------- 5. Batalhas ---------- */
+function w2Battle(kind,id,nat,wave,ref){
+  var t=PTBY[id].t,lv=refLv()+(wave===1?2:5)+Math.round((W2().rel[nat].mor||50)/25)+(t==="cap"?2:0);
+  var cfg=wave===1?{enemy:(t==="posto"?"Guarnição de ":"Vanguarda de ")+NAT2[nat].n,arch:nat==="cul"?"mago":nat==="cor"?"agil":"bruto",lv:lv,tier:"elite"}:{enemy:NAT2[nat].gen,arch:"chefe",lv:lv,tier:"boss"};
+  var c=levelize(Object.assign(cfg,{noadapt:true,allies:["?emilia","?rem","?ram","?beatrice"],win:"_hub",lose:"_hubl",reward:wave===1?4:8,xp:20+lv}));
+  if(wave===2){c.tr=Object.assign({},c.tr,{armor:t==="cap"?5:4,enrage:5});c.tr2={enrage:3}}
+  c.w2={k:kind,id:id,n:nat,wave:wave,ref:ref};
+  $("#overlay").hidden=true;startBattle(c);
+}
+function wavesOf(id,kind){return kind==="def"?1:(PTBY[id].t==="posto"?1:2)}
+var _eb45=endBattle;
+endBattle=function(win){
+  var cfg=B&&B.cfg,was=B&&B.done;_eb45(win);
+  if(was||!cfg||!cfg.w2)return;var x=cfg.w2,bn=$("#bNext");if(!bn)return;
+  bn.onclick=function(){
+    var o=$("#overlay");o.hidden=true;o.className="";B=null;show("hub");
+    if(win&&x.wave<wavesOf(x.id,x.k)){var o2=ovl('<p class="sec" style="margin:0">Batalha · '+esc(PTBY[x.id].n)+'</p><h2 style="margin:0">A primeira linha cai</h2><p style="margin:0;font-size:17px;line-height:1.55">Os soldados recuam, e quem comanda aparece: '+esc(NAT2[x.n].gen)+'. Se vencer agora, o golpe é decisivo.</p><button class="btn primary" id="w2Go">Enfrentar</button><button class="btn" id="w2No">Recuar com o que ganhou</button>');
+      $("#w2Go").onclick=function(){o2.hidden=true;w2Battle(x.k,x.id,x.n,x.wave+1,x.ref)};$("#w2No").onclick=function(){o2.hidden=true;w2Result(x,false,true)};return}
+    w2Result(x,win);
+  };
+};
+function w2Result(x,win,partial){
+  var w=W2(),pt=w.pt[x.id],P=PTBY[x.id],txt,eff="";
+  if(x.k==="def"){var a=w.atk[x.ref];
+    if(win){if(a)a.def=true;w.rel[x.n].mor=Math.max(0,w.rel[x.n].mor-15);pt.g=Math.min(100,pt.g+10);w.ban+=3;unlock("war1");txt=NAT2[x.n].n+" recua antes de chegar a "+P.n+".";eff="Ataque barrado · ⚑ +3 · moral inimiga −15"}
+    else{pt.g=Math.max(5,pt.g-12);txt="Vocês perdem, mas atrasam o inimigo. As defesas de "+P.n+" ficam abaladas.";eff="Guarnição −12"}
+  }else{
+    if(win&&!partial){var dmg=P.t==="posto"?999:P.t==="cap"?40:55+campRank()*3;pt.g-=dmg;w.rel[x.n].mor=Math.max(0,w.rel[x.n].mor-10);unlock("war1");
+      if(pt.g<=0){var was=pt.o;pt.o="lug";pt.g=35;if(was!=="cul")w.c.cap++;w.ban+=1;unlock("war2");var loot=Math.round((P.t==="cap"?600:P.t==="posto"?200:350)*arcMul());S.coin+=loot;txt=P.n+" agora é de Lugunica! As bandeiras da rainha sobem.";eff="Conquistado · ¤ +"+loot;w2log("Lugunica tomou "+P.n+".");
+        if(P.t==="cap"&&was!=="cul"){var r=w.rel[was];r.st="rendida";w.atk=w.atk.filter(function(a){return a.n!==was});var trib=Math.round(1500*arcMul());S.coin+=trib;eff+=" · "+NAT2[was].n+" se rende (¤ +"+trib+")";w2log(NAT2[was].n+" se rendeu.")}}
+      else{txt="Vitória! A guarnição de "+P.n+" está quase no fim.";eff="Guarnição inimiga −"+dmg+" (resta "+Math.max(0,Math.round(pt.g))+")"}}
+    else if(partial){pt.g=Math.max(5,pt.g-20);txt="Vocês recuam com a vanguarda derrotada. A guarnição de "+P.n+" ficou mais fraca.";eff="Guarnição inimiga −20"}
+    else{txt="A ofensiva falha. As tropas voltam cansadas, mas inteiras.";eff="Estandartes perdidos"}
+  }
+  w2Sync();w2chCheck();save();pfSave();dj("luta","Guerra: "+txt);
+  uaOv("Guerra · "+P.n,win?"Vitória":partial?"Recuo":"Derrota",txt,eff);
+}
+
+/* ---------- 6. Diplomacia ---------- */
+var STN={guerra:"Em guerra",tensa:"Neutro, desconfiado",tregua:"Em trégua",paz:"Em paz",alianca:"Aliado",rendida:"Rendido"};
+function opTxt(v){return v>=60?"amigável":v>=20?"cordial":v>-20?"neutra":v>-50?"fria":"hostil"}
+function dipDo(n,k){
+  var w=W2(),r=w.rel[n],N=NAT2[n],ok=false,msg="",cost=0;
+  if(k==="gift"){cost=Math.round(150*arcMul());if(S.coin<cost||w.gift[n]===S.day)return;S.coin-=cost;w.gift[n]=S.day;var g=10+campRank()*2;r.op=Math.min(100,r.op+g);msg="Os presentes chegam. A opinião de "+N.n+" melhora (+"+g+").";ok=true}
+  else if(k==="truce"){if(r.op>=-15||r.mor<40){r.st="tregua";r.until=S.day+10;w.atk=w.atk.filter(function(a){return a.n!==n});msg=N.n+" aceita uma trégua de 10 dias.";ok=true}else{r.op-=5;msg=N.n+" recusa a trégua. Ainda acham que podem vencer."}}
+  else if(k==="peace"){if(r.op>=25||r.mor<25){r.st="paz";r.until=0;w.atk=w.atk.filter(function(a){return a.n!==n});msg="Paz assinada com "+N.n+". Cada lado fica com o que tem hoje.";ok=true}else{r.op-=5;msg=N.n+" ainda não confia o bastante para assinar a paz (opinião "+Math.round(r.op)+", precisa de 25)."}}
+  else if(k==="ally"){if(r.op>=60){r.st="alianca";msg=N.n+" vira aliada de Lugunica. Agora ajuda a defender e ataca inimigos em comum.";ok=true;if(n==="kar")unlock("warkar")}else{msg=N.n+" ainda não está pronta para uma aliança (opinião "+Math.round(r.op)+", precisa de 60)."}}
+  else if(k==="pay"){cost=Math.round(400*arcMul());if(S.coin<cost)return;S.coin-=cost;r.st="tregua";r.until=S.day+14;r.op+=5;w.atk=w.atk.filter(function(a){return a.n!==n});msg="Os corsários contam as moedas e prometem deixar a costa em paz por 14 dias.";ok=true}
+  else if(k==="war"){r.st="guerra";r.op=Math.min(r.op,-40);msg="Lugunica declara guerra a "+N.n+".";ok=true}
+  w2log(msg);w2chCheck();save();pfSave();sfx(ok?"ok":"bad");return msg;
+}
+
+/* ---------- 7. Sala de guerra ---------- */
+var W2UI={tab:"agora"};
+warRoom=function(){
+  if(!w2on()){if(PF.war&&PF.war.on&&!(PF.thr&&PF.thr.crowned)){uaOv("Sala de guerra","A guerra espera uma rainha","Sem ninguém no trono, os generais não sabem a quem obedecer. Leve a sua candidata ao trono na Corrida ao trono (aba Reino).","")}return}
+  var w=W2(),ch=W2CH[w.ch],h='<p class="sec" style="margin:0">Reinado de '+esc(CAMP[PF.thr.crowned].cand)+' · Sala de guerra</p><h2 style="margin:0">Guerra entre povos</h2>';
+  h+='<div class="seg41" role="tablist" style="grid-template-columns:repeat(4,1fr)">'+[["agora","Agora"],["pontos","Frentes"],["dipl","Diplomacia"],["log","Crônica"]].map(function(x){return '<button role="tab" data-w2t="'+x[0]+'" aria-selected="'+(W2UI.tab===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
+  if(W2UI.tab==="agora"){
+    h+=ch?'<div class="mq44"><span class="mqk">Etapa '+(w.ch+1)+' de '+W2CH.length+'</span><b>'+esc(ch.n)+'</b><span>'+esc(ch.d)+'</span><span class="fine" style="margin:0">'+(w.ch===0?"Ataques repelidos: "+w.c.def+"/2":w.ch===1?"Lugares do Culto: "+natPts("cul").length:w.ch===2?"Conquistas: "+w.c.cap+"/3":"Povos em guerra: "+Object.keys(NAT2).filter(function(n){return atWar(n)}).map(function(n){return NAT2[n].n}).join(", "))+'</span></div>':'<div class="mq44"><span class="mqk">Guerra encerrada</span><b>Paz para Lugunica</b><span>Nenhum povo em guerra com o reino. Os conflitos que vierem agora são escolha sua.</span></div>';
+    var inc=w.atk.filter(function(a){return !a.def});
+    h+='<p class="sec">Ataques a caminho</p>'+(inc.length?inc.map(function(a){var i=w.atk.indexOf(a);return '<div class="item warn"><div><b>⚔ '+esc(NAT2[a.n].n)+' → '+esc(PTBY[a.to].n)+'</b><span>Chega em '+Math.max(0,a.day-S.day)+' dia(s) · força ~'+a.p+' · guarnição '+Math.round(w.pt[a.to].g)+'</span></div><button class="btn small primary" data-w2d="'+i+'">Defender</button></div>'}).join(""):'<p class="fine" style="margin:0">Nenhum ataque a caminho.</p>');
+    var done=w.fr===S.day;
+    h+='<p class="sec">Missão de front (uma por dia)</p><p class="fine" style="margin:0 0 6px">Estandartes ⚑ '+w.ban+'. Eles pagam os ataques.</p>';
+    [["Patrulha na fronteira","Uma luta contra batedores. ⚑ +2","fight"],["Comboio de suprimentos","¤ 150 e 2h. ⚑ +2, guarnição +10 no ponto mais fraco","sup"],["Espionagem","3h, sanidade −5. ⚑ +1 e moral −10 de um inimigo","spy"]].forEach(function(m){h+='<button class="btn" data-w2f="'+m[2]+'"'+((done||(m[2]==="sup"&&S.coin<150))?" disabled":"")+'><b>'+m[0]+'</b><br><span class="fine" style="margin:0">'+m[1]+'</span></button>'});
+  }else if(W2UI.tab==="pontos"){
+    h+='<p class="fine" style="margin:6px 0">Ataque cidades e postos ao lado do que é seu. Posto ⚑2 (1 batalha), cidade ⚑3 (2 batalhas), capital ⚑4 (várias vitórias). Toque em "Ver no mapa" para o domínio.</p><button class="btn small" id="w2Map">Ver no mapa</button>';
+    var att=PTS.filter(function(a){return canAttack(a[0])}).map(function(a){return a[0]});
+    h+='<p class="sec">Pode atacar agora</p>'+(att.length?att.map(function(id){var P=PTBY[id],o=own(id),c=ptCost(id);return '<div class="item"><div><b style="color:'+NAT2[o].c+'">'+esc(P.n)+'</b><span>'+esc(NAT2[o].n)+' · '+(P.t==="cap"?"capital":P.t==="posto"?"posto":"cidade")+' · guarnição '+Math.round(w.pt[id].g)+'</span></div><button class="btn small" data-w2a="'+id+'"'+(w.ban<c?" disabled":"")+'>Atacar ⚑'+c+'</button></div>'}).join(""):'<p class="fine" style="margin:0">Nada ao alcance agora. Faça as pazes ou conquiste um ponto vizinho primeiro.</p>');
+    var mine=natPts("lug").filter(function(id){return w.pt[id].g<70}).sort(function(a,b){return w.pt[a].g-w.pt[b].g}).slice(0,5);
+    if(mine.length)h+='<p class="sec">Reforçar (guarnições mais fracas)</p>'+mine.map(function(id){return '<div class="item"><div><b>'+esc(PTBY[id].n)+'</b><span>Guarnição '+Math.round(w.pt[id].g)+'</span></div><button class="btn small" data-w2r="'+id+'"'+(S.coin<200?" disabled":"")+'>¤ 200 · +20</button></div>'}).join("");
+  }else if(W2UI.tab==="dipl"){
+    Object.keys(NAT2).forEach(function(n){if(n==="lug")return;var r=w.rel[n],N=NAT2[n],pts=natPts(n).length;if(!pts&&r.st!=="alianca"&&r.st!=="paz")return;
+      var gc=Math.round(150*arcMul()),pc=Math.round(400*arcMul()),b='';
+      if(!N.nodip){
+        b+='<button class="chipb" data-dp="'+n+':gift"'+((S.coin<gc||w.gift[n]===S.day)?" disabled":"")+'>Presentes ¤ '+gc+'</button>';
+        if(r.st==="guerra")b+='<button class="chipb" data-dp="'+n+':truce">Propor trégua</button>';
+        if(r.st==="guerra"||r.st==="tregua"||r.st==="tensa")b+='<button class="chipb" data-dp="'+n+':peace">Propor paz</button>';
+        if(r.st==="paz"||r.st==="tensa")b+='<button class="chipb" data-dp="'+n+':ally">Propor aliança</button>';
+        if(n==="cor"&&r.st==="guerra")b+='<button class="chipb" data-dp="'+n+':pay"'+(S.coin<pc?" disabled":"")+'>Pagar proteção ¤ '+pc+'</button>';
+        if(r.st!=="guerra"&&r.st!=="rendida")b+='<button class="chipb warnb" data-dp="'+n+':war">Declarar guerra</button>';
+      }
+      h+='<div class="dip45" style="--c:'+N.c+'"><div class="dh"><b>'+esc(N.n)+'</b><span class="st45 st-'+r.st+'">'+STN[r.st]+(r.st==="tregua"?" · até "+(calShort?calShort(r.until):"dia "+r.until):"")+'</span></div><span class="fine" style="margin:0">'+esc(N.d||"")+'</span>'+
+        (N.nodip?'<span class="fine" style="margin:0">O Culto não negocia. Só resta tomar os esconderijos.</span>':'<div class="opb"><span>Opinião: '+opTxt(r.op)+' ('+Math.round(r.op)+')</span><div class="bar41"><i style="width:'+Math.round((r.op+100)/2)+'%;background:'+N.c+'"></i></div></div>')+
+        '<span class="fine" style="margin:0">'+pts+' ponto(s) · moral '+Math.round(r.mor)+'</span>'+(b?'<div class="chips">'+b+'</div>':'')+'</div>'});
+    h+='<p class="fine" style="margin:6px 0 0">Trégua: precisa de opinião acima de −15 ou moral inimiga baixa. Paz: opinião 25. Aliança: opinião 60. Tomar a capital de um povo faz ele se render.</p>';
+  }else{
+    h+=w.log.length?w.log.map(function(l){return '<div class="rlog"><em>'+esc(calShort?calShort(l.d):"Dia "+l.d)+'</em> '+esc(l.t)+'</div>'}).join(""):'<p class="fine">Nada ainda.</p>';
+  }
+  h+='<button class="btn primary" id="w2Ok">Fechar</button>';
+  var o=ovl(h);$("#w2Ok").onclick=function(){o.hidden=true;renderHub()};
+  o.querySelectorAll("[data-w2t]").forEach(function(b){b.onclick=function(){W2UI.tab=b.getAttribute("data-w2t");sfx("swipe");warRoom();$("#overlay").scrollTop=0}});
+  o.querySelectorAll("[data-w2d]").forEach(function(b){b.onclick=function(){var i=+b.getAttribute("data-w2d"),a=w.atk[i];if(a)w2Battle("def",a.to,a.n,1,i)}});
+  o.querySelectorAll("[data-w2a]").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-w2a"),c=ptCost(id);if(w.ban<c)return;w.ban-=c;pfSave();w2Battle("atk",id,own(id),1)}});
+  o.querySelectorAll("[data-w2r]").forEach(function(b){b.onclick=function(){var id=b.getAttribute("data-w2r");if(S.coin<200)return;S.coin-=200;w.pt[id].g=Math.min(100,w.pt[id].g+20);save();pfSave();sfx("buy");warRoom()}});
+  o.querySelectorAll("[data-dp]").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-dp").split(":");if(v[1]==="war"&&b.getAttribute("data-arm")!=="1"){b.setAttribute("data-arm","1");b.textContent="Confirmar guerra";return}var m=dipDo(v[0],v[1]);if(m)toast(m);warRoom()}});
+  var mp=$("#w2Map");if(mp)mp.onclick=function(){showDom()};
+  o.querySelectorAll("[data-w2f]").forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-w2f");w.fr=S.day;pfSave();
+    if(k==="fight"){w.ban+=2;o.hidden=true;var en=Object.keys(NAT2).filter(atWar);startHunt({enemy:"Batedores de "+NAT2[en.length?rnd(en):"vol"].n,arch:"agil",lv:refLv()+1},1);return}
+    if(k==="sup"){S.coin-=150;advanceTime(2);w.ban+=2;var weak=natPts("lug").sort(function(a,b){return w.pt[a].g-w.pt[b].g})[0];if(weak)w.pt[weak].g=Math.min(100,w.pt[weak].g+10);save();pfSave();uaOv("Sala de guerra","Comboio entregue","Carroças cheias de grãos, flechas e cobertores chegam a "+(weak?PTBY[weak].n:"um posto")+".","⚑ +2 · guarnição +10",function(){warRoom()});return}
+    advanceTime(3);S.san=clamp(S.san-5,0,100);w.ban+=1;var en2=Object.keys(NAT2).filter(atWar);if(en2.length){var e=rnd(en2);w.rel[e].mor=Math.max(0,w.rel[e].mor-10)}save();pfSave();uaOv("Sala de guerra","Espionagem","Você volta com mapas copiados e ordens roubadas.","⚑ +1"+(en2.length?" · moral de "+NAT2[e].n+" −10":""),function(){warRoom()});
+  }});
+};
+/* o botão antigo da Capital passa a usar a sala nova */
+PAX.forEach(function(f,i){if(String(f).indexOf('data-ac="war"')>=0)PAX[i]=function(lf){if(!w2on())return "";var h="";if(lf.loc==="capital"){var n=W2().atk.filter(function(a){return !a.def}).length;h+='<button class="act" data-ac="war"><b>Sala de guerra</b><span>'+(n?"⚔ "+n+" ataque(s) a caminho":"Etapa: "+(W2CH[W2().ch]?W2CH[W2().ch].n:"paz"))+' · ⚑ '+W2().ban+'</span></button>'}
+  if(placeOcc(lf.loc))h+='<button class="act" data-ac="warfront"><b>⚔ Lugar ocupado</b><span>'+esc(NAT2[own(lf.loc)].n)+' controla este lugar. Retome pela Sala de guerra</span></button>';return h}});
+PAH.push(function(a){if(a==="war"){W2UI.tab="agora";warRoom();return true}if(a==="warfront"){W2UI.tab="pontos";warRoom();return true}return false});
+
+/* ---------- 8. Mapa de domínio ---------- */
+function domLayer(){
+  var w=W2(),g='<g class="dom45">';
+  PTS.forEach(function(a){var P=PTBY[a[0]],o=w.pt[a[0]].o;g+='<circle cx="'+P.xy[0]+'" cy="'+P.xy[1]+'" r="'+(P.t==="cap"?78:P.t==="posto"?48:60)+'" fill="'+NAT2[o].c+'" class="zone"/>'});
+  var seen={};PTS.forEach(function(a){PTL[a[0]].forEach(function(b){var k=a[0]<b?a[0]+b:b+a[0];if(seen[k])return;seen[k]=1;var oa=own(a[0]),ob=own(b);if(oa!==ob&&((friendly(oa)&&atWar(ob))||(friendly(ob)&&atWar(oa)))){var x=PTBY[a[0]].xy,y=PTBY[b].xy;g+='<line x1="'+x[0]+'" y1="'+x[1]+'" x2="'+y[0]+'" y2="'+y[1]+'" class="frontl"/>'}})});
+  g+='</g>';return g;
+}
+function domMarks(){
+  var w=W2(),g='<g class="dom45m">';
+  PTS.forEach(function(a){var P=PTBY[a[0]],o=w.pt[a[0]].o,c=NAT2[o].c,x=P.xy[0],y=P.xy[1],atk=canAttack(a[0]),inc=w.atk.some(function(t){return !t.def&&t.to===a[0]});
+    if(P.pl){var fx=x+15,fy=y-24;g+='<g class="wpf'+(atk?" atk":"")+'" data-wp="'+a[0]+'" role="button" tabindex="0" aria-label="'+esc(P.n)+', '+esc(NAT2[o].n)+'"><circle cx="'+(fx+4)+'" cy="'+(fy+6)+'" r="15" class="hit"/><path d="M'+fx+' '+(fy+14)+'V'+fy+'h10l-2.5 3.5 2.5 3.5h-10" fill="'+c+'" class="flag"/></g>'}
+    else{g+='<g class="wpo'+(atk?" atk":"")+'" data-wp="'+a[0]+'" role="button" tabindex="0" aria-label="'+esc(P.n)+', '+esc(NAT2[o].n)+'"><circle cx="'+x+'" cy="'+y+'" r="18" class="hit"/><path d="M'+(x-9)+' '+(y-8)+'h18v7c0 6-4.5 9-9 11-4.5-2-9-5-9-11z" fill="'+c+'" class="shield"/><text x="'+x+'" y="'+(y+30)+'" class="wplb">'+esc(P.n)+'</text></g>'}
+    if(inc)g+='<text x="'+(x-26)+'" y="'+(y-14)+'" class="watk">⚔</text>';
+  });
+  return g+'</g>';
+}
+var _ms45=mapSVG;
+mapSVG=function(lf){
+  var s=_ms45(lf);if(!w2on())return s;
+  s=s.replace(/<g class="polit">[\s\S]*?<\/g>/,"");
+  if(UI().mapd==="dom"){s=s.replace(/(<g class="wnode)/,domLayer()+"$1");s=s.replace(/<\/svg>/,domMarks()+"</svg>").replace('class="wmap wbig m2','class="wmap wbig m2 domon')}
+  return s;
+};
+function wpCard(id){
+  var w=W2(),P=PTBY[id],o=own(id),N=NAT2[o],pt=w.pt[id],c=ptCost(id),r=w.rel[o];
+  var h='<p class="sec" style="margin:0;color:'+N.c+'">'+esc(N.n)+(o!=="lug"?" · "+STN[r.st]:"")+'</p><h2 style="margin:0">'+esc(P.n)+'</h2><p style="margin:0;color:var(--mute)">'+(P.t==="cap"?"Capital":P.t==="posto"?"Posto":"Cidade")+' · guarnição '+Math.round(pt.g)+'</p><div class="bar41"><i style="width:'+Math.min(100,pt.g)+'%;background:'+N.c+'"></i></div>';
+  if(o==="lug")h+='<button class="btn" data-wc="r"'+(S.coin<200||pt.g>=100?" disabled":"")+'>Reforçar · ¤ 200 · +20</button>';
+  else if(canAttack(id))h+='<button class="btn primary" data-wc="a"'+(w.ban<c?" disabled":"")+'>Atacar · ⚑'+c+' (você tem '+w.ban+')</button>';
+  else if(atWar(o))h+='<p class="fine" style="margin:0">Fora de alcance: conquiste um ponto vizinho primeiro.</p>';
+  else h+='<p class="fine" style="margin:0">'+esc(N.n)+' não está em guerra com Lugunica.</p>';
+  if(o!=="lug"&&!N.nodip)h+='<button class="btn" data-wc="d">Diplomacia com '+esc(N.n)+'</button>';
+  if(P.pl&&PLBY[P.pl]&&PLBY[P.pl].arc<=arcReach()&&L().loc!==P.pl)h+='<button class="btn" data-wc="v">Ver o lugar no mapa</button>';
+  h+='<button class="btn" id="wcX">Fechar</button>';
+  var ov=ovl(h);$("#wcX").onclick=function(){ov.hidden=true};
+  ov.querySelectorAll("[data-wc]").forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-wc");
+    if(k==="r"){S.coin-=200;pt.g=Math.min(100,pt.g+20);save();pfSave();sfx("buy");wpCard(id);return}
+    if(k==="a"){if(w.ban<c)return;w.ban-=c;pfSave();w2Battle("atk",id,o,1);return}
+    if(k==="d"){W2UI.tab="dipl";warRoom();return}
+    if(k==="v"){ov.hidden=true;UI().mapd="map";MAPSEL=P.pl;renderHub();try{mapSheet(true)}catch(e){}}}});
+}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#hub [data-wp]");if(!t)return;e.stopPropagation();e.preventDefault();wpCard(t.getAttribute("data-wp"))},true);
+/* sub-abas do Mapa: Mapa | Domínio, e a legenda */
+var _hzm45=hzMark;
+hzMark=function(){
+  _hzm45();
+  try{var card=$("#hMapCard");if(!card)return;var bar=$("#mapSub");
+    if(!w2on()){if(bar)bar.remove();var lg=$("#domLeg");if(lg)lg.remove();return}
+    var m=UI().mapd==="dom"?"dom":"map";
+    if(!bar){bar=document.createElement("div");bar.id="mapSub";bar.className="hzsub";bar.setAttribute("role","tablist");card.insertBefore(bar,card.firstChild)}
+    bar.setAttribute("data-hz","mapa");bar.innerHTML='<button role="tab" data-md="map" aria-selected="'+(m==="map")+'">Mapa</button><button role="tab" data-md="dom" aria-selected="'+(m==="dom")+'">Domínio</button>';
+    bar.onclick=function(e){var b=e.target.closest&&e.target.closest("[data-md]");if(!b)return;UI().mapd=b.getAttribute("data-md");pfSave();sfx("swipe");renderHub()};
+    var lg2=$("#domLeg");if(m==="dom"){if(!lg2){lg2=document.createElement("div");lg2.id="domLeg";lg2.className="domleg";var mw=card.querySelector(".mapwrap");if(mw)mw.insertAdjacentElement("afterend",lg2)}
+      lg2.setAttribute("data-hz","mapa");lg2.innerHTML=Object.keys(NAT2).map(function(n){var k=natPts(n).length;if(!k)return "";var st=n==="lug"?"":W2().rel[n].st;return '<span class="dl"><i style="background:'+NAT2[n].c+'"></i>'+esc(NAT2[n].n)+' · '+k+(st?' <em class="st-'+st+'">'+esc(STN[st].split(",")[0].toLowerCase())+'</em>':'')+'</span>'}).join("")+'<span class="fine" style="margin:4px 0 0;display:block">Toque numa bandeira ou num escudo para atacar, reforçar ou negociar. Linhas vermelhas são frentes de guerra.</span>'}
+    else if(lg2)lg2.remove();
+  }catch(e){if(window.console)console.error(e)}
+};
+/* aba Reino › Guerra mostra a etapa */
+var _rr45=reinoRender;
+reinoRender=function(el){
+  if(RUI==="guerra"&&w2on()){
+    _rr45(el);try{var w=W2(),ch=W2CH[w.ch],body=el.querySelector(".rbody");if(!body)return;var inc=w.atk.filter(function(a){return !a.def}).length;
+      body.innerHTML=(ch?'<div class="item"><div><b>Etapa '+(w.ch+1)+': '+esc(ch.n)+'</b><span>'+esc(ch.d)+'</span></div></div>':'<div class="item got"><div><b>Paz para Lugunica</b><span>A guerra acabou.</span></div></div>')+
+        '<div class="item'+(inc?" warn":"")+'"><div><b>'+(inc?"⚔ "+inc+" ataque(s) a caminho":"Fronteiras calmas")+'</b><span>Lugunica tem '+natPts("lug").length+' cidades e postos. Estandartes ⚑ '+w.ban+'.</span></div><button class="btn small primary" data-rwar="1">Sala de guerra</button></div>'+
+        '<button class="btn small" id="rDom">Ver o domínio no mapa</button>'+w.log.slice(0,3).map(function(l){return '<div class="rlog"><em>'+esc(calShort?calShort(l.d):"Dia "+l.d)+'</em> '+esc(l.t)+'</div>'}).join("");
+      body.querySelector("[data-rwar]").onclick=function(){W2UI.tab="agora";warRoom()};
+      $("#rDom").onclick=function(){showDom()};
+    }catch(e){}
+    return;
+  }
+  _rr45(el);
+};
+/* missão principal depois da coroação = etapa da guerra */
+var _ts45=thrStep;
+thrStep=function(){var s=_ts45();if(s&&s.done&&w2on()){var w=W2(),ch=W2CH[w.ch];if(ch)return {t:"Guerra · "+ch.n,d:ch.d,p:Math.round(w.ch/W2CH.length*100),done:0}}return s};
+/* emboscada em lugar ocupado usa o novo dono */
+terOwn=function(id){try{if(w2on()){var t=TERBY[id];if(t){var cnt={};t.pl.forEach(function(p){if(PTBY[p]){var o=own(p);cnt[o]=(cnt[o]||0)+1}});var best=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]})[0];if(best&&NAT[best])return best}}}catch(e){}return WAR().ter[id].o};
+TUT.war=[["⚑","Cidades e postos","Cada cidade e cada posto tem dono. Veja tudo no Mapa, na aba Domínio. Toque numa bandeira para agir."],["⚔","Atacar e defender","Ataque o que está ao lado do que é seu, pagando com Estandartes. Defenda os ataques a caminho na Sala de guerra."],["✉","Diplomacia","Presentes melhoram a opinião. Com opinião alta, dá para propor trégua, paz e aliança. O Culto não negocia."]];
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

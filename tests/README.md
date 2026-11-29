@@ -28,6 +28,7 @@ node tests/harness.js tests/v41_selecao.js   # quartel do campo: missões, doaç
 node tests/harness.js tests/v42_chefes_desafio.js   # falas dos chefes e Modo Desafio
 node tests/harness.js tests/v43_estrada_mercado.js   # notícias do mercado e encontros na estrada
 node tests/harness.js tests/v44_trono.js   # corrida ao trono e hub em cinco abas
+node tests/harness.js tests/v45_guerra2.js   # guerra 2.0: cidades e postos, povos, diplomacia, etapas, domínio
 ```
 
 Saída esperada no fim: `no page errors`. Linhas `FAIL` indicam passo de teste quebrado.
