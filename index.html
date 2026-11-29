@@ -1010,6 +1010,28 @@ html.hc #hubnav{background:#07050d;border-top-color:#9d93cf}
 .mev43{display:flex;flex-direction:column;gap:4px;border:1px solid #6a5a2a;background:rgba(217,178,111,.08);border-radius:12px;padding:9px 12px}
 .mev43 b{font-size:13.5px;color:#e8c98a}.mev43 span{font-size:13.5px;line-height:1.4;color:#efe7d6}.mev43 em{font-style:normal;color:var(--mute);font-size:12px}
 .mevtag{color:#e8c98a;font-weight:600}
+/* ===== Atualização 44: Corrida ao trono e hub em cinco abas ===== */
+#hub.hz-lugar [data-hz]:not([data-hz~="lugar"]),#hub.hz-reino [data-hz]:not([data-hz~="reino"]),#hub.hz-pess [data-hz]:not([data-hz~="pess"]){display:none!important}
+#hubnav.n5{grid-template-columns:repeat(5,1fr);gap:2px}
+#hubnav.n5 button{font-size:11px}
+#hubnav button.dot{position:relative}#hubnav button.dot::after{content:"";position:absolute;top:8px;right:calc(50% - 16px);width:8px;height:8px;border-radius:50%;background:#ffb38a;box-shadow:0 0 0 2px #100c1b}
+.hzsub{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:4px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.2);margin:0 0 10px}
+.hzsub button{background:none;border:0;color:var(--mute);font:inherit;font-size:14px;padding:9px 4px;border-radius:9px;cursor:pointer}
+.hzsub button[aria-selected="true"]{background:var(--ink3);color:var(--paper);box-shadow:inset 0 0 0 1px var(--line)}
+.mqline{display:flex;flex-direction:column;align-items:flex-start;gap:1px;width:100%;text-align:left;margin:0 0 10px;padding:9px 12px;border-radius:12px;border:1px solid #6a5a2a;background:linear-gradient(90deg,rgba(217,178,111,.12),rgba(217,178,111,.03));color:var(--paper);font:inherit;cursor:pointer}
+.mqline .mqk,.mq44 .mqk{font-size:11.5px;color:#e8c98a;font-weight:600}.mqline b{font-size:14.5px}
+.mq44{display:flex;flex-direction:column;gap:3px;padding:11px 12px;border-radius:12px;border:1px solid #6a5a2a;background:linear-gradient(180deg,rgba(217,178,111,.12),rgba(217,178,111,.03))}
+.mq44 b{font-size:16px;font-family:var(--display);font-weight:400}.mq44>span:not(.mqk){font-size:13.5px;color:#e6dcc8;line-height:1.45}.mq44 .bar41 i{background:#e8c98a}.mq44 .btn{align-self:flex-start;margin-top:4px}
+.rbody{display:flex;flex-direction:column;gap:8px;margin-top:8px}
+.reg44{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:var(--ink2)}.reg44.lock{opacity:.55}
+.reg44 .rh{display:flex;justify-content:space-between;gap:8px;align-items:baseline}.reg44 .rh b{font-size:14.5px}.reg44 .rh span{font-size:12.5px;color:var(--mute);text-align:right}
+.reg44 .stk{display:flex;height:10px;border-radius:5px;overflow:hidden;margin:7px 0 5px;background:#000}.reg44 .stk i{display:block;height:100%}.reg44 .stk i.me{box-shadow:inset 0 0 0 2px #fff}
+.reg44 .lg{display:flex;flex-wrap:wrap;gap:4px 10px}.reg44 .lg span{font-size:12px;color:var(--mute);display:inline-flex;align-items:center;gap:4px}.reg44 .lg i{width:8px;height:8px;border-radius:50%}
+.rlog{font-size:13px;line-height:1.4;color:#d9d1ea;padding:6px 0;border-top:1px solid rgba(255,255,255,.06)}.rlog em{font-style:normal;color:var(--mute);font-size:12px;margin-right:4px}
+.vote44{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px;border-radius:14px;border:1px solid var(--c);background:radial-gradient(circle at 50% 0,color-mix(in srgb,var(--c) 25%,transparent),transparent 70%)}
+.vote44 b{font-family:var(--display);font-size:28px;color:var(--c);font-weight:400}.vote44 span{color:var(--mute)}
+.pshead{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+#pessCard details{margin-top:4px}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -9367,7 +9389,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 43 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 44 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -11822,6 +11844,318 @@ goPlace=function(id){
 ACH.estrada=["Gente da estrada","Viva 10 encontros na estrada."];
 var _uo43=uaOv;
 uaOv=function(tag,title,txt,eff,next){if(tag==="Estrada"){var c=PF.roadN=(PF.roadN||0)+1;if(c>=10)unlock("estrada");pfSave()}return _uo43(tag,title,txt,eff,next)};
+
+
+/* ===== Atualização 44: Corrida ao trono (missão principal do Modo Livre) e hub em cinco abas =====
+   A Seleção Real vira uma disputa de verdade: as cinco candidatas brigam pelo apoio das cinco
+   regiões de Lugunica. A votação que coroa a sua candidata só acontece depois do fim da história
+   (é um "e se...", não é cânone). A guerra entre impérios só começa com uma rainha no trono. */
+
+/* ---------- 1. Estado ---------- */
+var REG=["T_cen","T_mid","T_mat","T_oes","T_aug"];
+var REG0={T_cen:{emilia:10,crusch:25,priscilla:20,anastasia:25,felt:20},T_mid:{emilia:15,crusch:30,priscilla:20,anastasia:20,felt:15},T_mat:{emilia:35,crusch:15,priscilla:15,anastasia:15,felt:20},T_oes:{emilia:10,crusch:15,priscilla:25,anastasia:35,felt:15},T_aug:{emilia:15,crusch:20,priscilla:30,anastasia:20,felt:15}};
+function THR(){
+  var t=PF.thr;
+  if(!t){t=PF.thr={sup:{},prov:{},day:-1,log:[],crowned:null,camp:{}};REG.forEach(function(r){t.sup[r]=Object.assign({},REG0[r])})}
+  if(!t.prov)t.prov={};if(!t.log)t.log=[];if(!t.camp)t.camp={};REG.forEach(function(r){if(!t.sup[r])t.sup[r]=Object.assign({},REG0[r])});
+  return t;
+}
+function regOpen(r){var T=TERBY[r];return !!T&&T.pl.some(function(p){return PLBY[p]&&PLBY[p].arc<=arcReach()})}
+function regOf(loc){var t=TEROF[loc];return REG.indexOf(t)>=0?t:null}
+function supAdd(r,c,x){
+  var s=THR().sup[r];if(!s||!s[c]&&s[c]!==0)return 0;x=Math.max(-s[c]+2,Math.min(x,98-s[c]));
+  var others=Object.keys(s).filter(function(k){return k!==c}),tot=others.reduce(function(a,k){return a+Math.max(0,s[k]-2)},0);
+  if(x>0&&tot<=0)return 0;
+  others.forEach(function(k){var share=tot>0?(Math.max(0,s[k]-2)/tot):(1/others.length);s[k]=Math.max(2,s[k]-x*share)});
+  s[c]+=x;var sum=Object.keys(s).reduce(function(a,k){return a+s[k]},0);Object.keys(s).forEach(function(k){s[k]=s[k]*100/sum});
+  pfSave();return x;
+}
+function supMine(r){var c=CP().id;return c?THR().sup[r][c]:0}
+function supRank(r,c){var s=THR().sup[r],v=s[c];return 1+Object.keys(s).filter(function(k){return s[k]>v}).length}
+function leads(){var c=CP().id;if(!c)return 0;return REG.filter(function(r){return supRank(r,c)===1}).length}
+function thrLog(t){var T=THR();T.log.unshift({d:S.day,t:t});if(T.log.length>20)T.log.length=20}
+function thrBoost(r,x,why){var c=CP().id;if(!c||!campOk()||THR().crowned)return 0;var v=supAdd(r,c,x);if(v>0.05&&why)setTimeout(function(){toast(CAMP[c].cand+": +"+v.toFixed(1)+"% em "+TERBY[r].n)},500);return v}
+function thrBoostAll(x){REG.forEach(function(r){if(regOpen(r))thrBoost(r,x)})}
+
+/* ---------- 2. Rivais fazem campanha todo dia ---------- */
+var RIVT={
+ emilia:["visitou as aldeias e ouviu cada morador, um por um","ajudou a reconstruir uma ponte com as próprias mãos"],
+ crusch:["fez um juramento público na praça, sem uma palavra falsa","mandou a guarda de Karsten proteger as estradas"],
+ priscilla:["deu um banquete que ninguém vai esquecer tão cedo","desafiou um nobre em público, e ganhou"],
+ anastasia:["abriu uma feira com preços baixos para todos","fechou contratos com os mercadores da região"],
+ felt:["distribuiu pão no bairro mais pobre","prometeu derrubar os privilégios dos nobres"]
+};
+function thrDay(){
+  if(!S||S.mode!=="free"||!campOk())return;var T=THR();if(T.day===S.day||T.crowned)return;var first=T.day<0;T.day=S.day;if(first){pfSave();return}
+  var me=CP().id;
+  Object.keys(CAMP).forEach(function(c){if(c===me)return;if(Math.random()<0.6){var rs=REG.filter(regOpen);if(!rs.length)return;var r=rnd(rs);supAdd(r,c,1+Math.random()*2)}});
+  if(Math.random()<0.3){var rv=Object.keys(CAMP).filter(function(c){return c!==me}),c=rnd(rv),rs2=REG.filter(regOpen);if(rs2.length){var r2=rnd(rs2),g=supAdd(r2,c,4+Math.random()*2);T.hot={r:r2,c:c,d:S.day};
+    var txt=CAMP[c].cand+" "+rnd(RIVT[c])+" em "+TERBY[r2].n+" (+"+g.toFixed(0)+"%).";thrLog(txt);setTimeout(function(){toast("👑 "+txt)},1600)}}
+  pfSave();
+}
+
+/* ---------- 3. Fazer campanha nas cidades ---------- */
+function campHere(){var lf=L(),r=regOf(lf.loc),p=PLBY[lf.loc];return !!(r&&p&&!p.dg&&CP().id&&campOk()&&!THR().crowned&&!placeOcc(lf.loc))}
+function campDone(){return THR().camp[L().loc]===S.day}
+function campMult(){var r=1+campRank()*0.15;var T=THR();if(T.hot&&T.hot.d>=S.day-1&&T.hot.r===regOf(L().loc))r*=1.5;return r}
+function campaignMenu(){
+  var lf=L(),r=regOf(lf.loc),c=CP().id,k=CAMP[c],p=PLBY[lf.loc],mine=supMine(r),pos=supRank(r,c),T=THR(),hot=T.hot&&T.hot.d>=S.day-1&&T.hot.r===r;
+  var cost=Math.round(80*arcMul());
+  var h='<p class="sec" style="margin:0">'+esc(k.n)+' · '+esc(TERBY[r].n)+'</p><h2 style="margin:0">Campanha em '+esc(p.s||p.n)+'</h2>'+
+    '<p style="margin:0;color:var(--mute)">Apoio a '+esc(k.cand)+' nesta região: <b style="color:'+k.c+'">'+mine.toFixed(1)+'%</b> ('+pos+'º lugar). Uma campanha por dia em cada cidade.'+(hot?' <b style="color:#ffb38a">Uma rival acabou de passar por aqui: sua resposta vale 50% a mais hoje.</b>':'')+'</p>';
+  var opts=[["disc","Discursar na praça","2h. Precisa de sanidade 30. Apoio maior com boa reputação."],["ouv","Ouvir os moradores","2h. Apoio menor, mas sempre funciona, e rende experiência."],["fest","Patrocinar uma festa","¤ "+cost+". Apoio alto e sem gastar tempo."]];
+  opts.forEach(function(o){var bad=campDone()||(o[0]==="disc"&&S.san<30)||(o[0]==="fest"&&S.coin<cost);h+='<button class="btn" data-cp="'+o[0]+'"'+(bad?" disabled":"")+'><b>'+o[1]+'</b><br><span class="fine" style="margin:0">'+o[2]+'</span></button>'});
+  if(campDone())h+='<p class="fine" style="margin:0">Você já fez campanha aqui hoje.</p>';
+  h+='<button class="btn" id="cpX">Voltar</button>';
+  var o=ovl(h);$("#cpX").onclick=function(){o.hidden=true;renderHub()};
+  o.querySelectorAll("[data-cp]").forEach(function(b){b.onclick=function(){
+    var kk=b.getAttribute("data-cp"),m=campMult(),g,txt,fx={};T.camp[lf.loc]=S.day;
+    if(kk==="disc"){advanceTime(2);var rep=lf.rep||0;g=(2.5+Math.min(2.5,rep/30))*m;fx={san:-3};txt=rnd(["Você sobe num caixote e fala de "+k.cand+" como quem fala de uma amiga. Algumas pessoas ficam até o fim.","A praça fica em silêncio quando você conta por que acredita em "+k.cand+". Depois, alguém começa a aplaudir."])}
+    else if(kk==="ouv"){advanceTime(2);g=1.8*m;fx={xp:10,rep:1};txt=rnd(["Você ouve reclamações sobre impostos, estradas e o preço do pão. Anota tudo. Eles percebem que alguém finalmente escutou.","Uma senhora conta a história da cidade inteira. No fim, ela promete votar em quem mandou você."])}
+    else{g=3.5*m;fx={c:-cost};txt="Música, comida e bandeirinhas com as cores do campo. A cidade vai lembrar dessa festa, e de quem pagou por ela."}
+    var e=applyLF(fx),v=thrBoost(r,g);campAdd(1);thrLog("Campanha em "+(p.s||p.n)+": +"+v.toFixed(1)+"% para "+k.cand+".");
+    dj("vida","Fez campanha por "+k.cand+" em "+(p.s||p.n)+".");pfSave();save();
+    uaOv(k.n,"Campanha em "+(p.s||p.n),txt,"Apoio em "+TERBY[r].n+" +"+v.toFixed(1)+"%"+(e?" · "+e:"")+" · Influência +1");
+  }});
+}
+PAX.push(function(lf){if(!S||S.mode!=="free"||!campHere())return "";var r=regOf(lf.loc);return '<button class="act" data-ac="campanha"'+(campDone()?" disabled":"")+'><b>Fazer campanha</b><span>'+(campDone()?"Já fez campanha aqui hoje":esc(CAMP[CP().id].cand)+" tem "+supMine(r).toFixed(0)+"% em "+esc(TERBY[r].n))+'</span></button>'});
+PAH.push(function(a){if(a==="campanha"){campaignMenu();return true}return false});
+ACAT.forEach(function(c){if(c[0]==="polit")c[2]=/^(camp|ctask|camphq|campanha|prova:.*|voto|war|warfront)$/});
+
+/* outras ações também dão apoio */
+var _mc44=mClaim;mClaim=function(i){var m=CP41().mb.sl[i],r=m&&m.k==="visit"&&m.p?regOf(m.p):regOf(L().loc);var e=_mc44(i);if(e&&r)thrBoost(r,1.5);return e};
+var _dg44=donGive;donGive=function(id,b,i){var was=dDone(id,b),r=_dg44(id,b,i);if(!was&&dDone(id,b)&&id===CP().id)thrBoostAll(2);return r};
+
+/* ---------- 4. Provas da Seleção ---------- */
+var PROV=[
+ {id:"debate",n:"Debate na Capital",rk:1,d:"Responda às perguntas do povo, na praça da Capital, do jeito que a sua candidata responderia."},
+ {id:"duelo",n:"Duelo de cavaleiros",rk:2,d:"Enfrente o cavaleiro da rival mais forte, diante da corte."},
+ {id:"conselho",n:"Audiência com o Conselho",rk:3,d:"Convença os Sábios de que o seu campo está pronto para governar. Exige 2 pacotes de doação e 5 missões cumpridas."}
+];
+var VAL={emilia:"igual",crusch:"honra",priscilla:"forca",anastasia:"lucro",felt:"povo"};
+var DEB=[
+ ["Um fazendeiro grita: 'E os impostos? Mal sobra para comer!'",[["igual","Ninguém deve passar fome por causa de quem nasceu ou de onde veio."],["honra","Os impostos serão justos, e cada moeda terá prestação de contas."],["forca","Quem trabalha e luta pelo reino não vai pagar para os preguiçosos."],["lucro","Com mais comércio, todo mundo ganha, e o imposto pesa menos."],["povo","Os nobres vão pagar primeiro. Depois a gente conversa."]]],
+ ["Uma mulher pergunta: 'E os semi-humanos? Vão ter os mesmos direitos?'",[["igual","Sim. Ninguém será julgado pela origem."],["honra","A lei vale para todos, sem exceção e sem mentira."],["forca","Quem provar seu valor terá lugar, seja quem for."],["lucro","Cada pessoa que trabalha faz o reino crescer. Isso basta."],["povo","Se vivem aqui, são do povo. E o povo vem primeiro."]]],
+ ["Um soldado quer saber: 'E se Vollachia atacar?'",[["igual","Vamos proteger cada aldeia, inclusive as mais esquecidas."],["honra","Cumpriremos os tratados. E defenderemos cada palavra dada."],["forca","Que venham. Este reino não se ajoelha."],["lucro","Guerra é cara. Melhor um acordo que lucre para os dois lados."],["povo","Quem luta é o povo. Então o povo decide."]]],
+ ["Um estudante pergunta: 'O que muda para quem não tem dinheiro?'",[["igual","As escolas e as bibliotecas vão abrir para todos."],["honra","Cargos serão dados por mérito, nunca por sobrenome."],["forca","Quem tiver coragem vai ter chance. O resto é desculpa."],["lucro","Mais mercado, mais trabalho, mais moeda no bolso."],["povo","Tudo. Começando pelo bairro mais pobre da Capital."]]]
+];
+function provDone(id){return !!THR().prov[id]}
+function provOpen(p){return CP().id&&campRank()>=p.rk}
+function provHere(){return L().loc==="capital"}
+function debate(){
+  var c=CP().id,k=CAMP[c],qs=DEB.slice().sort(function(){return Math.random()-.5}).slice(0,3),i=0,score=0;
+  function step(){
+    if(i>=qs.length){finish();return}var q=qs[i],ans=q[1].slice().sort(function(){return Math.random()-.5}).slice(0,3);if(!ans.some(function(a){return a[0]===VAL[c]}))ans[0]=q[1].filter(function(a){return a[0]===VAL[c]})[0];ans.sort(function(){return Math.random()-.5});
+    var h='<p class="sec" style="margin:0">Debate na Capital · pergunta '+(i+1)+' de 3</p><h2 style="margin:0">A praça escuta</h2><p style="margin:0;font-size:17px;line-height:1.55">'+esc(q[0])+'</p><p class="fine" style="margin:0">Responda como '+esc(k.cand)+' responderia: “'+esc(k.lema)+'”</p>'+
+      ans.map(function(a,j){return '<button class="btn" data-db="'+j+'">'+esc(a[1])+'</button>'}).join("");
+    var o=ovl(h);o.querySelectorAll("[data-db]").forEach(function(b){b.onclick=function(){var a=ans[+b.getAttribute("data-db")];if(a[0]===VAL[c]){score++;sfx("ok");toast("A praça aplaude!")}else{sfx("bad");toast("Murmúrios. Não era bem isso.")}i++;step()}});
+  }
+  function finish(){
+    advanceTime(2);var ok=score>=2;THR().prov.debate=ok?1:0;var e="";
+    if(ok){thrBoostAll(1.5+score);thrBoost("T_cen",3);campAdd(5);e="Apoio +"+(1.5+score)+"% em todas as regiões · Influência +5";thrLog("Venceu o Debate na Capital ("+score+"/3).");unlock("prova1")}
+    else{THR().prov.debate_try=S.day;e="Tente de novo amanhã"}
+    pfSave();save();uaOv("Debate na Capital",ok?"Vitória no debate":"Não foi dessa vez",ok?"Você acertou "+score+" de 3. As pessoas saem da praça falando de "+k.cand+".":"Você acertou "+score+" de 3. O povo ainda não se convenceu. Volte amanhã com a cabeça fresca.",e,function(){renderHub()});
+  }
+  step();
+}
+var KNIGHT={emilia:"Guarda da Mansão",crusch:"Wilhelm, o Espadachim",priscilla:"Al, o cavaleiro de elmo",anastasia:"Julius, cavaleiro de Anastasia",felt:"Reinhard, o Santo da Espada"};
+function strongRival(){var me=CP().id,best=null,bv=-1;Object.keys(CAMP).forEach(function(c){if(c===me)return;var v=REG.reduce(function(a,r){return a+THR().sup[r][c]},0);if(v>bv){bv=v;best=c}});return best}
+function duel(){
+  var r=strongRival(),lv=refLv()+4+(r==="felt"?3:0);
+  var cfg=levelize({enemy:KNIGHT[r],arch:r==="priscilla"?"bruto":"agil",lv:lv,tier:"boss",noadapt:true,allies:["?emilia","?rem","?ram","?beatrice"],win:"_hub",lose:"_hubl",reward:8,xp:30+lv});
+  cfg.thr={k:"duel",r:r};advanceTime(1);$("#overlay").hidden=true;startBattle(cfg);
+}
+var _eb44=endBattle;
+endBattle=function(win){
+  var cfg=B&&B.cfg,was=B&&B.done;_eb44(win);
+  if(was||!cfg||!cfg.thr)return;var x=cfg.thr,bn=$("#bNext");if(!bn)return;
+  bn.onclick=function(){var o=$("#overlay");o.hidden=true;o.className="";B=null;show("hub");
+    var k=CAMP[CP().id],rv=CAMP[x.r];
+    if(win){THR().prov.duelo=1;REG.forEach(function(rg){var s=THR().sup[rg];if(s[x.r]>4){var take=Math.min(5,s[x.r]-3);supAdd(rg,x.r,-take);supAdd(rg,CP().id,take*0.6)}});campAdd(6);unlock("prova2");thrLog("Venceu o duelo contra o cavaleiro de "+rv.cand+".");
+      uaOv("Duelo de cavaleiros","O campo de "+k.cand+" vence",rv.cand+" aplaude de má vontade. A corte inteira viu, e a notícia corre pelas cinco regiões.","Apoio de "+rv.cand+" −5% em todas as regiões · Influência +6")}
+    else{THR().prov.duelo_try=S.day;uaOv("Duelo de cavaleiros","Derrota diante da corte","O cavaleiro de "+rv.cand+" foi melhor hoje. Treine no Modo Livre e desafie de novo amanhã.","Sem mudança no apoio")}
+    pfSave();save();
+  };
+};
+function council(){
+  var c=CP().id,k=CAMP[c],dn=DON[c].filter(function(_,j){return dDone(c,j)}).length,ms=CP41().mdone||0;
+  if(dn<2||ms<5){uaOv("Conselho dos Sábios","Ainda não","Os Sábios querem ver trabalho, não só promessas. Complete 2 pacotes de doação ("+dn+"/2) e 5 missões do campo ("+ms+"/5).","");return}
+  var qs=[["O que o reino deve fazer primeiro?",[["Cuidar de quem mais precisa",1],["Encher os cofres",0],["Mostrar força às fronteiras",0]]],["E se uma rival perder? O que acontece com o campo dela?",[["Todos serão chamados para governar juntos",1],["Cada um volta para casa",0],["Quem perdeu, perdeu",0]]],["Por que confiar no seu campo?",[["Porque já cumprimos o que prometemos",1],["Porque somos os mais fortes",0],["Porque temos mais dinheiro",0]]]];
+  var i=0,score=0;
+  function step(){if(i>=qs.length){done();return}var q=qs[i],a=q[1].slice().sort(function(){return Math.random()-.5});
+    var o=ovl('<p class="sec" style="margin:0">Conselho dos Sábios · '+(i+1)+' de 3</p><h2 style="margin:0">'+esc(q[0])+'</h2>'+a.map(function(x,j){return '<button class="btn" data-cs="'+j+'">'+esc(x[0])+'</button>'}).join(""));
+    o.querySelectorAll("[data-cs]").forEach(function(b){b.onclick=function(){score+=a[+b.getAttribute("data-cs")][1];i++;sfx("swipe");step()}})}
+  function done(){advanceTime(2);var ok=score>=2;if(ok){THR().prov.conselho=1;thrBoostAll(4);campAdd(8);unlock("prova3");thrLog("O Conselho dos Sábios ouviu o campo de "+k.cand+" com respeito.")}else THR().prov.conselho_try=S.day;
+    pfSave();save();uaOv("Conselho dos Sábios",ok?"Os Sábios assentem":"Os Sábios se entreolham",ok?"Pela primeira vez, alguém do Conselho sorri para você. O caminho até a votação está aberto.":"As respostas não convenceram. Volte outro dia.",ok?"Apoio +4% em todas as regiões · Influência +8":"Tente de novo amanhã")}
+  step();
+}
+ACH.prova1=["Voz da praça","Vença o Debate na Capital."];
+ACH.prova2=["Campeão do campo","Vença o Duelo de cavaleiros."];
+ACH.prova3=["Diante dos Sábios","Convença o Conselho dos Sábios."];
+ACH.trono=["Longa vida à rainha","Leve a sua candidata ao trono de Lugunica."];
+
+/* ---------- 5. Votação e coroação ---------- */
+function voteReady(){return provDone("debate")&&provDone("duelo")&&provDone("conselho")&&leads()>=3&&desOk()}
+function coronation(){
+  var c=CP().id,k=CAMP[c],T=THR(),rows=REG.map(function(r){var s=T.sup[r],w=Object.keys(s).sort(function(a,b){return s[b]-s[a]})[0];return [r,w,s[w]]});
+  var i=0;
+  function step(){
+    if(i<rows.length){var x=rows[i];
+      var o=ovl('<p class="sec" style="margin:0">Votação do Conselho · região '+(i+1)+' de 5</p><h2 style="margin:0">'+esc(TERBY[x[0]].n)+'</h2><p style="margin:0;font-size:17px;line-height:1.55">O representante se levanta e lê o resultado em voz alta.</p><div class="vote44" style="--c:'+CAMP[x[1]].c+'"><b>'+esc(CAMP[x[1]].cand)+'</b><span>'+x[2].toFixed(1)+'% do apoio</span></div><button class="btn primary" id="vtN">Próxima região</button>');
+      sfx(x[1]===c?"win":"swipe");$("#vtN").onclick=function(){i++;step()};return}
+    T.crowned=c;thrLog(k.cand+" foi coroada rainha de Lugunica.");unlock("trono");pfSave();save();dj("vida",k.cand+" foi coroada rainha de Lugunica.");
+    var o2=ovl('<p class="sec" style="margin:0">Fim da Seleção Real · uma história "e se..."</p><h2 style="margin:0">Longa vida à rainha '+esc(k.cand)+'</h2><p style="margin:0;font-size:17px;line-height:1.6">A coroa é mais pesada do que parece. '+esc(k.cand)+' olha para a multidão, depois para você, e sorri como quem diz que não chegou sozinha. Lá fora, os sinos tocam por toda a Capital.</p><p style="margin:0;color:var(--mute)">“'+esc(k.lema)+'”</p><button class="btn primary" id="crOk">Viva a rainha!</button>');
+    sfx("win");try{vib([60,40,60,40,160])}catch(e){}
+    $("#crOk").onclick=function(){o2.hidden=true;renderHub();setTimeout(function(){try{if(!WAR().on)warStart();else{wlog("A guerra recomeça, agora com uma rainha no trono.");pfSave()}}catch(e){}},300)};
+  }
+  step();
+}
+PAX.push(function(lf){
+  if(!S||S.mode!=="free"||!campOk()||lf.loc!=="capital"||!CP().id||THR().crowned)return "";var h="";
+  PROV.forEach(function(p){if(provDone(p.id)||!provOpen(p))return;var tried=THR().prov[p.id+"_try"]===S.day;h+='<button class="act" data-ac="prova:'+p.id+'"'+(tried?" disabled":"")+'><b>Prova: '+esc(p.n)+'</b><span>'+(tried?"Tente de novo amanhã":esc(p.d))+'</span></button>'});
+  if(voteReady())h+='<button class="act" data-ac="voto"><b>👑 Votação do Conselho</b><span>Tudo pronto. Hoje o reino escolhe a rainha</span></button>';
+  return h;
+});
+PAH.push(function(a){if(a==="prova:debate"){debate();return true}if(a==="prova:duelo"){duel();return true}if(a==="prova:conselho"){council();return true}if(a==="voto"){coronation();return true}return false});
+/* depois da coroação, ninguém troca de campo */
+var _cj44=campJoin;campJoin=function(id){if(PF.thr&&PF.thr.crowned){toast("A Seleção acabou. "+CAMP[PF.thr.crowned].cand+" é a rainha.");return}return _cj44(id)};
+
+/* ---------- 6. A guerra espera a coroação ---------- */
+var _ws44=warStart;
+warStart=function(){if(!(PF.thr&&PF.thr.crowned))return;_ws44()};
+var _wt44=warTick;
+warTick=function(){if(!(PF.thr&&PF.thr.crowned))return;_wt44()};
+
+/* ---------- 7. Missão principal: o próximo passo ---------- */
+function thrStep(){
+  if(!S||S.mode!=="free")return null;
+  if(!campOk())return {t:"A Seleção Real começa no Arco 3",d:"Avance no Modo Retornos até o Arco 3 para a disputa pelo trono começar.",p:0};
+  var c=CP().id,T=THR();
+  if(T.crowned)return {t:"Rainha "+CAMP[T.crowned].cand,d:WAR().on?"Proteja o reino na guerra entre impérios. A Sala de guerra está aqui na aba Reino.":"Lugunica tem uma rainha. Os reinos vizinhos estão de olho.",p:100,done:1};
+  if(!c)return {t:"Escolha a sua candidata",d:"Vá ao Salão da Seleção, na Capital, e escolha quem você quer ver no trono.",p:5,go:"capital"};
+  var n=0;PROV.forEach(function(p){if(provDone(p.id))n++});var pp=20+n*20+Math.min(3,leads())*5;
+  for(var i=0;i<PROV.length;i++){var p=PROV[i];if(provDone(p.id))continue;
+    if(campRank()<p.rk)return {t:"Chegue a "+CRK[p.rk][0]+" no campo",d:"Faltam "+(CRK[p.rk][1]-campInf())+" de influência para a prova “"+p.n+"”. Missões, doações, tarefas e campanhas ajudam.",p:pp};
+    return {t:"Prova: "+p.n,d:p.d+" Na Capital.",p:pp,go:"capital"};}
+  if(leads()<3)return {t:"Lidere 3 das 5 regiões",d:"Hoje "+CAMP[c].cand+" lidera "+leads()+". Faça campanha nas cidades das regiões em que ela está atrás.",p:pp};
+  if(!desOk())return {t:"A votação espera o fim da história",d:"O Conselho só vota depois que você vê um final do Modo Retornos. Até lá, mantenha a liderança.",p:90};
+  return {t:"Votação do Conselho",d:"Tudo pronto. Vá à Capital: hoje o reino escolhe a rainha.",p:95,go:"capital"};
+}
+
+/* ---------- 8. Hub em cinco abas: Aqui (Lugar | Atividades), Mapa, Reino, Pessoas, Menu ---------- */
+HZ=[
+ ["aqui","Aqui",'<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/>'],
+ ["mapa","Mapa",'<path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5z"/><path d="M9 4v13.5M15 6.5V20"/>'],
+ ["reino","Reino",'<path d="M4 17.5h16M5 17.5l-1.5-9 5 4 3.5-6.5 3.5 6.5 5-4-1.5 9"/><circle cx="12" cy="20" r=".6"/>'],
+ ["pess","Pessoas",'<circle cx="9" cy="8.5" r="3"/><path d="M3.5 19c.6-3.2 2.8-5 5.5-5s4.9 1.8 5.5 5"/><circle cx="17" cy="9.5" r="2.4"/><path d="M15.8 14.2c2.4-.3 4.3 1.2 4.7 4.3"/>'],
+ ["menu","Menu",'<rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/>']
+];
+var HZK=["aqui","mapa","reino","pess"];
+hzCur=function(){var u=UI();if(u.hz==="ativ"){u.hz="aqui";u.hzs="ativ"}return HZK.indexOf(u.hz)>=0?u.hz:"aqui"};
+function hzSub(){var u=UI();return u.hzs==="ativ"?"ativ":"lugar"}
+function hzContent(){var k=hzCur();return k==="aqui"?hzSub():k}
+var _hzSet44=hzSet;
+hzSet=function(k){if(k==="ativ"){UI().hzs="ativ";k="aqui"}_hzSet44(k)};
+hzMark=function(){
+  var hub=$("#hub");if(!hub)return;
+  var keys=["lugar","ativ","mapa","reino","pess"];
+  if(!S||S.mode!=="free"){hub.classList.remove("hz");keys.forEach(function(x){hub.classList.remove("hz-"+x)});return}
+  /* cartões novos: Reino e Pessoas */
+  var rc=$("#reinoCard");if(!rc){rc=document.createElement("div");rc.className="hubcard";rc.id="reinoCard";hub.appendChild(rc)}
+  var pc=$("#pessCard");if(!pc){pc=document.createElement("div");pc.className="hubcard";pc.id="pessCard";hub.appendChild(pc)}
+  [].forEach.call(hub.children,function(c){
+    if(c.tagName==="HEADER")return;
+    if(c.id==="reinoCard"){c.setAttribute("data-hz","reino");return}
+    if(c.id==="pessCard"||c.id==="lvCard"){c.setAttribute("data-hz","pess");return}
+    if(c.id==="hzSubBar"){c.setAttribute("data-hz","lugar ativ");return}
+    if(c.id==="mqLine"){c.setAttribute("data-hz","lugar");return}
+    if(c.id==="hMapCard"){
+      c.setAttribute("data-hz","lugar mapa");
+      [].forEach.call(c.children,function(x){
+        var t=(x.textContent||"").trim(),z="lugar";
+        if((x.classList&&x.classList.contains("mapwrap"))||x.id==="plSheet"||/^Toque num lugar/.test(t)||(x.tagName==="DETAILS"&&/^Como viajar/.test(t)))z="mapa";
+        else if(x.classList&&x.classList.contains("sec"))z="lugar mapa";
+        else if(x.tagName==="DETAILS"&&/^Pessoas aqui agora/.test(t)){pc.appendChild(x);x.setAttribute("data-hz","pess");return}
+        x.setAttribute("data-hz",z);
+      });
+      return;
+    }
+    if(c.tagName==="DETAILS"&&c.classList.contains("big")){c.setAttribute("data-hz","ativ");return}
+    c.setAttribute("data-hz","lugar");
+  });
+  /* sub-barra de "Aqui" */
+  var sb=$("#hzSubBar");if(!sb){sb=document.createElement("div");sb.id="hzSubBar";sb.className="hzsub";sb.setAttribute("role","tablist");sb.setAttribute("data-hz","lugar ativ");var hd=hub.querySelector(":scope > header");if(hd)hd.insertAdjacentElement("afterend",sb);else hub.insertBefore(sb,hub.firstChild)}
+  var mq=$("#mqLine");if(!mq){mq=document.createElement("button");mq.id="mqLine";mq.type="button";mq.className="mqline";sb.insertAdjacentElement("afterend",mq);mq.onclick=function(){hzSet("reino")}}
+  mq.setAttribute("data-hz","lugar");var st0=thrStep();if(st0&&!st0.done){mq.hidden=false;mq.innerHTML='<span class="mqk">★ Missão principal</span><b>'+esc(st0.t)+'</b>'}else mq.hidden=true;
+  var s=hzSub();sb.innerHTML=[["lugar","Lugar"],["ativ","Atividades"]].map(function(x){return '<button role="tab" data-sub="'+x[0]+'" aria-selected="'+(s===x[0])+'">'+x[1]+'</button>'}).join("");
+  sb.onclick=function(e){var b=e.target.closest&&e.target.closest("[data-sub]");if(!b)return;UI().hzs=b.getAttribute("data-sub");pfSave();sfx("swipe");hzMark();try{window.scrollTo(0,0)}catch(x){}};
+  /* conteúdo dos cartões novos */
+  try{reinoRender(rc)}catch(e){if(window.console)console.error(e)}
+  try{pessRender(pc)}catch(e){if(window.console)console.error(e)}
+  var k=hzContent();hub.classList.add("hz");keys.forEach(function(x){hub.classList.toggle("hz-"+x,k===x)});["aqui","mapa","ativ"].forEach(function(x){hub.classList.remove("hz-"+x)});hub.classList.toggle("hz-aqui",false);
+  if(k==="ativ"){var ds=hub.querySelectorAll(':scope > details.big');if(ds.length&&![].some.call(ds,function(d){return d.open}))ds[0].open=true}
+};
+/* a barra de baixo é recriada com as cinco abas */
+(function(){var n=$("#hubnav");if(n)n.parentNode.removeChild(n)})();
+var _navEl44=navEl;
+navEl=function(){var n=$("#hubnav");if(n)return n;n=_navEl44();n.classList.add("n5");return n};
+var _navSync44=navSync;
+navSync=function(){_navSync44();try{var n=$("#hubnav");if(!n)return;var st=thrStep(),b=n.querySelector('[data-hz="reino"]');if(b)b.classList.toggle("dot",!!(st&&st.go&&L().loc===st.go&&!st.done))}catch(e){}};
+
+/* ---------- cartão Reino ---------- */
+var RUI="trono";
+function reinoRender(el){
+  var st=thrStep(),T=campOk()?THR():null,c=CP().id,h='';
+  h+='<div class="sec" style="margin:0 0 6px">Reino de Lugunica</div>';
+  if(st)h+='<div class="mq44"><span class="mqk">Missão principal</span><b>'+esc(st.t)+'</b><span>'+esc(st.d)+'</span><div class="bar41"><i style="width:'+st.p+'%"></i></div>'+(st.go&&L().loc!==st.go?'<button class="btn small" data-rgo="'+st.go+'">Ir para '+esc(PLBY[st.go].s||PLBY[st.go].n)+'</button>':'')+'</div>';
+  var crowned=T&&T.crowned,warOn=crowned&&PF.war&&PF.war.on;
+  var tabs=[["trono","Trono"],["regioes","Regiões"],["campo","Campo"]];if(warOn)tabs.push(["guerra","Guerra"]);
+  if(tabs.map(function(x){return x[0]}).indexOf(RUI)<0)RUI="trono";
+  h+='<div class="seg41 rseg" role="tablist" style="grid-template-columns:repeat('+tabs.length+',1fr);margin-top:10px">'+tabs.map(function(x){return '<button role="tab" data-ru="'+x[0]+'" aria-selected="'+(RUI===x[0])+'">'+x[1]+'</button>'}).join("")+'</div><div class="rbody">';
+  if(!campOk()){h+='<p class="fine" style="margin:8px 0 0">Quando o Arco 3 começar, cinco candidatas vão disputar o trono, e você vai escolher de que lado ficar.</p></div>';el.innerHTML=h;bindR(el);return}
+  if(RUI==="trono"){
+    if(crowned){h+='<div class="item got"><div><b style="color:'+CAMP[crowned].c+'">👑 Rainha '+esc(CAMP[crowned].cand)+'</b><span>Coroada pela votação do Conselho. “'+esc(CAMP[crowned].lema)+'”</span></div></div>'}
+    else{
+      PROV.forEach(function(p){var d=provDone(p.id),op=provOpen(p);h+='<div class="item'+(d?" got":"")+'"><div><b>'+(d?"✓ ":"")+esc(p.n)+'</b><span>'+(d?"Concluída":op?esc(p.d)+" Na Capital.":"Libera no posto "+CRK[p.rk][0]+".")+'</span></div></div>'});
+      h+='<div class="item'+(voteReady()?" got":"")+'"><div><b>👑 Votação do Conselho</b><span>Precisa das 3 provas, liderar 3 das 5 regiões (hoje: '+leads()+') e ter visto um final do Modo Retornos'+(desOk()?" ✓":"")+'.</span></div></div>';
+    }
+    if(T.log.length)h+='<p class="sec" style="margin:10px 0 6px">Notícias da Seleção</p>'+T.log.slice(0,4).map(function(l){return '<div class="rlog"><em>'+esc(calShort?calShort(l.d):"Dia "+l.d)+'</em> '+esc(l.t)+'</div>'}).join("");
+  }else if(RUI==="regioes"){
+    h+='<p class="fine" style="margin:6px 0">Apoio de cada candidata por região. Faça campanha nas cidades para subir.</p>';
+    REG.forEach(function(r){var s=T.sup[r],op=regOpen(r),keys=Object.keys(CAMP).sort(function(a,b){return s[b]-s[a]});
+      h+='<div class="reg44'+(op?"":" lock")+'"><div class="rh"><b>'+esc(TERBY[r].n)+'</b><span>'+(op?(c?esc(CAMP[c].cand)+": "+s[c].toFixed(0)+"% · "+supRank(r,c)+"º":"Líder: "+esc(CAMP[keys[0]].cand)):"Ainda sem notícias desta região")+'</span></div>'+
+        (op?'<div class="stk">'+keys.map(function(k){return '<i style="width:'+s[k].toFixed(1)+'%;background:'+CAMP[k].c+'" title="'+esc(CAMP[k].cand)+'" class="'+(k===c?"me":"")+'"></i>'}).join("")+'</div><div class="lg">'+keys.slice(0,3).map(function(k){return '<span><i style="background:'+CAMP[k].c+'"></i>'+esc(CAMP[k].cand)+' '+s[k].toFixed(0)+'%</span>'}).join("")+'</div>':'')+'</div>'});
+  }else if(RUI==="campo"){
+    if(!c)h+='<p class="fine" style="margin:8px 0">Você ainda não escolheu um campo. Vá ao Salão da Seleção, na Capital.</p>';
+    else{var k=CAMP[c],r=campRank(),nx=CRK[r+1];h+='<div class="inf41" style="--c:'+k.c+';margin-top:8px"><div><b style="color:'+k.c+'">'+esc(k.n)+' · '+CRK[r][0]+'</b><span>Influência '+campInf()+(nx?" · próximo posto em "+nx[1]:"")+'</span></div><i style="width:'+(nx?Math.min(100,Math.round((campInf()-CRK[r][1])/(nx[1]-CRK[r][1])*100)):100)+'%"></i></div>'+
+      '<div class="chips" style="margin-top:8px"><button class="chipb" data-rq="miss">Missões</button><button class="chipb" data-rq="don">Doações</button><button class="chipb" data-rq="task">Tarefa do dia</button></div>'}
+  }else if(RUI==="guerra"){
+    var w=WAR(),n=w.atk.filter(function(a){return !a.def}).length,own=TER.filter(function(t){return w.ter[t.id].o==="lug"}).length;
+    h+='<div class="item'+(n?" warn":"")+'" style="margin-top:8px"><div><b>'+(n?"⚔ "+n+" ataque(s) a caminho":"Fronteiras calmas")+'</b><span>Lugunica controla '+own+' de '+TER.length+' territórios. Estandartes: ⚑ '+w.ban+'.</span></div><button class="btn small primary" data-rwar="1">Sala de guerra</button></div>';
+    h+=w.log.slice(0,3).map(function(l){return '<div class="rlog"><em>Dia '+l.d+'</em> '+esc(l.t)+'</div>'}).join("");
+  }
+  h+='</div>';el.innerHTML=h;bindR(el);
+}
+function bindR(el){
+  el.querySelectorAll("[data-ru]").forEach(function(b){b.onclick=function(){RUI=b.getAttribute("data-ru");sfx("swipe");reinoRender(el)}});
+  el.querySelectorAll("[data-rgo]").forEach(function(b){b.onclick=function(){var to=b.getAttribute("data-rgo");MAPSEL=to;hzSet("mapa");try{mapSheet(true)}catch(e){}}});
+  el.querySelectorAll("[data-rq]").forEach(function(b){b.onclick=function(){campHQ(b.getAttribute("data-rq"))}});
+  el.querySelectorAll("[data-rwar]").forEach(function(b){b.onclick=function(){WUI.tab="mapa";warRoom()}});
+}
+/* ---------- cartão Pessoas ---------- */
+function pessRender(el){
+  if(!el.querySelector(".pshead"))el.insertAdjacentHTML("afterbegin",'<div class="pshead"><div class="sec" style="margin:0">Pessoas</div><button class="btn small" id="psRel">Relacionamentos</button></div>');
+  var b=el.querySelector("#psRel");if(b)b.onclick=function(){RLUI.sel=null;openMenu("Romance")};
+  var dr=el.querySelector("details");if(!dr&&!el.querySelector(".psnone"))el.insertAdjacentHTML("beforeend",'<p class="fine psnone" style="margin:6px 0 0">Ninguém por aqui agora. Veja na agenda de cada pessoa onde ela costuma estar.</p>');
+  if(dr&&el.querySelector(".psnone"))el.querySelector(".psnone").remove();
+}
+/* rivais andam a cada dia */
+var _rh44=renderHub;
+renderHub=function(){try{thrDay()}catch(e){}var pc=$("#pessCard");if(pc)pc.innerHTML="";_rh44()};
+/* guia */
+TUT.trono=[["👑","Corrida ao trono","As cinco candidatas disputam o apoio das cinco regiões de Lugunica. As rivais também fazem campanha todo dia."],["✦","Como ganhar apoio","Faça campanha nas cidades, cumpra missões, complete doações e vença as três provas na Capital."],["⚖","A votação","Com as provas feitas, liderando 3 regiões e depois de ver um final do Retornos, o Conselho vota. Aí começa o reinado."]];
+TUTN.trono="Corrida ao trono";
+var _hzs44=hzSet;hzSet=function(k){_hzs44(k);if(k==="reino"&&campOk())tip("trono")};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */
