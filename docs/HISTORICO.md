@@ -261,3 +261,11 @@ O dono notou (em vídeo) que dava para comprar e vender a mesma mercadoria no me
 - Correção: `PF.trd.src` guarda onde cada mercadoria foi comprada. O bônus da Lábia não vale na cidade de compra, e a venda nunca passa do preço de compra do mesmo lugar (`sellP` ≤ `buyP` − 1). A tela de Comércio mostra um aviso quando a habilidade está ativa.
 - O bônus continua valendo nas outras cidades, que é o comércio de verdade.
 - Teste: `tests/v38_comercio.js` (1.170 combinações de compra e revenda em todas as cidades, nenhuma com lucro).
+
+## Atualização 39 — correções da revisão
+- Menu: a barra de abas fica sempre no topo (classe `.menuin`); antes, abas curtas (Família, Diário, Galeria, Pedidos) centralizavam e a barra pulava de altura.
+- Perfeição: "Amizades" conta corações (0/70), não pontos internos (0/735).
+- Estalagem (Quarto simples e Suíte) não aparece mais dentro de masmorras (`here.far&&!here.dg`).
+- `openMenu` com aba que não existe no Modo Livre abre o Perfil, e não a antiga página de Vínculos.
+- `tests/trip.js` reescrito para as viagens em horas (curta, longa com noite na estrada, montaria).
+- Teste: `tests/v39_correcoes.js`.

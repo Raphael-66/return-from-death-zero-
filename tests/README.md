@@ -21,6 +21,8 @@ node tests/harness.js tests/v23_premium.js   # correio, aniversários, perfeiç�
 node tests/harness.js tests/v38_encerramentos.js   # encerramentos originais, créditos, tocador em Ajustes
 node tests/harness.js tests/v38_radio.js   # rádio aleatório do Modo Livre
 node tests/harness.js tests/v38_comercio.js   # revender na mesma cidade não dá lucro
+node tests/harness.js tests/v39_correcoes.js   # menu no topo, amizades em corações, estalagens, aba desconhecida
+node tests/harness.js tests/trip.js   # viagens em horas e noite na estrada
 ```
 
 Saída esperada no fim: `no page errors`. Linhas `FAIL` indicam passo de teste quebrado.

@@ -944,6 +944,8 @@ h1{font-size:clamp(34px,10vw,50px)}
 html.calm #credits .crcol{position:static;animation:none;padding-top:60px;padding-bottom:90px}
 html.calm #credits .crroll{overflow:auto;-webkit-mask-image:none;mask-image:none}
 html.calm #credits .crsky{animation:none}
+/* ===== Atualização 39 ===== */
+#overlay .in.menuin{margin-top:0}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -1286,7 +1288,7 @@ function openMenu(tab){
   var ingame=!!S&&$("#title").hidden;
   fishStop();
   var tabs=ingame?(S.mode==="rg"?["Metas","Vínculos","Romance","Perfil","Loja","Equipamento","Habilidades","Relíquias","Pesca","Mercado","Diário","Códice","Bestiário","Conquistas","Galeria","Oficina","Ajustes"]:["Vínculos","Romance","Família","Perfil","Loja","Equipamento","Pesca","Mercado","Pedidos","Missões","Negócios","Mundo","Vida","Diário","Bestiário","Conquistas","Galeria","Oficina","Ajustes"]):["Perfil","Conquistas","Galeria","Oficina","Ajustes"];
-  if(tabs.indexOf(tab)<0)tab=tabs[0];
+  if(tabs.indexOf(tab)<0)tab=(ingame&&S.mode!=="rg")?"Perfil":tabs[0];
   var h='<div class="in"><div class="tabs" role="tablist">';
   tabs.forEach(function(t){h+='<button class="tab" role="tab" aria-selected="'+(t===tab)+'" data-t="'+t+'">'+t+'</button>'});
   h+='</div><div id="pane"></div><button class="btn primary" id="bClose">Fechar</button>'+(ingame?'<button class="btn" id="bQuit">Salvar e voltar ao título</button>':'')+'</div>';
@@ -5641,7 +5643,7 @@ function placeActions(lf){
   var here=PLBY[lf.loc],h='<div class="acts" style="margin:6px 0">';
   var night=S.t>=3;
   h+='<button class="act" data-ac="explore"'+(night?" disabled":"")+'><b>Explorar os arredores</b><span>2h. Sorte '+Math.round(luck()*100)+'%. Materiais, moedas e peças</span></button>';
-  if(here.far){
+  if(here.far&&!here.dg){
     var inn=lf.inn&&lf.inn.loc===lf.loc&&lf.inn.day===S.day;
     h+='<button class="act" data-ac="inn1"'+((inn||S.coin<30)?" disabled":"")+'><b>Quarto simples</b><span>'+(inn?"Quarto já reservado hoje":"¤ 30. Sono +5 de sanidade")+'</span></button>';
     h+='<button class="act" data-ac="inn2"'+((inn||S.coin<90)?" disabled":"")+'><b>Suíte da estalagem</b><span>'+(inn?"Quarto já reservado hoje":"¤ 90. Sono +12 de sanidade")+'</span></button>';
@@ -9301,7 +9303,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 38.1 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 39 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -10834,7 +10836,7 @@ paneRomance=function(p){
 };
 /* amizades contam na perfeição, junto com os vínculos */
 var _pc35=perfCats;
-perfCats=function(){var c=_pc35();try{var n=0;FR_ORDER.forEach(function(k){n+=Math.min(105,(PF.rel&&PF.rel.c&&PF.rel.c[k]&&PF.rel.c[k].rp)||0)});c.push({k:"ami",n:"Amizades (até 10 corações)",got:Math.round(n),tot:105*FR_ORDER.length,w:5})}catch(e){}return c};
+perfCats=function(){var c=_pc35();try{var n=0;FR_ORDER.forEach(function(k){n+=Math.min(105,(PF.rel&&PF.rel.c&&PF.rel.c[k]&&PF.rel.c[k].rp)||0)});c.push({k:"ami",n:"Amizades (até 10 corações)",got:Math.floor(n/10.5),tot:10*FR_ORDER.length,w:5})}catch(e){}return c};
 /* menu da pessoa (no hub): amizades sem opções românticas */
 var _pm35=personMenu;
 personMenu=function(id){_pm35(id);if(!isFr(id))return;
@@ -11205,6 +11207,12 @@ sellP=function(g,c){
 };
 var _tm381=tradeMenu;
 tradeMenu=function(){_tm381();try{if(tr("r2")){var f=$("#overlay .fine");if(f&&!$("#trNote"))f.insertAdjacentHTML("afterend",'<p class="fine" id="trNote" style="margin:0">Lábia de mercador: vendas +'+(5*tr("r2"))+'% longe da cidade onde você comprou. Revender no mesmo lugar não tem bônus.</p>')}}catch(e){}};
+
+
+/* ===== Atualização 39: correções da revisão =====
+   Menu: a barra de abas fica sempre no topo, mesmo em abas com pouco conteúdo. */
+var _om39=openMenu;
+openMenu=function(tab){_om39(tab);try{var i=$("#overlay .in");if(i&&i.querySelector(".mhead,.tabs"))i.classList.add("menuin")}catch(e){}};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */
