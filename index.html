@@ -1061,6 +1061,15 @@ html.hc #hubnav{background:#07050d;border-top-color:#9d93cf}
 .psmain{display:flex;gap:10px;align-items:center;background:none;border:0;color:var(--paper);font:inherit;text-align:left;padding:0;cursor:pointer;min-width:0}
 .psm{display:flex;flex-direction:column;gap:2px;min-width:0}.psm b{font-size:15px}.psm small{font-size:11px;color:var(--mute);font-weight:400}
 .psrow .hts svg{width:13px;height:13px}
+/* ===== Atualização 47: corrida ao trono ===== */
+.sup47 .zone{filter:blur(8px)}
+.sup47m .rbg{fill:rgba(12,9,22,.86);stroke-width:1.6}
+.sup47m text{text-anchor:middle;paint-order:stroke;stroke:#0b0816;stroke-width:2.5px}
+.sup47m .rt1{font-size:13px;fill:#cfc6e4;letter-spacing:.02em}.sup47m .rt2{font-size:16px;font-weight:700}.sup47m .rt3{font-size:13px;fill:#cfc6e4}
+.sup47m .regl{cursor:pointer}
+.rrow47{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}.rrow47 span{display:inline-flex;align-items:center;gap:6px;font-size:14px}.rrow47 span i{width:10px;height:10px;border-radius:3px}.rrow47 .bar41{grid-column:1/-1;margin:2px 0 4px}
+.ped47{display:flex;flex-direction:column;gap:6px;padding:11px 12px;border-radius:12px;border:1px solid #6a5a2a;background:linear-gradient(180deg,rgba(217,178,111,.12),rgba(217,178,111,.03))}
+.ped47 b{font-family:var(--display);font-size:18px;font-weight:400}.ped47>span:not(.mqk){font-size:14.5px;color:#e6dcc8;line-height:1.45}.ped47 small{color:var(--mute);font-weight:400}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -9418,7 +9427,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 46 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 47 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -11917,8 +11926,8 @@ var RIVT={
 function thrDay(){
   if(!S||S.mode!=="free"||!campOk())return;var T=THR();if(T.day===S.day||T.crowned)return;var first=T.day<0;T.day=S.day;if(first){pfSave();return}
   var me=CP().id;
-  Object.keys(CAMP).forEach(function(c){if(c===me)return;if(Math.random()<0.6){var rs=REG.filter(regOpen);if(!rs.length)return;var r=rnd(rs);supAdd(r,c,1+Math.random()*2)}});
-  if(Math.random()<0.3){var rv=Object.keys(CAMP).filter(function(c){return c!==me}),c=rnd(rv),rs2=REG.filter(regOpen);if(rs2.length){var r2=rnd(rs2),g=supAdd(r2,c,4+Math.random()*2);T.hot={r:r2,c:c,d:S.day};
+  Object.keys(CAMP).forEach(function(c){if(c===me||(T.out&&T.out[c]))return;if(Math.random()<0.6){var rs=REG.filter(regOpen);if(!rs.length)return;var r=rnd(rs);supAdd(r,c,1+Math.random()*2)}});
+  if(Math.random()<0.3){var rv=Object.keys(CAMP).filter(function(c){return c!==me&&!(T.out&&T.out[c])}),c=rnd(rv),rs2=REG.filter(regOpen);if(rs2.length&&c){var r2=rnd(rs2),g=supAdd(r2,c,4+Math.random()*2);T.hot={r:r2,c:c,d:S.day};
     var txt=CAMP[c].cand+" "+rnd(RIVT[c])+" em "+TERBY[r2].n+" (+"+g.toFixed(0)+"%).";thrLog(txt);setTimeout(function(){toast("👑 "+txt)},1600)}}
   pfSave();
 }
@@ -12508,6 +12517,216 @@ thrStep=function(){var s=_ts45();if(s&&s.done&&w2on()){var w=W2(),ch=W2CH[w.ch];
 /* emboscada em lugar ocupado usa o novo dono */
 terOwn=function(id){try{if(w2on()){var t=TERBY[id];if(t){var cnt={};t.pl.forEach(function(p){if(PTBY[p]){var o=own(p);cnt[o]=(cnt[o]||0)+1}});var best=Object.keys(cnt).sort(function(a,b){return cnt[b]-cnt[a]})[0];if(best&&NAT[best])return best}}}catch(e){}return WAR().ter[id].o};
 TUT.war=[["⚑","Cidades e postos","Cada cidade e cada posto tem dono. Veja tudo no Mapa, na aba Domínio. Toque numa bandeira para agir."],["⚔","Atacar e defender","Ataque o que está ao lado do que é seu, pagando com Estandartes. Defenda os ataques a caminho na Sala de guerra."],["✉","Diplomacia","Presentes melhoram a opinião. Com opinião alta, dá para propor trégua, paz e aliança. O Culto não negocia."]];
+
+
+/* ===== Atualização 47: Corrida ao trono melhorada =====
+   Mapa de apoio, rivais que aparecem de verdade, pedidos do povo em cada cidade,
+   mais perguntas no debate, Torneio dos Cavaleiros e bônus para quem lidera uma região. */
+function thrOut(c){var T=THR();return !!(T.out&&T.out[c])}
+function rivals(){var me=CP().id;return Object.keys(CAMP).filter(function(c){return c!==me&&!thrOut(c)})}
+function regLeader(r){var s=THR().sup[r];return Object.keys(s).sort(function(a,b){return s[b]-s[a]})[0]}
+function regCenter(r){var xs=0,ys=0,n=0;TERBY[r].pl.forEach(function(p){var xy=POS[p];if(xy&&PLBY[p]&&!PLBY[p].dg){xs+=xy[0];ys+=xy[1];n++}});return n?[xs/n,ys/n]:null}
+function thrActive(){return S&&S.mode==="free"&&campOk()&&!!CP().id&&!THR().crowned}
+/* rivais que saíram da disputa não fazem mais campanha */
+var _td47=thrDay;
+thrDay=function(){
+  var T=campOk()?THR():null,day0=T?T.day:null;
+  _td47();
+  try{
+    if(!T||T.day===day0||!S||S.mode!=="free")return;
+    /* bônus de liderança: apoiadores mandam moedas */
+    if(thrActive()){var me=CP().id,led=REG.filter(function(r){return regOpen(r)&&regLeader(r)===me});if(led.length){var g=Math.round(20*arcMul())*led.length;S.coin+=g;setTimeout(function(){toast("👑 Apoiadores de "+CAMP[me].cand+" mandaram ¤ "+g+" ("+led.length+" região(ões) na liderança)")},2600)}}
+    /* evento de rival marcado para o dia */
+    if(thrActive()&&Math.random()<0.4)T.rev={d:S.day};
+    pfSave();
+  }catch(e){}
+};
+
+/* ---------- 1. Mapa de apoio ---------- */
+function supLayer(){
+  var T=THR(),me=CP().id,g='<g class="sup47">',lb='<g class="sup47m">';
+  REG.forEach(function(r){if(!regOpen(r))return;var s=T.sup[r],ks=Object.keys(s).sort(function(a,b){return s[b]-s[a]}),L1=ks[0],mg=s[ks[0]]-s[ks[1]],op=Math.min(.42,.14+mg/80),col=CAMP[L1].c;
+    TERBY[r].pl.forEach(function(p){var xy=POS[p];if(!xy||!PLBY[p]||PLBY[p].dg)return;g+='<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="72" fill="'+col+'" opacity="'+op.toFixed(2)+'" class="zone"/>'});
+    var c=regCenter(r);if(!c)return;var mine=me?s[me]:0,txt=CAMP[L1].cand+" "+s[L1].toFixed(0)+"%",sub=me&&L1!==me?CAMP[me].cand+" "+mine.toFixed(0)+"%":(me?"você lidera":"");
+    var w=Math.max(txt.length*8.4,sub.length*7,TERBY[r].n.length*7)+24;
+    lb+='<g class="regl" data-reg="'+r+'" role="button" tabindex="0" aria-label="'+esc(TERBY[r].n)+': '+esc(txt)+'"><rect x="'+(c[0]-w/2).toFixed(1)+'" y="'+(c[1]-36)+'" width="'+w.toFixed(1)+'" height="'+(sub?56:40)+'" rx="12" class="rbg" style="stroke:'+col+'"/><text x="'+c[0].toFixed(1)+'" y="'+(c[1]-19)+'" class="rt1">'+esc(TERBY[r].n)+'</text><text x="'+c[0].toFixed(1)+'" y="'+(c[1]-1)+'" class="rt2" style="fill:'+col+'">'+esc(txt)+'</text>'+(sub?'<text x="'+c[0].toFixed(1)+'" y="'+(c[1]+14)+'" class="rt3">'+esc(sub)+'</text>':'')+'</g>';
+  });
+  return [g+'</g>',lb+'</g>'];
+}
+var _ms47=mapSVG;
+mapSVG=function(lf){var s=_ms47(lf);try{if(S&&S.mode==="free"&&campOk()&&UI().mapd==="sup"){var L2=supLayer();s=s.replace(/(<g class="wnode)/,L2[0]+"$1").replace(/<\/svg>/,L2[1]+"</svg>").replace('class="wmap wbig m2','class="wmap wbig m2 supon')}}catch(e){}return s};
+function regionCard(r){
+  var T=THR(),s=T.sup[r],me=CP().id,ks=Object.keys(s).sort(function(a,b){return s[b]-s[a]}),led=me&&ks[0]===me;
+  var h='<p class="sec" style="margin:0">Corrida ao trono · região</p><h2 style="margin:0">'+esc(TERBY[r].n)+'</h2>';
+  h+=ks.map(function(k){return '<div class="rrow47"><span><i style="background:'+CAMP[k].c+'"></i>'+esc(CAMP[k].cand)+(k===me?" (seu campo)":"")+(thrOut(k)?" · saiu da disputa":"")+'</span><b>'+s[k].toFixed(1)+'%</b><div class="bar41"><i style="width:'+s[k].toFixed(1)+'%;background:'+CAMP[k].c+'"></i></div></div>'}).join("");
+  if(me)h+='<p class="fine" style="margin:0">'+(led?"Você lidera aqui: os apoiadores mandam ¤ "+Math.round(20*arcMul())+" por dia.":"Lidere esta região para ganhar ¤ "+Math.round(20*arcMul())+" por dia dos apoiadores.")+'</p>';
+  h+='<p class="sec" style="margin:6px 0 0">Cidades</p>';
+  TERBY[r].pl.forEach(function(p){var P=PLBY[p];if(!P||P.dg||P.arc>arcReach())return;var here=L().loc===p,done=T.camp[p]===S.day,ped=(T.ped||{})[p]===S.day;
+    h+='<div class="item"><div><b>'+esc(P.s||P.n)+(here?" · você está aqui":"")+'</b><span>'+(done?"Campanha feita hoje":"Campanha disponível")+' · '+(ped?"pedido atendido":"pedido do povo aberto")+'</span></div>'+(here?'<button class="btn small primary" data-rc="camp">Campanha</button>':'<button class="btn small" data-rc="'+p+'">Ir · '+esc(tShort(travelH(L().loc,p))||"")+'</button>')+'</div>'});
+  h+='<button class="btn" id="rcX">Fechar</button>';
+  var o=ovl(h);$("#rcX").onclick=function(){o.hidden=true};
+  o.querySelectorAll("[data-rc]").forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-rc");if(k==="camp"){campaignMenu();return}o.hidden=true;goPlace(k)}});
+}
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest("#hub [data-reg]");if(!t)return;e.stopPropagation();e.preventDefault();regionCard(t.getAttribute("data-reg"))},true);
+/* sub-abas do Mapa: Mapa | Apoio | Domínio */
+var _hzm47=hzMark;
+hzMark=function(){
+  _hzm47();
+  try{var card=$("#hMapCard");if(!card||!S||S.mode!=="free")return;var opts=[["map","Mapa"]];if(campOk())opts.push(["sup","Apoio"]);if(w2on())opts.push(["dom","Domínio"]);
+    var bar=$("#mapSub");if(opts.length<2){if(bar)bar.remove();return}
+    var m=UI().mapd;if(opts.map(function(x){return x[0]}).indexOf(m)<0)m="map";
+    if(!bar){bar=document.createElement("div");bar.id="mapSub";bar.className="hzsub";bar.setAttribute("role","tablist");card.insertBefore(bar,card.firstChild)}
+    bar.setAttribute("data-hz","mapa");bar.style.gridTemplateColumns="repeat("+opts.length+",1fr)";
+    bar.innerHTML=opts.map(function(x){return '<button role="tab" data-md="'+x[0]+'" aria-selected="'+(m===x[0])+'">'+x[1]+'</button>'}).join("");
+    bar.onclick=function(e){var b=e.target.closest&&e.target.closest("[data-md]");if(!b)return;UI().mapd=b.getAttribute("data-md");pfSave();sfx("swipe");renderHub()};
+    var lg=$("#supLeg");
+    if(m==="sup"){if(!lg){lg=document.createElement("div");lg.id="supLeg";lg.className="domleg";var mw=card.querySelector(".mapwrap");if(mw)mw.insertAdjacentElement("afterend",lg)}
+      lg.setAttribute("data-hz","mapa");var me=CP().id;
+      lg.innerHTML=Object.keys(CAMP).map(function(k){var n=REG.filter(function(r){return regOpen(r)&&regLeader(r)===k}).length;return '<span class="dl"><i style="background:'+CAMP[k].c+'"></i>'+esc(CAMP[k].cand)+' · lidera '+n+(thrOut(k)?' <em>saiu</em>':'')+(k===me?' <em>seu campo</em>':'')+'</span>'}).join("")+'<span class="fine" style="margin:4px 0 0;display:block">Cada região tem a cor de quem lidera. Toque no nome da região para ver o apoio e as cidades.</span>'}
+    else if(lg)lg.remove();
+  }catch(e){if(window.console)console.error(e)}
+};
+
+/* ---------- 2. Pedidos do povo (campanha variada) ---------- */
+var PEDS=[
+ {t:"A ponte caiu",x:"A ponte de {c} caiu na última chuva, e as carroças dão uma volta enorme.",o:[{l:"Ajudar a reconstruir · 3h",h:3,fx:{san:-4,rep:3},g:4.5,r:"Com as mãos cheias de farpas, você ajuda a levantar a última viga. A cidade inteira atravessa a ponte nova."},{l:"Pagar os carpinteiros",c:120,g:3.5,r:"Os carpinteiros trabalham rápido quando o pagamento é bom. A ponte fica pronta em dois dias."}]},
+ {t:"Feira sem organizador",x:"{c} quer uma feira, mas ninguém se anima a organizar.",o:[{l:"Organizar · 2h",h:2,fx:{xp:10},g:3,r:"Você marca as barracas com giz, chama os vendedores e, no fim, todos acham que a ideia foi deles."},{l:"Patrocinar as barracas",c:90,g:3,r:"Lonas novas, bandeirinhas e música. A feira fica bonita, e todo mundo sabe quem pagou."}]},
+ {t:"Bandidos cobrando proteção",x:"Um grupo de bandidos cobra 'proteção' dos moradores de {c}.",o:[{l:"Expulsar os bandidos",fight:{enemy:"Bandidos da 'proteção'",arch:"bruto"},g:5,fx:{rep:4},r:"Os bandidos fogem. Os moradores contam a história de um jeito cada vez mais heroico."},{l:"Pagar a guarda para vigiar",c:150,g:3,r:"Dois guardas passam a fazer ronda. Os bandidos somem, pelo menos por enquanto."}]},
+ {t:"Crianças sem abrigo",x:"Crianças sem família dormem no celeiro da praça de {c}.",o:[{l:"Levar comida (3 pães ou frutas)",good:{any:["pao","fruta"],n:3},g:4,fx:{san:3},r:"As crianças comem tão rápido que você promete voltar com mais. E vai voltar."},{l:"Doar moedas ao abrigo",c:80,g:2.5,r:"A dona do celeiro compra cobertores e conta para quem quiser ouvir de onde veio o dinheiro."}]},
+ {t:"Febre na cidade",x:"Uma febre se espalha por {c}. Falta comida boa e falta remédio.",o:[{l:"Levar 2 peixes",fish:2,g:4,fx:{rep:2},r:"Caldo de peixe quente em cada casa. A febre começa a ceder."},{l:"Pagar um curandeiro",c:110,g:3,r:"O curandeiro chega com ervas e paciência. Ninguém esquece quem mandou buscá-lo."}]},
+ {t:"Briga por terra",x:"Dois vizinhos de {c} brigam por um pedaço de terra, e a cidade se dividiu.",o:[{l:"Mediar a briga · 1h",h:1,mediate:1,g:3.5,r:"Você ouve os dois, acha o ponto em comum e eles apertam as mãos na frente de todos."},{l:"Deixar a lei decidir",g:0.8,r:"Você indica o juiz da região. Justo, mas ninguém se sente ouvido."}]},
+ {t:"Muro rachado",x:"O muro de {c} está rachado, e o inverno vem aí.",o:[{l:"Doar 2 minérios de ferro (na carroça)",cargo:{id:"ferro",n:2},g:4,r:"O ferreiro faz grampos novos e o muro aguenta. Os moradores batem palmas."},{l:"Ajudar no conserto · 3h",h:3,fx:{san:-3},g:3,r:"Pedra por pedra, ao lado dos moradores. Seu nome fica na boca de todos."}]},
+ {t:"Festa do padroeiro",x:"{c} faz hoje a festa do padroeiro, com dança e comida na praça.",o:[{l:"Participar · 2h",h:2,fx:{san:6},g:2.5,r:"Você dança mal, ri muito e conversa com metade da cidade."},{l:"Pagar a música",c:60,g:2,r:"Os músicos tocam até tarde. Antes de cada música, alguém agradece ao seu campo."}]}
+];
+function pedOf(loc){return PEDS[Math.floor(hh(S.day*31+sh2(loc))*PEDS.length)]}
+function pedDone(){var T=THR();return !!(T.ped&&T.ped[L().loc]===S.day)}
+var THRPED=null;
+function pedNeed(o){if(o.c)return S.coin>=Math.round(o.c*arcMul())||"¤ "+Math.round(o.c*arcMul());if(o.good){var n=o.good.any.reduce(function(a,i){return a+(LT()[i]||0)},0);return n>=o.good.n||"precisa de "+o.good.n}if(o.fish){var f=0;FISH.forEach(function(q){if(!q.junk)f+=S.fish[q.id]||0});return f>=o.fish||"precisa de "+o.fish+" peixes"}if(o.cargo){return (TRD().cargo[o.cargo.id]||0)>=o.cargo.n||"precisa de "+o.cargo.n+" na carroça"}return true}
+function pedDo(P,o,town){
+  var T=THR(),r=regOf(L().loc),me=CP().id;T.ped=T.ped||{};T.ped[L().loc]=S.day;pfSave();
+  if(o.fight){THRPED={r:r,g:o.g*campMult(),t:P.t,res:o.r,fx:o.fx};var lv=refLv();$("#overlay").hidden=true;startHunt({enemy:o.fight.enemy,arch:o.fight.arch,lv:lv},2);var bc=B&&B.cfg;if(bc)bc.thr2={k:"ped"};return}
+  if(o.c)S.coin-=Math.round(o.c*arcMul());
+  if(o.good){var left=o.good.n;o.good.any.forEach(function(i){var h=LT()[i]||0,k=Math.min(h,left);if(k){LT()[i]=h-k;if(!LT()[i])delete LT()[i];left-=k}})}
+  if(o.fish){var left2=o.fish;FISH.forEach(function(q){if(left2<=0||q.junk)return;var k=Math.min(S.fish[q.id]||0,left2);if(k){S.fish[q.id]-=k;left2-=k}})}
+  if(o.cargo){var t=TRD();t.cargo[o.cargo.id]-=o.cargo.n;if(t.cargo[o.cargo.id]<=0){delete t.cargo[o.cargo.id];delete t.cost[o.cargo.id]}}
+  if(o.h)advanceTime(o.h);
+  var g=o.g*campMult(),res=o.r;
+  if(o.mediate){var ok=Math.random()<0.6+Math.min(0.3,(L().rep||0)/200);if(!ok){g=-1;res="Você tenta, mas os dois saem mais bravos do que chegaram. Alguém resmunga que foi culpa sua."}}
+  var e=o.fx?applyLF(o.fx):"",v=g>0?thrBoost(r,g):supAdd(r,me,g);campAdd(g>0?2:0);thrLog("Pedido em "+town+": "+P.t.toLowerCase()+" ("+(v>=0?"+":"")+v.toFixed(1)+"%).");
+  save();pfSave();uaOv("Pedido do povo · "+town,P.t,res,"Apoio em "+TERBY[r].n+" "+(v>=0?"+":"")+v.toFixed(1)+"%"+(g>0?" · Influência +2":"")+(e?" · "+e:""),function(){renderHub()});
+}
+var _cm47=campaignMenu;
+campaignMenu=function(){
+  _cm47();
+  try{var o=$("#overlay"),p=PLBY[L().loc],town=p.s||p.n,P=pedOf(L().loc),done=pedDone();var first=o.querySelector("[data-cp]");if(!first)return;
+    var h='<div class="ped47"><span class="mqk">Pedido do povo</span><b>'+esc(P.t)+'</b><span>'+esc(P.x.replace("{c}",town))+'</span>'+(done?'<span class="fine" style="margin:0">Você já atendeu o pedido daqui hoje. Amanhã aparece outro.</span>':P.o.map(function(x,i){var nd=pedNeed(x),bad=nd!==true;return '<button class="btn" data-pd="'+i+'"'+(bad?" disabled":"")+'>'+esc(x.l)+(x.c?" · ¤ "+Math.round(x.c*arcMul()):"")+(bad?' <small>('+esc(nd)+')</small>':'')+'</button>'}).join(""))+'</div><p class="sec" style="margin:4px 0 0">Ou faça campanha do seu jeito</p>';
+    first.insertAdjacentHTML("beforebegin",h);
+    o.querySelectorAll("[data-pd]").forEach(function(b){b.onclick=function(){pedDo(P,P.o[+b.getAttribute("data-pd")],town)}});
+  }catch(e){if(window.console)console.error(e)}
+};
+/* o hub mostra que há pedido */
+PAX.forEach(function(f,i){if(String(f).indexOf('data-ac="campanha"')>=0)PAX[i]=function(lf){var h=f(lf);if(!h||!campHere())return h;var pd=!pedDone();return h.replace('</span></button>',(pd?' · pedido: '+esc(pedOf(lf.loc).t.toLowerCase()):'')+'</span></button>').replace(' disabled>','>')}});
+
+/* ---------- 3. Rivais de verdade ---------- */
+var RIVEV=[
+ {k:"barraca",w:3},{k:"sabotagem",w:2},{k:"cavaleiro",w:2},{k:"presente",w:2},{k:"alianca",w:2}
+];
+function weakRival(){var me=CP().id,rs=rivals(),best=null,bv=1e9;rs.forEach(function(c){var v=REG.reduce(function(a,r){return a+THR().sup[r][c]},0);if(v<bv){bv=v;best=c}});return {c:best,v:bv}}
+function rivEvent(){
+  var T=THR(),r=regOf(L().loc),me=CP().id,town=PLBY[L().loc].s||PLBY[L().loc].n,rs=rivals();if(!r||!rs.length)return;
+  var s=T.sup[r],c=rs.sort(function(a,b){return s[b]-s[a]})[Math.random()<0.6?0:Math.floor(Math.random()*rs.length)],K=CAMP[c],M=CAMP[me];
+  var ac=null,pool=[];RIVEV.forEach(function(e){if(e.k==="alianca"){var wr=weakRival();if(!(wr.c&&wr.v<70&&campRank()>=2&&!(T.ali&&T.ali[wr.c])))return;ac=wr.c}for(var i=0;i<e.w;i++)pool.push(e.k)});
+  var k=rnd(pool),h='',acts=[];if(k==="alianca"&&ac){c=ac;K=CAMP[c]}
+  function done(txt,eff){thrLog(txt);save();pfSave();uaOv(K.n+" · "+town,txt.split(".")[0]+".",txt,eff,function(){renderHub()})}
+  if(k==="barraca"){
+    h='<h2 style="margin:0">A barraca de '+esc(K.cand)+'</h2><p style="margin:0;font-size:17px;line-height:1.55">O campo de '+esc(K.cand)+' montou uma barraca na praça de '+esc(town)+'. Bandeiras com as cores dela por todo lado.</p>';
+    acts=[["Desafiar para um debate rápido",function(){var q=rnd(DEB),ans=q[1].slice().sort(function(){return Math.random()-.5}).slice(0,3);if(!ans.some(function(a){return a[0]===VAL[me]}))ans[0]=q[1].filter(function(a){return a[0]===VAL[me]})[0];ans.sort(function(){return Math.random()-.5});
+        var o2=ovl('<p class="sec" style="margin:0">Debate rápido · '+esc(town)+'</p><h2 style="margin:0">A praça escuta</h2><p style="margin:0;font-size:17px;line-height:1.55">'+esc(q[0])+'</p><p class="fine" style="margin:0">Responda como '+esc(M.cand)+' responderia.</p>'+ans.map(function(a,j){return '<button class="btn" data-qd="'+j+'">'+esc(a[1])+'</button>'}).join(""));
+        o2.querySelectorAll("[data-qd]").forEach(function(b){b.onclick=function(){var a=ans[+b.getAttribute("data-qd")];if(a[0]===VAL[me]){supAdd(r,c,-3);var v=thrBoost(r,3);campAdd(2);done("Você venceu o debate contra o campo de "+K.cand+" em "+town+".","Apoio +"+v.toFixed(1)+"% · "+K.cand+" −3% em "+TERBY[r].n)}else{supAdd(r,me,-2);done("O campo de "+K.cand+" levou a melhor no debate em "+town+".","Apoio −2% em "+TERBY[r].n)}}});}],
+      ["Conversar com "+K.cand,function(){var rk=Object.keys(REL_C).filter(function(x){return REL_C[x].n===K.cand})[0];if(rk)relAdd(rk,3);gainXP(10,true);advanceTime(1);done("Você e "+K.cand+" conversam sem plateia. Rivais, mas com respeito.",(rk?K.cand+" +3 · ":"")+"XP +10")}],
+      ["Seguir em frente",function(){$("#overlay").hidden=true;renderHub()}]];
+  }else if(k==="sabotagem"){
+    h='<h2 style="margin:0">Cartazes rasgados</h2><p style="margin:0;font-size:17px;line-height:1.55">Alguém arrancou os cartazes de '+esc(M.cand)+' em '+esc(town)+' e espalhou boatos. Dizem que foi gente do campo de '+esc(K.cand)+'.</p>';
+    acts=[["Investigar (luta)",function(){THRPED={r:r,g:2.5,t:"Sabotagem desfeita",res:"Os capangas confessam quem pagou. A cidade fica do seu lado.",fx:{rep:3},riv:c};$("#overlay").hidden=true;startHunt({enemy:"Capangas contratados",arch:"padrao",lv:refLv()},2);if(B&&B.cfg)B.cfg.thr2={k:"ped"}}],
+      ["Desmentir na praça · 2h",function(){advanceTime(2);var v=thrBoost(r,1.5*campMult());done("Você desmente os boatos um por um, com calma. Nem todos acreditam, mas muitos sim.","Apoio +"+v.toFixed(1)+"% em "+TERBY[r].n)}],
+      ["Deixar pra lá",function(){supAdd(r,me,-2);done("Os boatos ficam no ar. Algumas pessoas passam a olhar torto.","Apoio −2% em "+TERBY[r].n)}]];
+  }else if(k==="cavaleiro"){
+    h='<h2 style="margin:0">Um desafio na praça</h2><p style="margin:0;font-size:17px;line-height:1.55">'+esc(KNIGHT[c]||"Um cavaleiro")+' aparece em '+esc(town)+' e desafia o campo de '+esc(M.cand)+' diante de todos.</p>';
+    acts=[["Aceitar o desafio",function(){THRPED={r:r,g:3,t:"Desafio vencido",res:"A praça inteira viu. O cavaleiro reconhece a derrota com uma reverência.",riv:c,rg:3};$("#overlay").hidden=true;var lv=refLv()+3;startHunt({enemy:KNIGHT[c]||"Cavaleiro rival",arch:"agil",lv:lv},3);if(B&&B.cfg)B.cfg.thr2={k:"ped"}}],
+      ["Recusar com educação",function(){supAdd(r,me,-1);done("Você recusa. Alguns acham prudente; outros, covarde.","Apoio −1% em "+TERBY[r].n)}]];
+  }else if(k==="presente"){
+    var cost=Math.round(70*arcMul());supAdd(r,c,3);
+    h='<h2 style="margin:0">Presentes de '+esc(K.cand)+'</h2><p style="margin:0;font-size:17px;line-height:1.55">O campo de '+esc(K.cand)+' distribuiu presentes em '+esc(TERBY[r].n)+'. O povo gostou (+3% para ela).</p>';
+    acts=[["Responder com uma festa · ¤ "+cost,function(){if(S.coin<cost)return;S.coin-=cost;var v=thrBoost(r,3.5*campMult());done("A sua festa é mais animada que os presentes dela. A região percebe.","Apoio +"+v.toFixed(1)+"% em "+TERBY[r].n)},S.coin<cost],
+      ["Não entrar nessa disputa",function(){$("#overlay").hidden=true;renderHub()}]];
+  }else{
+    var tot=REG.reduce(function(a,x){return a+T.sup[x][c]},0);
+    h='<h2 style="margin:0">Uma proposta de '+esc(K.cand)+'</h2><p style="margin:0;font-size:17px;line-height:1.55">'+esc(K.cand)+' pede uma conversa reservada. O campo dela não vai vencer, e ela prefere ver '+esc(M.cand)+' no trono do que outra rival. Se vocês se unirem, ela sai da disputa e pede aos apoiadores que votem em vocês.</p><p class="fine" style="margin:0">Em troca, ela quer um lugar no conselho da futura rainha.</p>';
+    acts=[["Aceitar a aliança",function(){T.out=T.out||{};T.out[c]=1;T.ali=T.ali||{};T.ali[c]=1;var got=0;REG.forEach(function(x){var v=T.sup[x][c]-2;if(v>0){supAdd(x,c,-v);got+=supAdd(x,me,v*0.6)}});unlock("ali_sel");var rk=Object.keys(REL_C).filter(function(x){return REL_C[x].n===K.cand})[0];if(rk)relAdd(rk,6);done(K.cand+" deixa a disputa e apoia "+M.cand+".","Apoio somado: +"+got.toFixed(1)+"% nas regiões")}],
+      ["Recusar com respeito",function(){T.ali=T.ali||{};T.ali[c]=1;var rk=Object.keys(REL_C).filter(function(x){return REL_C[x].n===K.cand})[0];if(rk)relAdd(rk,2);done("Você agradece e recusa. "+K.cand+" segue na disputa, mas sem rancor.","")}]];
+  }
+  var o=ovl('<p class="sec" style="margin:0;color:'+K.c+'">Rival · '+esc(K.n)+'</p>'+h+acts.map(function(a,i){return '<button class="btn'+(i===0?" primary":"")+'" data-rv="'+i+'"'+(a[2]?" disabled":"")+'>'+esc(a[0])+'</button>'}).join(""));
+  o.querySelectorAll("[data-rv]").forEach(function(b){b.onclick=function(){acts[+b.getAttribute("data-rv")][1]()}});
+}
+ACH.ali_sel=["Juntos pelo trono","Aceite a aliança de uma candidata rival."];
+var _rh47=renderHub;
+renderHub=function(){_rh47();try{var T=campOk()?THR():null;if(!T||!T.rev||!thrActive()||!campHere())return;if(T.rev.d<S.day-1){T.rev=null;return}
+  setTimeout(function(){if(!T.rev||!$("#overlay").hidden||B||!$("#hub")||$("#hub").hidden||!campHere())return;T.rev=null;pfSave();rivEvent()},350)}catch(e){}};
+/* lutas de pedidos e rivais */
+var _eb47=endBattle;
+endBattle=function(win){
+  var cfg=B&&B.cfg,was=B&&B.done;_eb47(win);
+  if(was||!cfg||!cfg.thr2||!THRPED)return;var x=THRPED;THRPED=null;var bn=$("#bNext");if(!bn)return;
+  bn.onclick=function(){var o=$("#overlay");o.hidden=true;o.className="";B=null;show("hub");var me=CP().id;
+    if(win){if(x.riv)supAdd(x.r,x.riv,-(x.rg||4));var v=thrBoost(x.r,x.g),e=x.fx?applyLF(x.fx):"";campAdd(2);thrLog(x.t+" em "+TERBY[x.r].n+" (+"+v.toFixed(1)+"%).");uaOv("Corrida ao trono",x.t,x.res,"Apoio +"+v.toFixed(1)+"% em "+TERBY[x.r].n+(x.riv?" · "+CAMP[x.riv].cand+" −"+(x.rg||4)+"%":"")+(e?" · "+e:""))}
+    else{supAdd(x.r,me,-1.5);uaOv("Corrida ao trono","Não deu desta vez","A notícia da derrota corre rápido. Amanhã é outro dia.","Apoio −1,5% em "+TERBY[x.r].n)}
+    save();pfSave();
+  };
+};
+
+/* ---------- 4. Debate maior, Torneio dos Cavaleiros ---------- */
+DEB.push(
+ ["Um ferreiro pergunta: 'E quem não tem sobrenome? Vai poder ser cavaleiro?'",[["igual","Qualquer pessoa, de qualquer origem."],["honra","Quem provar honra, sem truque, vai ter a vaga."],["forca","Quem vencer no campo de treino. Simples assim."],["lucro","Um reino rico precisa de bons soldados, venham de onde vierem."],["povo","Os cavaleiros vão sair do povo, e servir ao povo."]]],
+ ["Uma comerciante reclama: 'As estradas estão perigosas demais para negociar.'",[["igual","Vamos proteger as estradas até das vilas mais distantes."],["honra","A guarda vai patrulhar, e cada denúncia será apurada."],["forca","Quem atacar uma caravana vai se arrepender."],["lucro","Estrada segura é comércio forte. Vamos investir nisso primeiro."],["povo","Os próprios moradores vão ganhar armas e treino para se defender."]]],
+ ["Um velho pergunta: 'Por que confiar numa candidata tão jovem?'",[["igual","Porque ela escuta todo mundo, sem olhar de cima."],["honra","Porque ela nunca prometeu o que não pode cumprir."],["forca","Porque ela não tem medo de ninguém."],["lucro","Porque ela já mostrou que sabe fazer as coisas darem certo."],["povo","Porque ela sabe o que é ter pouco."]]],
+ ["Uma mãe quer saber: 'E as escolas?'",[["igual","Uma escola em cada vila, para todas as crianças."],["honra","Professores escolhidos pelo mérito, sem favor."],["forca","Crianças fortes e preparadas para o mundo."],["lucro","Quem estuda trabalha melhor e ganha mais."],["povo","As crianças do bairro pobre vão estudar primeiro."]]],
+ ["Um nobre provoca: 'E os nossos privilégios?'",[["igual","Ninguém vale mais que ninguém por nascer num castelo."],["honra","Privilégio sem merecimento vai acabar. Com aviso e com regra."],["forca","Quem merecer, mantém. Quem não merecer, perde."],["lucro","Vocês vão lucrar mais com um reino que cresce."],["povo","Acabaram. A conversa agora é com o povo."]]],
+ ["Uma camponesa pergunta: 'E se a colheita for ruim de novo?'",[["igual","Celeiros do reino para ninguém passar fome, em lugar nenhum."],["honra","O reino vai guardar grãos e prestar contas de cada saco."],["forca","Um reino forte não deixa o próprio povo cair."],["lucro","Vamos comprar onde sobrar e vender onde faltar. Sem fome e sem prejuízo."],["povo","Quem planta vai ser o primeiro a comer."]]]
+);
+function torOk(){var T=THR();return thrActive()&&campRank()>=2&&L().loc==="capital"&&!(T.tor&&T.tor>S.day-7)&&rivals().length>=1}
+function torStart(){
+  var T=THR(),rs=rivals().sort(function(a,b){return REG.reduce(function(x,r){return x+THR().sup[r][b]},0)-REG.reduce(function(x,r){return x+THR().sup[r][a]},0)}).slice(0,3).reverse();
+  T.tor=S.day;pfSave();torFight(rs,0);
+}
+function torFight(rs,i){
+  var c=rs[i],lv=refLv()+2+i*2+(c==="felt"?2:0),stage=["Quartas de final","Semifinal","Final"][Math.max(0,3-rs.length)+i]||"Rodada";
+  var o=ovl('<p class="sec" style="margin:0">Torneio dos Cavaleiros · '+stage+'</p><h2 style="margin:0">'+esc(KNIGHT[c])+'</h2><p style="margin:0;font-size:17px;line-height:1.55">Representa o campo de '+esc(CAMP[c].cand)+'. A arena está lotada, e a corte inteira assiste.</p><button class="btn primary" id="tfGo">Lutar</button>');
+  $("#tfGo").onclick=function(){o.hidden=true;var cfg=levelize({enemy:KNIGHT[c],arch:c==="priscilla"?"bruto":"agil",lv:lv,tier:i===rs.length-1?"boss":"elite",noadapt:true,allies:["?emilia","?rem","?ram","?beatrice"],win:"_hub",lose:"_hubl",reward:5+i*2,xp:20+lv});cfg.thr3={rs:rs,i:i};startBattle(cfg)};
+}
+var _eb47b=endBattle;
+endBattle=function(win){
+  var cfg=B&&B.cfg,was=B&&B.done;_eb47b(win);
+  if(was||!cfg||!cfg.thr3)return;var x=cfg.thr3,bn=$("#bNext");if(!bn)return;
+  bn.onclick=function(){var o=$("#overlay");o.hidden=true;o.className="";B=null;show("hub");var me=CP().id;
+    if(!win){uaOv("Torneio dos Cavaleiros","Fora do torneio","Você cai diante de "+KNIGHT[x.rs[x.i]]+". O próximo torneio acontece daqui a uma semana.","");return}
+    supAdd("T_cen",x.rs[x.i],-1.5);
+    if(x.i<x.rs.length-1){torFight(x.rs,x.i+1);return}
+    thrBoostAll(3);var p=Math.round(300*arcMul());S.coin+=p;campAdd(8);unlock("torneio_sel");thrLog("O campo de "+CAMP[me].cand+" venceu o Torneio dos Cavaleiros.");save();pfSave();
+    uaOv("Torneio dos Cavaleiros","Campeão do torneio","A arena grita o nome de "+CAMP[me].cand+". Por uma semana, ninguém fala de outra coisa.","Apoio +3% em todas as regiões · ¤ +"+p+" · Influência +8");
+  };
+};
+ACH.torneio_sel=["Campeão da Seleção","Vença o Torneio dos Cavaleiros."];
+PAX.push(function(lf){if(!S||S.mode!=="free"||lf.loc!=="capital"||!thrActive()||campRank()<2)return "";var T=THR(),ok=torOk();return '<button class="act" data-ac="prova:torneio"'+(ok?"":" disabled")+'><b>Torneio dos Cavaleiros</b><span>'+(ok?"3 lutas contra os cavaleiros das rivais. Apoio em todas as regiões":"Próximo torneio em "+(7-(S.day-T.tor))+" dia(s)")+'</span></button>'});
+PAH.push(function(a){if(a==="prova:torneio"){if(torOk())torStart();return true}return false});
+/* aba Reino › Regiões mostra quem saiu e o bônus */
+var _rr47=reinoRender;
+reinoRender=function(el){_rr47(el);try{if(RUI!=="regioes"||!thrActive())return;var me=CP().id,b=el.querySelector(".rbody");if(!b)return;
+  var led=REG.filter(function(r){return regOpen(r)&&regLeader(r)===me}).length;
+  b.insertAdjacentHTML("afterbegin",'<div class="item"><div><b>'+led+' região(ões) na liderança</b><span>Cada região liderada rende ¤ '+Math.round(20*arcMul())+' por dia. A votação pede 3.'+(THR().out&&Object.keys(THR().out).length?' Saíram da disputa: '+Object.keys(THR().out).map(function(c){return CAMP[c].cand}).join(", ")+'.':'')+'</span></div><button class="btn small" id="rSupMap">Ver no mapa</button></div>');
+  $("#rSupMap").onclick=function(){UI().mapd="sup";UI().hz="mapa";pfSave();renderHub();hzSet("mapa")};
+  b.querySelectorAll(".reg44").forEach(function(x,i){x.style.cursor="pointer";x.onclick=function(){regionCard(REG[i])}});
+}catch(e){}};
+TUT.trono.push(["❖","Pedidos e rivais","Cada cidade tem um pedido do povo por dia. As rivais aparecem com debates, sabotagens, desafios e até propostas de aliança."]);
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

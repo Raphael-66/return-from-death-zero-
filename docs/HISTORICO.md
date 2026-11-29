@@ -329,3 +329,14 @@ O dono notou que, depois da 44, as ações de relacionamento tinham sumido do hu
 - A gaveta "Pessoas aqui agora" voltou para Aqui › Lugar, como antes (a 44 tinha mudado ela para a aba Pessoas).
 - A aba **Pessoas** virou uma página própria (`pessRender`): quem está aqui com você (toque para conversar e fazer as ações), e a lista de todo mundo já conhecido com corações, onde a pessoa está agora, botão "Conversar" quando ela está no mesmo lugar e "Ir" para viajar até ela. Tocar no nome abre o perfil em Relacionamentos.
 - Teste: `tests/v46_pessoas.js`.
+
+## Atualização 47 — Corrida ao trono melhorada
+O dono escolheu as quatro melhorias propostas.
+- **Mapa de apoio**: aba Mapa › Apoio pinta cada região com a cor da candidata que lidera (mais forte quando a vantagem é grande) e mostra uma etiqueta por região com a líder e o seu apoio. Tocar na etiqueta abre a ficha da região (`regionCard`): apoio das cinco, bônus de liderança e cidades com "Ir" ou "Campanha". As sub-abas do Mapa agora são Mapa, Apoio e Domínio (este só na guerra).
+- **Pedidos do povo** (`PEDS`, `pedDo`): cada cidade tem um pedido por dia (ponte caída, feira, bandidos, crianças sem abrigo, febre, briga por terra, muro rachado, festa do padroeiro), com duas formas de resolver (tempo, moedas, itens, peixes, mercadorias ou luta). Aparece no topo da campanha, à parte das três abordagens.
+- **Rivais de verdade** (`rivEvent`, 40% de chance por dia, ao entrar numa cidade do reino): barraca da rival (debate rápido ou conversar com ela), sabotagem (investigar com luta, desmentir ou ignorar), desafio de cavaleiro, presentes da rival (responder com festa) e **aliança entre campos**: a rival mais fraca pode sair da disputa e passar 60% do apoio dela para você (`PF.thr.out`). Rivais que saíram não fazem mais campanha.
+- **Debate** com 10 perguntas (eram 4).
+- **Torneio dos Cavaleiros** (Capital, posto Membro, uma vez por semana): até 3 lutas seguidas contra os cavaleiros das rivais mais fortes. Campeão: apoio +3% em todas as regiões, moedas e influência.
+- **Bônus de liderança**: cada região liderada rende ¤ 20 × fase da história por dia. A aba Reino › Regiões mostra quantas você lidera e quem saiu da disputa.
+- Conquistas: "Juntos pelo trono" e "Campeão da Seleção".
+- Teste: `tests/v47_trono2.js`.
