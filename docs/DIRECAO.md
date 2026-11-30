@@ -22,7 +22,8 @@ PWA de um arquivo, offline, celular de 390 px como referência, saves antigos se
 | Rodada | Foco | Situação |
 |---|---|---|
 | 1 (Atualização 48) | ciclo principal do Retornos: escolha → consequência → morte → retorno; desempenho do hub | feita |
-| 2 | primeiros 10 minutos para quem nunca jogou (FTUE) e identidade visual de cada arco | proposta |
+| 2 (Atualização 49) | Modo Livre: o dia como ciclo (acordar com um plano, lugar com cara própria, resumo ao dormir) | feita |
+| 2b | primeiros 10 minutos para quem nunca jogou (FTUE) e identidade visual de cada arco | proposta |
 | 3 | Modo Livre: eventos de coração e horta por estação | proposta |
 | 4 | fundação técnica: dividir o código em partes com build de um arquivo, testes automáticos no GitHub | proposta |
 
@@ -30,3 +31,5 @@ PWA de um arquivo, offline, celular de 390 px como referência, saves antigos se
 - 2026-11-30 — Rodada 1 foca no Retornos (modo principal) em vez de espalhar polimento pelo jogo todo. Motivo: é o que todo jogador vê primeiro e mais vezes. Descartado: polir todas as telas ao mesmo tempo (escopo).
 - 2026-11-30 — Mapa do hub só é desenhado na aba Mapa. Motivo: medição mostrou que o SVG de 216 KB e as medidas de layout eram a maior parte do custo de cada renderização. Resultado: 29 ms → 15 ms por renderização no computador de teste (no celular a diferença é maior).
 - 2026-11-30 — Motivo musical do Retorno (Lá, Mi, Ré, Dó) vira a assinatura sonora: claro no retorno, grave e incompleto na morte.
+- 2026-11-30 — Rodada 2 (Modo Livre) organiza tudo em volta do dia, como no Stardew: "Um dia que vale a pena contar". Descartado nesta rodada: horta e eventos de coração (escopo; ficam para a rodada 3).
+- 2026-11-30 — Economia do Modo Livre medida em 49 dias simulados: mediana de ¤ +55 por dia, gastos grandes em dias isolados (até ¤ −2.220). Sem ajuste agora; o resumo do dia passa a mostrar o saldo ao jogador.

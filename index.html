@@ -1098,6 +1098,33 @@ html.hc #hubnav{background:#07050d;border-top-color:#9d93cf}
 .mapwrap.lazy48{min-height:120px}
 .econ48{margin:0;font-size:14px;color:#ffd5dc;background:rgba(255,255,255,.06);border:1px solid rgba(255,190,200,.25);border-radius:10px;padding:8px 12px}
 html.calm .dfx48{animation-duration:.6s}
+/* ===== Atualização 49: o dia do Modo Livre ===== */
+.day49{border:1px solid #3d3363;border-radius:14px;background:linear-gradient(180deg,#1d1631,#151027);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.day49 .dh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-bottom:6px;margin-bottom:2px;border-bottom:1px dashed #3d3363}
+.day49 .dh span{font-size:12px;color:var(--mute);letter-spacing:.04em}.day49 .dh b{font-family:var(--display);font-weight:400;font-size:17px}
+.day49 .dr{display:grid;grid-template-columns:24px 1fr auto;gap:8px;align-items:center;padding:5px 0;font-size:14.5px}
+.day49 .dr i{font-style:normal;text-align:center;color:#e8c98a}.day49 .dr b{font-variant-numeric:tabular-nums}
+.day49 .dr.up b{color:#9df0c4}.day49 .dr.down b{color:#ff9aa9}
+.day49.td .dr{grid-template-columns:24px 1fr}.day49.td .dr span b{display:block;font-weight:600}.day49.td .dr em{display:block;font-style:normal;font-size:12.5px;color:var(--mute)}
+.day49 .tho{margin:4px 0 6px;font-family:var(--display);font-size:16.5px;line-height:1.45;color:#f1e9d6}
+.wake49 .day49{animation:say42 .4s ease both}.wake49 .day49.td{animation-delay:.15s}
+.hero49{position:relative;overflow:hidden;border-radius:16px;border:1px solid #3a3157;margin:0 0 10px;min-height:86px;display:flex;align-items:flex-end}
+.hero49 .hsky{position:absolute;inset:0;background:var(--sky)}
+.hero49 .orb{position:absolute;width:46px;height:46px;border-radius:50%;right:22px;top:12px;background:var(--orb);box-shadow:0 0 30px var(--orb)}
+.hero49 .hz1,.hero49 .hz2{position:absolute;left:-10%;right:-10%;bottom:-30px;height:70px;border-radius:50% 50% 0 0;background:var(--hill1)}
+.hero49 .hz2{bottom:-44px;height:64px;left:20%;background:var(--hill2)}
+.hero49 .hrow{position:relative;display:flex;gap:12px;align-items:center;padding:12px 14px;width:100%;background:linear-gradient(0deg,rgba(10,8,20,.7),transparent)}
+.hero49 .hic{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(12,9,22,.6);border:1px solid rgba(255,255,255,.15);color:#f3ecff;font-size:22px;flex:none}
+.hero49 .hic svg{width:28px;height:28px}
+.hero49 .htx b{display:block;font-family:var(--display);font-weight:400;font-size:21px;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.6)}
+.hero49 .htx span{font-size:12.5px;color:#eae2fb;text-shadow:0 1px 3px rgba(0,0,0,.7)}
+.hero49.tod-dawn{--sky:linear-gradient(180deg,#3b2f6b,#c4709a 60%,#f0b38a);--orb:#ffd9a8}
+.hero49.tod-day{--sky:linear-gradient(180deg,#3f7fd0,#8fc4ef 70%,#cfe8f7);--orb:#fff3c4}
+.hero49.tod-dusk{--sky:linear-gradient(180deg,#2c2a66,#b8527a 55%,#f2934f);--orb:#ffb37a}
+.hero49.tod-night{--sky:linear-gradient(180deg,#0b0a22,#1d1a45 70%,#2c2860);--orb:#e9e6ff}
+.hero49.tod-night .orb{width:34px;height:34px;box-shadow:0 0 18px #c9c3ff}
+.hero49.s-pri{--hill1:#3f7d4f;--hill2:#2e6040}.hero49.s-ver{--hill1:#5b8f3a;--hill2:#3f6f2c}.hero49.s-out{--hill1:#a0602e;--hill2:#7a4523}.hero49.s-inv{--hill1:#c9d6e8;--hill2:#9fb1c9}
+.hero49.tod-night .hz1,.hero49.tod-night .hz2{filter:brightness(.45)}.hero49.tod-dusk .hz1,.hero49.tod-dusk .hz2{filter:brightness(.75)}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -9455,7 +9482,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 48 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 49 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -12908,6 +12935,104 @@ var _cm48=centerMap;
 centerMap=function(){if(document.querySelector("#hub .mapwrap.lazy48"))return;return _cm48.apply(this,arguments)};
 var _hz48=hzSet;
 hzSet=function(k){_hz48(k);try{if(k==="mapa"&&document.querySelector("#hub .mapwrap.lazy48")){renderHub();try{centerMap()}catch(e){}}}catch(e){}};
+
+
+/* ===== Atualização 49: Modo Livre — salto de qualidade (rodada 2 da equipe) =====
+   Visão da rodada: "Um dia que vale a pena contar." O ciclo do Modo Livre é o dia:
+   acordar com um plano → viver o dia num lugar com cara própria → dormir e ver o que o dia rendeu. */
+
+/* ---------- Engenharia: retrato do dia (para o resumo ao dormir) ---------- */
+function snap49(){
+  var rel={};try{Object.keys(REL_C).forEach(function(id){var c=PF.rel&&PF.rel.c&&PF.rel.c[id];if(c)rel[id]=c.rp||0})}catch(e){}
+  var lt=0,L1=LT();for(var k in L1)lt+=L1[k];var fish=0;try{FISH.forEach(function(f){if(!f.junk)fish+=S.fish[f.id]||0})}catch(e){}
+  var sup=0,inf=0;try{if(campOk()&&CP().id){REG.forEach(function(r){sup+=THR().sup[r][CP().id]});inf=campInf()}}catch(e){}
+  return {day:S.day,coin:S.coin||0,lvl:PF.lvl||1,xp:PF.xp||0,rel:rel,lt:lt,fish:fish,sup:sup,inf:inf,san:S.san,camp:(campOk()&&CP().id)||null};
+}
+function day49(){if(!PF.d49||PF.d49.day!==S.day){PF.d49=snap49();pfSave()}return PF.d49}
+var _rh49=renderHub;
+renderHub=function(){try{if(S&&S.mode==="free")day49()}catch(e){}_rh49()};
+
+/* ---------- Narrativa: o pensamento do dia (falas com condição) ---------- */
+var THO49=[
+ {p:6,c:function(){return bdOn(S.day).indexOf("subaru")>=0},t:"Hoje é meu aniversário. Num mundo onde ninguém sabe que dia eu nasci, alguém lembrou. Isso vale mais que bolo."},
+ {p:5,c:function(){return bdOn(S.day).filter(function(k){return k!=="subaru"}).length>0},t:function(){var k=bdOn(S.day).filter(function(x){return x!=="subaru"})[0];return "Hoje é aniversário de "+bdName(k)+". Um presente certo hoje vale o triplo. Preciso pensar no que dar."}},
+ {p:5,c:function(){return !!festToday()},t:function(){return "Dia de "+festToday().n+"! A cidade inteira vai estar na praça. Ninguém trabalha direito hoje, e tudo bem."}},
+ {p:4,c:function(){return seasonDay(S.day)===1},t:function(){return "Primeiro dia de "+seasonOf(S.day).n+". O ar mudou de cheiro. Um bom dia para começar algo novo."}},
+ {p:4,c:function(){return seasonDay(S.day)===21},t:function(){return "Último dia de "+seasonOf(S.day).n+". Se tem algo desta estação que eu ainda quero fazer, é hoje."}},
+ {p:4,c:function(){return S.san<35},t:"Acordei cansado por dentro. Hoje eu vou devagar: comer bem, conversar com alguém, não inventar moda."},
+ {p:3,c:function(){var p=PF.rel&&PF.rel.partner;return !!p&&REL_C[p]&&rsOf(p).s==="casado"},t:function(){return "Acordei antes de "+REL_C[PF.rel.partner].n+". Fiquei um tempo só olhando. Tem dias em que a vida simplesmente dá certo."}},
+ {p:3,c:function(){var p=PF.rel&&PF.rel.partner;return !!p&&REL_C[p]},t:function(){return "Preciso arranjar um tempo para "+REL_C[PF.rel.partner].n+" hoje. Nem que seja um passeio curto."}},
+ {p:3,c:function(){try{return !!(PF.thr&&PF.thr.crowned)&&w2on()&&W2().atk.some(function(a){return !a.def})}catch(e){return false}},t:"Tem exército marchando contra o reino. Antes de qualquer coisa, a Sala de guerra."},
+ {p:2,c:function(){try{return thrActive()&&leads()<3}catch(e){return false}},t:function(){return CAMP[CP().id].cand+" ainda não lidera três regiões. Um pedido do povo aqui, uma campanha ali, e a gente vira esse jogo."}},
+ {p:2,c:function(){return wxOf().n==="Chuva fina"},t:"Chuva fina batendo na janela. Dia bom para pescar e para ficar perto de quem a gente gosta."},
+ {p:2,c:function(){return wxOf().n==="Neblina"},t:"Neblina grossa lá fora. As caçadas rendem mais, mas é bom não ir longe sozinho."},
+ {p:1,c:function(){return seasonOf(S.day).id==="pri"},t:"Primavera: tudo brota, até a vontade de tentar de novo."},
+ {p:1,c:function(){return seasonOf(S.day).id==="ver"},t:"Verão: os dias são longos. Dá para fazer muita coisa antes de escurecer."},
+ {p:1,c:function(){return seasonOf(S.day).id==="out"},t:"Outono: as folhas caem, os mercados enchem. Bom tempo para negócios."},
+ {p:1,c:function(){return seasonOf(S.day).id==="inv"},t:"Inverno: o frio aperta. Quem tem casa quente e gente por perto tem tudo."}
+];
+function tho49(){var ok=THO49.filter(function(x){try{return x.c()}catch(e){return false}});if(!ok.length)return "";var top=Math.max.apply(null,ok.map(function(x){return x.p})),pool=ok.filter(function(x){return x.p===top}),x=pool[S.day%pool.length];return typeof x.t==="function"?x.t():x.t}
+
+/* ---------- Som: o amanhecer (motivo de 5 notas, caixinha de música) ---------- */
+function sndMorning(){if(!sndOk())return;try{var t=AC.currentTime+.08;[[74,0],[78,.18],[81,.36],[86,.54],[85,.9]].forEach(function(n,i){tone(mf(n[0]+12),t+n[1],i===4?1.8:.8,{w:"sine",v:.04,a:.004,rv:.8,bus:AUD.fx});tone(mf(n[0]),t+n[1],1,{w:"triangle",v:.018,a:.006,bus:AUD.fx})})}catch(e){}}
+function sndTally(n){if(!sndOk())return;try{var t=AC.currentTime+.15;for(var i=0;i<Math.min(n,6);i++)tone(mf(84+i*2),t+i*.09,.12,{w:"triangle",v:.025,a:.002,bus:AUD.fx})}catch(e){}}
+
+/* ---------- Design + Arte + Economia: o resumo do dia e o "Hoje" ---------- */
+function sum49(a,b){
+  var rows=[],dc=b.coin-a.coin;
+  rows.push({ic:"¤",l:"Moedas",v:(dc>=0?"+":"−")+Math.abs(dc),k:dc>0?"up":dc<0?"down":""});
+  if(b.lvl>a.lvl)rows.push({ic:"★",l:"Nível",v:a.lvl+" → "+b.lvl,k:"up"});else if(b.xp>a.xp)rows.push({ic:"★",l:"Experiência",v:"+"+(b.xp-a.xp)+" XP",k:"up"});
+  var hearts=[];Object.keys(b.rel).forEach(function(id){var d=(b.rel[id]||0)-(a.rel[id]||0);if(d>0&&REL_C[id])hearts.push(REL_C[id].n+" +"+(d/10.5).toFixed(1).replace(".0","").replace(".",",")+" ♥")});
+  if(hearts.length)rows.push({ic:"♥",l:"Laços",v:hearts.slice(0,3).join(" · ")+(hearts.length>3?" e mais "+(hearts.length-3):""),k:"up"});
+  if(b.lt>a.lt)rows.push({ic:"◈",l:"Itens achados",v:"+"+(b.lt-a.lt),k:"up"});
+  if(b.fish>a.fish)rows.push({ic:"〰",l:"Peixes na mochila",v:"+"+(b.fish-a.fish),k:"up"});
+  if(a.camp&&a.camp===b.camp&&b.inf>a.inf)rows.push({ic:"⚑",l:"Influência no campo",v:"+"+(b.inf-a.inf),k:"up"});
+  if(a.camp&&a.camp===b.camp&&Math.abs(b.sup-a.sup)>=0.5)rows.push({ic:"👑",l:"Apoio somado nas regiões",v:(b.sup>=a.sup?"+":"−")+Math.abs(b.sup-a.sup).toFixed(1)+"%",k:b.sup>=a.sup?"up":"down"});
+  return rows;
+}
+function today49(){
+  var w=wxOf(),items=[];
+  items.push({ic:w.ic||"☀",t:w.n,d:w.d||""});
+  var f=festToday();if(f)items.push({ic:"✦",t:f.n,d:"Festival hoje, na praça."});
+  bdOn(S.day).forEach(function(k){items.push({ic:"🎂",t:"Aniversário de "+bdName(k),d:k==="subaru"?"O seu!":"Um presente de que a pessoa goste vale o triplo."})});
+  try{var unread=MAIL().filter(function(m){return !m.rd}).length;if(unread)items.push({ic:"✉",t:unread+" carta(s) no correio",d:"Abra pelo cartão do dia."})}catch(e){}
+  try{var st=thrStep();if(st&&!st.done)items.push({ic:"★",t:"Missão principal: "+st.t,d:st.d})}catch(e){}
+  return items;
+}
+var _sl49=sleepDay;
+sleepDay=function(){
+  var free=S&&S.mode==="free",d0=free?S.day:null,a=free?day49():null;
+  var r=_sl49.apply(this,arguments);
+  try{
+    if(!free||!S||S.day<=d0)return r;
+    var b=snap49(),rows=sum49(a,b),th=tho49(),td=today49();PF.d49=b;pfSave();
+    var o=$("#overlay"),inn=o&&!o.hidden&&o.querySelector(".in");
+    var h='<div class="day49"><div class="dh"><span>Fim do dia</span><b>'+esc(calLong(d0))+'</b></div>'+
+      rows.map(function(x){return '<div class="dr '+x.k+'"><i>'+esc(x.ic)+'</i><span>'+esc(x.l)+'</span><b>'+esc(x.v)+'</b></div>'}).join("")+'</div>'+
+      '<div class="day49 td"><div class="dh"><span>Bom dia</span><b>'+esc(WD[(S.day-1)%7]+", "+calLong(S.day))+'</b></div>'+
+      (th?'<p class="tho">“'+esc(th)+'”</p>':'')+td.map(function(x){return '<div class="dr"><i>'+esc(x.ic)+'</i><span><b>'+esc(x.t)+'</b>'+(x.d?'<em>'+esc(x.d)+'</em>':'')+'</span></div>'}).join("")+'</div>';
+    if(inn){var btn=inn.querySelector("button:last-of-type");if(btn)btn.insertAdjacentHTML("beforebegin",h);else inn.insertAdjacentHTML("beforeend",h);inn.classList.add("wake49")}
+    else{var ov=ovl('<p class="sec" style="margin:0">Novo dia</p>'+h+'<button class="btn primary" id="d49ok">Começar o dia</button>');$("#d49ok").onclick=function(){ov.hidden=true;renderHub()}}
+    sndMorning();sndTally(rows.filter(function(x){return x.k==="up"}).length);
+  }catch(e){if(window.console)console.error(e)}
+  return r;
+};
+
+/* ---------- Arte: cabeçalho do lugar com hora, estação e clima ---------- */
+function tod49(){var h=((S.h%24)+24)%24;return h<6?"night":h<8?"dawn":h<17?"day":h<19.5?"dusk":"night"}
+function hero49(){
+  var lf=L(),p=PLBY[lf.loc];if(!p)return "";var w=wxOf(),se=seasonOf(S.day),t=tod49();
+  return '<div class="hero49 tod-'+t+' s-'+se.id+'" data-hz="lugar"><div class="hsky" aria-hidden="true"><i class="orb"></i><i class="hz1"></i><i class="hz2"></i></div>'+
+    '<div class="hrow"><span class="hic">'+(ICO&&ICO[p.id]?ico(p.id):esc(p.ic||"◆"))+'</span><div class="htx"><b>'+esc(p.n)+'</b><span>'+fmtH(S.h)+' · '+phaseOf(S.h)+' · '+esc(se.ic+" "+se.n)+' · '+esc((w.ic||"")+" "+w.n)+'</span></div></div></div>';
+}
+var _hzm49=hzMark;
+hzMark=function(){
+  _hzm49();
+  try{if(!S||S.mode!=="free")return;var hub=$("#hub"),old=$("#hero49w");if(old)old.remove();var h=hero49();if(!h)return;
+    var w=document.createElement("div");w.id="hero49w";w.setAttribute("data-hz","lugar");w.innerHTML=h;
+    var anchor=$("#mqLine")||$("#hzSubBar");if(anchor)anchor.insertAdjacentElement("afterend",w);else hub.insertBefore(w,hub.firstChild);
+  }catch(e){}
+};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

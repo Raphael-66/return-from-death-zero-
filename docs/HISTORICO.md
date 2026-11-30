@@ -350,3 +350,12 @@ Direção (`docs/DIRECAO.md`): "Cada volta pesa, cada laço segura". Rodada foca
 - **Economia**: simulação mostrou ◆ 135 acumulados no Arco 5 sem nenhuma relíquia comprada. A tela de morte agora diz quanto falta para a próxima relíquia ou que já dá para comprar.
 - **Engenharia**: medição do hub (30 renderizações) apontou o SVG do mapa e as medidas de layout como o maior custo. O mapa só é desenhado na aba Mapa e os cartões Reino/Pessoas só nas suas abas: 29 ms → 15 ms por renderização, 3.005 → 351 elementos no hub.
 - Testes: `tests/v48_qualidade.js`; `tests/v24_mapa.js`, `v26_visual.js` e `v27_atlas.js` abrem a aba Mapa antes.
+
+## Atualização 49 — Modo Livre, rodada 2 da equipe: "um dia que vale a pena contar"
+- **Design (o ciclo do dia)**: ao dormir, a tela da manhã ganha dois quadros. **Fim do dia**: moedas, experiência ou nível, corações ganhos com cada pessoa, itens, peixes, influência e apoio somado nas regiões (só com o mesmo campo). **Bom dia**: dia da semana e data, o pensamento do dia, clima com efeito, festival, aniversários, cartas não lidas e a missão principal.
+- **Engenharia**: retrato do dia (`PF.d49`, `snap49`) tirado ao começar cada dia e comparado ao dormir.
+- **Narrativa**: pensamento do dia em estilo storylet (`THO49`), com prioridade: aniversário do Subaru, aniversários, festival, primeiro e último dia da estação, sanidade baixa, casamento ou par, ataques na guerra, campanha atrás, clima e estação.
+- **Arte**: cabeçalho do lugar (`hero49`) no topo de Aqui › Lugar: céu que muda com a hora (madrugada, amanhecer, dia, entardecer, noite), morros na cor da estação, emblema do lugar, hora, estação e clima. Os quadros da manhã viraram um "livro-caixa" com números alinhados e cores de ganho e perda.
+- **Som**: motivo do amanhecer (5 notas, caixinha de música) ao acordar, e uma contagem curta para cada ganho do dia.
+- **Economia**: 49 dias simulados: mediana de ¤ +55 por dia, gastos grandes isolados. Sem ajuste; o saldo agora aparece todo dia.
+- Teste: `tests/v49_dia.js`.
