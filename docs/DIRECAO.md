@@ -10,7 +10,7 @@ Ser alguém comum que só tem uma vantagem: lembrar. Errar, voltar, entender e s
 1. **Toda escolha tem peso visível**: o jogador vê o que pode mudar antes de escolher e vê o que mudou depois.
 2. **A morte é ritual, não castigo**: cada morte mostra o que rendeu, e cada volta é diferente.
 3. **Laços são a salvação**: relacionamentos, campos e alianças abrem caminhos que força sozinha não abre.
-4. **Feito à mão**: identidade "cristal e miasma", textos próprios, música própria, nada de genérico.
+4. **Feito à mão**: identidade "Livro de Horas" (ver `IDENTIDADE.md`), textos próprios, música própria, nada de genérico.
 
 ## Anti-pilares
 Não é um jogo de grind; não pune quem joga pouco; não reproduz falas, letras ou arte oficial; não usa dark patterns.
@@ -24,6 +24,7 @@ PWA de um arquivo, offline, celular de 390 px como referência, saves antigos se
 | 1 (Atualização 48) | ciclo principal do Retornos: escolha → consequência → morte → retorno; desempenho do hub | feita |
 | 2 (Atualização 49) | Modo Livre: o dia como ciclo (acordar com um plano, lugar com cara própria, resumo ao dormir) | feita |
 | 2b | primeiros 10 minutos para quem nunca jogou (FTUE) e identidade visual de cada arco | proposta |
+| 2c (Atualização 50) | identidade "Livro de Horas": paleta, fontes embutidas, ícones, trilha composta por hora, hub do Modo Livre mais direto | feita |
 | 3 | Modo Livre: eventos de coração e horta por estação | proposta |
 | 4 | fundação técnica: dividir o código em partes com build de um arquivo, testes automáticos no GitHub | proposta |
 
@@ -33,3 +34,6 @@ PWA de um arquivo, offline, celular de 390 px como referência, saves antigos se
 - 2026-11-30 — Motivo musical do Retorno (Lá, Mi, Ré, Dó) vira a assinatura sonora: claro no retorno, grave e incompleto na morte.
 - 2026-11-30 — Rodada 2 (Modo Livre) organiza tudo em volta do dia, como no Stardew: "Um dia que vale a pena contar". Descartado nesta rodada: horta e eventos de coração (escopo; ficam para a rodada 3).
 - 2026-11-30 — Economia do Modo Livre medida em 49 dias simulados: mediana de ¤ +55 por dia, gastos grandes em dias isolados (até ¤ −2.220). Sem ajuste agora; o resumo do dia passa a mostrar o saldo ao jogador.
+- 2026-11-30 — Identidade "Livro de Horas" substitui "Cristal e Miasma". Motivo: o roxo com verde-água lia como painel de aplicativo; o ouro sobre tinta dá um rosto próprio e deixa claro o que é tocável. Descartado: trocar só as cores (não resolvia a tipografia de sistema nem a trilha sorteada).
+- 2026-11-30 — Fontes Cardo e Fira Sans embutidas no arquivo (~200 KB). Motivo: o jogo é offline e a fonte do Google não chegava no primeiro uso sem internet.
+- 2026-11-30 — Trilha sorteada vira trilha composta por hora e lugar, com o motivo do Retorno como leitmotiv.

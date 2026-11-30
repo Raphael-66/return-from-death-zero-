@@ -33,6 +33,7 @@ node tests/harness.js tests/v46_pessoas.js   # pessoas no Aqui e aba Pessoas com
 node tests/harness.js tests/v47_trono2.js   # mapa de apoio, pedidos, rivais, torneio, bônus
 node tests/harness.js tests/v48_qualidade.js   # consequência visível, ritual de morte e retorno, falas do Retorno, mapa sob demanda
 node tests/harness.js tests/v49_dia.js   # resumo do dia, bom dia, cabeçalho do lugar
+node tests/harness.js tests/v50_identidade.js   # fontes, fólio do dia, ícones, cor da hora, trilha composta
 ```
 
 Saída esperada no fim: `no page errors`. Linhas `FAIL` indicam passo de teste quebrado.

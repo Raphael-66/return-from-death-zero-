@@ -1,0 +1,20 @@
+// Atualização 50: identidade "Livro de Horas" — fontes embutidas, fólio do dia, ícones, cor da hora e trilha composta.
+module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const o=[];const sh=async n=>{await p.waitForTimeout(500);await ev(`scrollTo(0,0)`);await p.screenshot({path:'/tmp/shots/'+n+'.png'})};
+ const st=async(n,c)=>{try{o.push(n+': '+JSON.stringify(await ev(c)).slice(0,500))}catch(e){o.push('FAIL '+n+': '+e.message.slice(0,300))}};
+ await st('fontes embutidas',`[document.fonts.check('16px Cardo'),document.fonts.check('600 16px "Fira Sans"'),!document.querySelector('link[href*="fonts.googleapis"]')]`);
+ await st('brasão',`!!document.querySelector('#title .clock.logo #lg50o')`);
+ await sh('v50_title');
+ await ev(`SET.tips=false;META.maxArc=4`);await ev(`document.querySelector('#bFree').click()`);
+ await st('fólio',`(function(){document.querySelector('#overlay').hidden=true;hzSet("aqui");UI().hzs="lugar";S.h=9;renderHub();var f=document.querySelector('.folio50');return [!!f,f&&f.firstElementChild.id,!!document.querySelector('#hSleep .qi'),!!document.querySelector('#hMail .qi'),f&&f.getBoundingClientRect().height>300]})()`);
+ await st('fólio antes da missão',`(function(){var f=document.querySelector('.folio50'),m=document.querySelector('#mqLine');return !m||!!(f.compareDocumentPosition(m)&Node.DOCUMENT_POSITION_FOLLOWING)})()`);
+ await st('hora sem repetir no céu',`document.querySelector('#hero49w .htx span').textContent`);
+ await st('cor da hora',`[6,9,18,21].map(function(h){S.h=h;renderHub();return document.body.getAttribute('data-tod')})`);
+ await st('ícones da barra',`[].map.call(document.querySelectorAll('#hubnav button'),function(b){return b.textContent+(b.querySelector('svg path')?'✓':'✗')}).join(",")`);
+ await st('ícones das gavetas',`(function(){S.h=9;UI().hzs="ativ";renderHub();return [].map.call(document.querySelectorAll('#hub details.drawer.big>summary .dic'),function(x){return x.querySelector('use').getAttribute('href')}).join(",")})()`);
+ await st('sem rolagem lateral',`document.querySelector('#hub').scrollWidth<=innerWidth`);
+ await st('trilha por hora',`(function(){UI().hzs="lugar";var r=[];[6,10,18,22].forEach(function(h){S.h=h;renderHub();r.push(musMood())});L().loc="floresta";S.h=10;r.push(musMood());L().loc="mansao";return r})()`);
+ await st('temas compostos',`Object.keys(MUS50).map(function(k){var M=MUS50[k];return k+":"+M.mel.length+"n/"+M.ch.length+"c"}).join(" ")`);
+ await st('passos tocam sem erro',`(function(){aud();if(!AUD)return "sem áudio";var t=AC.currentTime+1;Object.keys(MUS50).forEach(function(k){MUS.step=0;for(var i=0;i<200;i++)musStep(MOODS["h50_"+k],t,.25)});MUS.step=0;return "ok"})()`);
+ await st('rádio continua',`typeof RADIO==="object"&&typeof epStart==="function"`);
+ console.log(o.join('\n'));
+};

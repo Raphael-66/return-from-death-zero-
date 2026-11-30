@@ -359,3 +359,14 @@ Direção (`docs/DIRECAO.md`): "Cada volta pesa, cada laço segura". Rodada foca
 - **Som**: motivo do amanhecer (5 notas, caixinha de música) ao acordar, e uma contagem curta para cada ganho do dia.
 - **Economia**: 49 dias simulados: mediana de ¤ +55 por dia, gastos grandes isolados. Sem ajuste; o saldo agora aparece todo dia.
 - Teste: `tests/v49_dia.js`.
+
+## Atualização 50 — identidade "Livro de Horas", trilha composta e hub do Modo Livre
+- **Direção** (`docs/IDENTIDADE.md`): "um livro de horas iluminado, aberto à noite". O Modo Livre é o mesmo livro de dia (a hora pinta a página); o Retornos, o mesmo livro em tinta de sangue. Substitui "Cristal e Miasma".
+- **Paleta**: tinta `#100e16`, marfim `#f3ead8`, ouro `#e2b867` só no que é tocável e na moeda; joias com função fixa: rubi (morte, perigo), lápis-lazúli (sanidade), esmeralda (laços), ametista (fragmentos), cristal (memória). O roxo e o verde-água antigos foram convertidos em toda a folha de estilo.
+- **Tipografia**: Cardo (títulos) e Fira Sans (texto, números tabulares), embutidas no arquivo (licença OFL). Sai o link do Google Fonts: a fonte certa aparece até no primeiro uso sem internet.
+- **Ícones**: conjunto novo da casa (grade 24, traço 1,6, preenchimento leve): lanterna, mapa, coroa, pessoas, livro na barra de baixo; ampulheta, casa, loja, pena, coração, espada, lua, folha, estrela, bolsa, pergaminho e peixe nas gavetas; lua e carta nas ações rápidas.
+- **Tela inicial**: brasão novo (mostrador de horas que gira, livro aberto, cristal e o fio vermelho do retorno), título com filete e losango de ouro, subtítulo em itálico, botões de modo com moldura.
+- **Hub do Modo Livre**: o céu do lugar e o cartão do dia viraram um só "fólio" no topo (lugar, estação, clima, data, hora grande, barra do dia, sanidade, Dormir, Correio e Rádio), acima da missão principal. A hora não aparece mais duas vezes. Céu com estrelas à noite e moldura de ouro.
+- **Cor da hora**: aurora (rosa-pêssego), dia (ouro), ocaso (brasa), noite (lápis) tingem o brilho do fundo, o dia da semana, o filete e o marcador de joia da barra de baixo.
+- **Trilha "Horas"** (`MUS50`): no lugar da melodia sorteada, temas compostos de 8 compassos para título, aurora, dia na cidade, dia na natureza, ocaso, noite, Retornos, luta e pesca, com acorde, baixo, melodia escrita, arpejo, sinos e percussão leve. O motivo do Retorno (Lá, Mi, Ré, Dó) é o leitmotiv. Variação em 3 voltas (melodia, melodia com arpejo, respiro com eco do motivo). Rádio e canções de encerramento continuam com prioridade.
+- Teste: `tests/v50_identidade.js`.
