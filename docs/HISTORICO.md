@@ -377,3 +377,12 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - **Saves fósseis** (`tests/v51_fosseis.js`): um save sem os campos das Atualizações 40–49 abre, troca de aba, usa o quartel, a campanha, o comércio e dorme sem nenhum erro; uma guerra antiga sem rainha fica em pausa.
 - **Bug achado no teste de primeira vez**: o hub abria rolado até o fim, e às vezes pulava sozinho. Causa 1: gavetas que já nascem abertas disparam "toggle", e o código trazia cada uma para a vista. Causa 2: ao redesenhar o hub, o navegador "ancorava" a rolagem e ela mudava de lugar. Correção: só a gaveta que o jogador toca é rolada até a vista; o hub abre no topo, volta ao topo ao trocar de aba e mantém a posição quando se redesenha (`overflow-anchor:none`). Teste: `tests/v51_hub_rolagem.js`.
 - Monkey nos dois modos (2.500 e 1.500 ações) sem erro, sem NaN e sem valores negativos.
+
+## Atualização 52 — cenas de coração dos amigos (Modo Livre)
+- 21 cenas curtas (`HSC`) para os 7 amigos que ainda não tinham história própria: Velho Rom, Felt, Otto, Wilhelm, Julius, Garfiel e Frederica. Três por pessoa, com 2, 5 e 8 corações.
+- A cena abre sozinha quando você está no mesmo lugar que a pessoa e tem corações suficientes: no máximo uma por dia, sempre em ordem, e nunca por cima de outra janela, guia ou batalha.
+- Cada cena tem 2 ou 3 momentos e termina numa escolha com efeito na amizade (+4 a +8), XP e registro no diário.
+- A aba Pessoas mostra "cenas X/3 (próxima com N ♥)" para cada amigo. Conquistas "Um momento só nosso" e "Colecionador de momentos".
+- Não repete o que já existe: as candidatas e o pessoal da mansão continuam com as cenas marco (`REL_SC`) e as histórias pessoais (`STORY`).
+- Estado em `PF.hsc` (`seen`, `day`) com valor padrão; saves antigos não mudam.
+- Teste novo: `tests/v52_cenas.js`. `tests/v32_historias.js` ajustado ao mapa preguiçoso da Atualização 48.

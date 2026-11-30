@@ -1125,6 +1125,18 @@ html.calm .dfx48{animation-duration:.6s}
 .hero49.s-pri{--hill1:#3f7d4f;--hill2:#2e6040}.hero49.s-ver{--hill1:#5b8f3a;--hill2:#3f6f2c}.hero49.s-out{--hill1:#a0602e;--hill2:#7a4523}.hero49.s-inv{--hill1:#c9d6e8;--hill2:#9fb1c9}
 .hero49.tod-night .hz1,.hero49.tod-night .hz2{filter:brightness(.45)}.hero49.tod-dusk .hz1,.hero49.tod-dusk .hz2{filter:brightness(.75)}
 #hub{overflow-anchor:none}
+.hsc52{position:relative;text-align:left}
+.hsc52 .hbar{height:3px;border-radius:2px;background:linear-gradient(90deg,transparent,var(--c),transparent);opacity:.8;margin:2px 0 10px}
+.hsc52 .hbar:last-child{margin:12px 0 2px}
+.hsc52 .hhead{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+.hsc52 .hhead .rpic{background:var(--c);color:#14121c}
+.hsc52 .hk{display:block;font-size:12px;opacity:.75;letter-spacing:.02em}
+.hsc52 .hhead b{font-family:"Cardo",serif;font-size:20px}
+.hsc52 .hb{font-size:15.5px;line-height:1.55;margin:6px 0 14px;animation:hsc52in .45s ease both}
+.hsc52 .hq{font-style:italic;opacity:.8;margin:4px 0 8px}
+.hsc52 .btn{display:block;width:100%;margin:6px 0;text-align:left;min-height:44px}
+@keyframes hsc52in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+html.calm .hsc52 .hb{animation:none}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -9614,7 +9626,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 51 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 52 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -13253,7 +13265,7 @@ var LOGO50='<svg viewBox="0 0 512 512" aria-hidden="true"><defs>'+
  '<circle cx="300" cy="150" r="3.5" fill="#fff6e3"/><path d="M300 136v28M286 150h28" stroke="#fff6e3" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
 LOGO_SVG=LOGO50;
 (function(){var c=document.querySelector("#title .clock.logo");if(c)c.innerHTML=LOGO50})();
-(function(){var v=$("#verLine");if(v)v.textContent="Atualização 51 · funciona offline"})();
+(function(){var v=$("#verLine");if(v)v.textContent="Atualização 52 · funciona offline"})();
 
 /* ---------- Som: trilha "Horas" — temas compostos por hora e lugar, com o motivo do Retorno (Lá Mi Ré Dó) ----------
    Cada tema tem 8 compassos de colcheias (64 passos): acorde, baixo, melodia escrita, arpejo e sinos.
@@ -13355,6 +13367,65 @@ renderHub=function(){var h=$("#hub"),y=h?h.scrollTop:0;_rh51.apply(this,argument
 var TOP51=false;
 var _hz51=hzSet;
 hzSet=function(k){_hz51(k);hubTop51()};
+
+/* ===== Atualização 52: cenas de coração (Modo Livre) =====
+   Como os eventos de coração do Stardew: ao chegar onde a pessoa está, com corações suficientes,
+   uma cena curta acontece sozinha, com uma escolha no fim. Texto próprio, sem falas da obra. */
+var HSC=[
+ {w:"rom",h:2,n:"Inventário de quinquilharias",b:["O Velho Rom está cercado de caixas. Cada objeto tem uma etiqueta escrita com letra enorme.","\"Contar estoque é como contar histórias\", ele resmunga. \"Esse bule aqui já foi roubado três vezes. Sempre volta.\""],c:[["Ajudar a contar, ouvindo cada história","Leva a tarde toda. Ele não erra uma etiqueta, mas erra o final de todas as histórias, de propósito, para ver se você presta atenção.",6],["Perguntar qual é o objeto favorito dele","Ele pensa muito. Aponta para um copo rachado. \"Esse não vale nada. Por isso ninguém leva.\"",5]]},
+ {w:"rom",h:5,n:"A janta grande",b:["Rom cozinha numa panela onde caberia uma criança.","\"Cozinho sempre para mais gente do que tem\", ele explica. \"Vai que alguém aparece com fome. Sempre aparece.\""],c:[["Chamar quem estiver com fome na rua","A mesa enche. Rom finge reclamar do barulho e serve todo mundo duas vezes.",7],["Ficar e comer sem pressa com ele","Vocês comem em silêncio bom. Ele deixa o melhor pedaço no seu prato sem dizer nada.",6]]},
+ {w:"rom",h:8,n:"O avô de alguém",b:["Rom limpa as mãos no avental e olha para você de um jeito diferente.","\"Na minha idade, a gente coleciona netos que não são nossos\", diz. \"Você entrou na lista. Não tem como sair.\""],c:[["Aceitar o posto de neto","Ele ri tão alto que as caixas tremem. Depois aperta seu ombro com uma mão do tamanho de uma pá.",8],["Prometer passar por aqui sempre","\"Promessa de neto eu cobro\", ele avisa. E cobra, com sopa.",8]]},
+ {w:"felt",h:2,n:"Corrida até o sino",b:["Felt aparece de cima de um muro e aponta para o sino mais alto do lugar.","\"Até lá. Quem chegar por último paga o almoço.\" Ela já está correndo antes de terminar a frase."],c:[["Correr atrás dela por cima dos muros","Você chega em segundo, sem fôlego. Ela paga o almoço mesmo assim, \"porque foi engraçado\".",6],["Ir pela rua, que é mais seguro","Ela chega primeiro e ri da sua prudência. Mas espera você para comer.",4]]},
+ {w:"felt",h:5,n:"O que ela quer de verdade",b:["Felt conta moedas sentada num muro e de repente para.","\"Sabe o que eu queria? Que as crianças daqui não precisassem fazer o que eu fazia.\""],c:[["Ajudar a levar comida para as crianças","Vocês passam a tarde nisso. Felt finge que não liga. Liga muito.",7],["Dizer que ela já está mudando isso","Ela dá de ombros, mas guarda a frase. Dá para ver.",6]]},
+ {w:"felt",h:8,n:"Um canto só dela",b:["Felt mostra um quartinho que arrumou com caixas e um colchão velho.","\"É meu. Ninguém me deu, eu fiz.\" Ela espera a sua reação como se valesse alguma coisa. Vale."],c:[["Dizer que é o melhor quarto da região","Ela ri alto. \"Mentiroso.\" Mas pendura uma cortina naquela tarde.",8],["Trazer uma lamparina de presente","Ela acende na hora. O quartinho fica dourado.",8]]},
+ {w:"otto",h:2,n:"O negócio perdido",b:["Otto está sentado na carroça, de cabeça baixa.","\"Perdi o melhor negócio do mês por chegar meia hora atrasado\", lamenta. \"Meia hora!\""],c:[["Ajudar a achar outro comprador","Vocês rodam o lugar inteiro. O negócio novo é pior, mas ele ri da tentativa.",6],["Lembrar que ele ainda tem a carroça e os amigos","Ele suspira, depois sorri. \"Você é péssimo comerciante. Mas é um bom amigo.\"",5]]},
+ {w:"otto",h:5,n:"Conversa de passarinho",b:["Otto conversa com um pássaro na janela, e o pássaro parece responder.","\"Não conte para ninguém\", ele pede, sem graça. \"As pessoas acham estranho.\""],c:[["Pedir para ele traduzir o que o pássaro disse","\"Ele disse que você tem cara de quem esquece de comer.\" Os dois riem.",7],["Prometer guardar o segredo","Ele relaxa os ombros pela primeira vez no dia.",6]]},
+ {w:"otto",h:8,n:"Sócio",b:["Otto abre um caderno de contas e vira para você.","\"Estou pensando em pôr o seu nome aqui. Como sócio. Ninguém nunca confiou em mim assim, e eu também nunca confiei em ninguém.\""],c:[["Aceitar a sociedade","Ele aperta sua mão com as duas. \"Prejuízo a gente divide também, viu?\"",8],["Dizer que amizade não precisa de contrato","\"Então eu escrevo a lápis\", ele diz. E escreve.",8]]},
+ {w:"wilhelm",h:2,n:"Mil golpes",b:["Wilhelm treina sozinho, sempre o mesmo corte, sempre igual.","Quando percebe você, não para. \"Quer aprender? Então conte comigo. Em voz alta.\""],c:[["Contar até mil com ele","Na casa dos seiscentos, sua voz falha. Ele continua contando por você, sem sorrir, mas sem pressa.",6],["Pegar uma vara e imitar o corte","Seu corte é horrível. Ele corrige o pé, depois o ombro, depois o pé de novo. \"Amanhã, de novo.\"",6]]},
+ {w:"wilhelm",h:5,n:"Flores para alguém",b:["Wilhelm compra flores no mercado e escolhe uma por uma, com o mesmo cuidado que tem com a espada.","Ele percebe seu olhar. \"Não são para mim\", diz apenas. E não explica mais."],c:[["Ajudar a escolher sem perguntar","Vocês escolhem em silêncio. No fim, ele separa uma flor e entrega a você. \"Pela companhia.\"",7],["Perguntar se ele quer conversar","Ele pensa muito. \"Hoje não. Mas obrigado por perguntar.\" O obrigado pesa.",6]]},
+ {w:"wilhelm",h:8,n:"A espada guardada",b:["Wilhelm limpa a lâmina devagar, como quem conversa com ela.","\"Passei a vida achando que a espada era o motivo\", diz. \"Era só o caminho. O motivo eram as pessoas no fim dele.\""],c:[["Dizer que ele ainda tem pessoas no fim do caminho","Ele fica quieto um bom tempo. Depois guarda a espada e serve chá para dois.",8],["Pedir que ele ensine isso também, não só o corte","\"Isso não se ensina\", ele responde. \"Mas dá para mostrar.\" E mostra, ficando.",8]]},
+ {w:"julius",h:2,n:"Etiqueta de cavaleiro",b:["Julius corrige a sua postura com um gesto elegante demais.","\"Ombros assim. Queixo assim. Um cavaleiro é lido antes de falar.\" Você se sente uma estátua torta."],c:[["Exagerar a pose até ele rir","Ele resiste três segundos. No quarto, ri de verdade, e esconde o riso atrás da mão.",6],["Pedir que ele tente andar como você","Ele tenta. É péssimo. É a coisa mais engraçada que você viu na semana.",6]]},
+ {w:"julius",h:5,n:"Os pequenos espíritos",b:["Julius estende a mão aberta e pequenas luzes coloridas pousam nela, uma de cada vez.","\"Cada uma tem um humor\", explica. \"A vermelha é impaciente. A azul gosta de ouvir.\""],c:[["Estender a mão também","A azul vem até você e fica. Julius parece surpreso, depois contente. \"Ela escolheu bem.\"",7],["Perguntar qual é a favorita dele","\"Um cavaleiro não tem favoritas.\" Pausa. \"A amarela. Não conte para as outras.\"",6]]},
+ {w:"julius",h:8,n:"Um nome que se constrói",b:["Julius olha para o próprio emblema e fica sério.","\"Um nome vale pelo que se faz com ele\", diz. \"Às vezes eu tenho medo de não fazer o suficiente.\""],c:[["Dizer o que você viu ele fazer","Você lista coisas pequenas que ele nem lembrava. Ele escuta até o fim e faz uma reverência só para você.",8],["Dizer que ninguém precisa ser perfeito o tempo todo","\"Que ideia escandalosa\", ele responde. E afrouxa o colarinho pela primeira vez.",8]]},
+ {w:"garfiel",h:2,n:"Desafio no riacho",b:["Garfiel bate no peito e aponta para uma pedra enorme no meio do riacho.","\"Quem levantar aquela pedra manda no resto do dia!\" Ele mesmo nunca conseguiu, mas não diz isso."],c:[["Tentar junto com ele","Vocês dois juntos mal mexem a pedra. Ele declara empate, molhado até o pescoço e rindo.",6],["Dizer que ele manda, sem disputa","Ele fica sem saber o que fazer com a vitória. Manda vocês dois irem comer.",5]]},
+ {w:"garfiel",h:5,n:"Histórias de herói",b:["Garfiel lê, escondido, um livro de aventuras cheio de desenhos.","Quando te vê, quase joga o livro longe. \"Não é meu! Quer dizer... é. Mas não espalha.\""],c:[["Pedir para ele ler a melhor parte","Ele lê com vozes diferentes para cada personagem. As vozes são terríveis e perfeitas.",7],["Contar que você também gosta dessas histórias","Ele relaxa na hora. \"Sério? Qual herói você seria?\" A conversa vai até a noite.",7]]},
+ {w:"garfiel",h:8,n:"O lugar dele",b:["Garfiel senta na beira do Santuário e olha para fora.","\"Eu sempre quis proteger esse lugar\", diz. \"Agora eu queria também ver o que tem lá fora. É errado querer as duas coisas?\""],c:[["Dizer que dá para querer as duas","Ele pensa, morde o lábio e sorri torto. \"Então eu vou querer as duas. Bem alto.\"",8],["Prometer mostrar o mundo para ele um dia","\"Promessa de amigo vale mais que pedra\", ele diz. E estende a mão para selar.",8]]},
+ {w:"frederica",h:2,n:"A casa em ordem",b:["Frederica passa o dedo numa prateleira e mostra o pó como prova de um crime.","\"Uma casa limpa é uma casa que respira\", ela declara, já entregando um pano para você."],c:[["Limpar com capricho, cantarolando","Ela finge que o cantarolar incomoda. Depois cantarola junto, baixinho.",6],["Perguntar quem ensinou isso a ela","\"Ninguém. Eu aprendi porque alguém precisava aprender.\" Ela continua limpando, um pouco mais devagar.",5]]},
+ {w:"frederica",h:5,n:"Chá das quatro",b:["Às quatro em ponto, Frederica serve chá com a precisão de um relógio.","\"Hoje tem um lugar a mais na mesa\", diz, sem olhar para você. \"Por acaso.\" Não é por acaso."],c:[["Sentar e elogiar o chá","Ela finge não ligar para o elogio. Serve a segunda xícara antes de você terminar a primeira.",7],["Trazer biscoitos para a próxima vez","\"Biscoitos são uma responsabilidade\", ela avisa, séria. Mas anota o dia na agenda.",7]]},
+ {w:"frederica",h:8,n:"Quem cuida de quem cuida",b:["Frederica senta pela primeira vez no dia, e você percebe como ela está cansada.","\"Passo o tempo todo cuidando de todos\", admite. \"Às vezes esqueço que também posso pedir ajuda.\""],c:[["Assumir a próxima tarefa dela, sem perguntar","Ela abre a boca para protestar. Fecha. Fica sentada mais dez minutos, de olhos fechados.",8],["Dizer que ela pode pedir, sempre","\"Então eu peço\", ela diz devagar, como quem testa uma palavra nova. \"Fique para o jantar.\"",8]]}
+];function HSCs(){return PF.hsc||(PF.hsc={seen:{},day:-1})}
+function hscFor(id){return HSC.filter(function(x){return x.w===id})}
+function hscNext(){
+  if(!S||S.mode!=="free"||!PF.rel||!PF.rel.c)return null;var st=HSCs();if(st.day===S.day)return null;
+  var here=L().loc,t=Math.min(S.t,2);
+  for(var i=0;i<HSC.length;i++){var x=HSC[i];if(st.seen[x.w+x.h])continue;var C=REL_C[x.w];if(!C||!charOk(x.w)||arcReach()<C.arc)continue;
+    var done=hscFor(x.w).filter(function(y){return y.h<x.h&&!st.seen[y.w+y.h]}).length;if(done)continue;
+    var pl=null;try{pl=placeOf(x.w,S.day,t)}catch(e){}if(pl!==here)continue;
+    if(heartsOf(x.w).v>=x.h)return x}
+  return null;
+}
+function hscPlay(x){
+  var st=HSCs(),C=REL_C[x.w],i=0;st.day=S.day;pfSave();
+  try{if(typeof duckMusic==="function")duckMusic(.25,6);if(sndOk()){var tt=AC.currentTime+.05;[[76,0],[79,.25],[83,.5],[81,.9]].forEach(function(n){tone(mf(n[0]),tt+n[1],1.4,{w:"sine",v:.035,a:.01,rv:.8,bus:AUD.fx})})}}catch(e){}
+  function frame(inner){return '<div class="hsc52" style="--c:'+C.c+'"><div class="hbar"></div><div class="hhead"><span class="rpic">'+esc(C.n.charAt(0))+'</span><div><span class="hk">Cena de coração · '+esc(C.n)+' · '+x.h+' ♥</span><b>'+esc(x.n)+'</b></div></div>'+inner+'<div class="hbar"></div></div>'}
+  function beat(){
+    if(i<x.b.length){var o=ovl(frame('<p class="hb">'+esc(x.b[i])+'</p><button class="btn primary" id="hsN">Continuar</button>'));o.classList.add("hscov");$("#hsN").onclick=function(){i++;sfx("swipe");beat()};return}
+    var o2=ovl(frame('<p class="hq">O que você faz?</p>'+x.c.map(function(c,j){return '<button class="btn" data-hc="'+j+'">'+esc(c[0])+'</button>'}).join("")));o2.classList.add("hscov");
+    o2.querySelectorAll("[data-hc]").forEach(function(b){b.onclick=function(){var c=x.c[+b.getAttribute("data-hc")];st.seen[x.w+x.h]=1;relAdd(x.w,c[2]);gainXP(12,true);pfSave();save();dj("amor","Cena com "+C.n+": "+x.n+".");unlock("hsc1");
+      var n=Object.keys(st.seen).length;if(n>=HSC.length)unlock("hscall");
+      var o3=ovl(frame('<p class="hb">'+esc(c[1])+'</p><p class="sec" style="margin:0">'+esc(C.n)+' +'+c[2]+' · cena '+hscFor(x.w).filter(function(y){return st.seen[y.w+y.h]}).length+' de '+hscFor(x.w).length+'</p><button class="btn primary" id="hsF">Fechar</button>'));o3.classList.add("hscov");sfx("ok");
+      $("#hsF").onclick=function(){o3.hidden=true;o3.classList.remove("hscov");renderHub()}}});
+  }
+  beat();
+}
+ACH.hsc1=["Um momento só nosso","Veja uma cena de coração."];
+ACH.hscall=["Colecionador de momentos","Veja todas as cenas de coração."];
+var _rh52=renderHub;
+renderHub=function(){_rh52();try{var x=hscNext();if(!x)return;setTimeout(function(){if(!$("#overlay").hidden||B||$("#hub").hidden||$("#tut:not(.out)"))return;var y=hscNext();if(y)hscPlay(y)},700)}catch(e){}};
+/* a aba Pessoas mostra quantas cenas cada um tem */
+var _pr52=pessRender;
+pessRender=function(el){_pr52(el);try{var st=HSCs();el.querySelectorAll(".psrow").forEach(function(r){var b=r.querySelector("[data-pp]");if(!b)return;var id=b.getAttribute("data-pp"),all=hscFor(id);if(!all.length)return;var got=all.filter(function(y){return st.seen[y.w+y.h]}).length,nx=all.filter(function(y){return !st.seen[y.w+y.h]})[0];
+  var f=r.querySelector(".psm .fine");if(f)f.insertAdjacentHTML("beforeend",' · cenas '+got+'/'+all.length+(nx?' (próxima com '+nx.h+' ♥)':''))})}catch(e){}};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

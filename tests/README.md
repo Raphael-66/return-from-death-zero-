@@ -36,6 +36,7 @@ node tests/harness.js tests/v49_dia.js   # resumo do dia, bom dia, cabeçalho do
 node tests/harness.js tests/v51_matriz_ui.js   # matriz de interface em 390 px
 node tests/harness.js tests/v51_fosseis.js   # saves antigos carregam e rodam o dia
 node tests/harness.js tests/v51_hub_rolagem.js   # o hub abre no topo e não pula sozinho
+node tests/harness.js tests/v52_cenas.js   # cenas de coração dos amigos
 node tests/harness.js tests/v50_identidade.js   # fontes, fólio do dia, ícones, cor da hora, trilha composta
 ```
 
