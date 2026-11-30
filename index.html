@@ -1070,6 +1070,34 @@ html.hc #hubnav{background:#07050d;border-top-color:#9d93cf}
 .rrow47{display:grid;grid-template-columns:1fr auto;gap:2px 8px;align-items:center}.rrow47 span{display:inline-flex;align-items:center;gap:6px;font-size:14px}.rrow47 span i{width:10px;height:10px;border-radius:3px}.rrow47 .bar41{grid-column:1/-1;margin:2px 0 4px}
 .ped47{display:flex;flex-direction:column;gap:6px;padding:11px 12px;border-radius:12px;border:1px solid #6a5a2a;background:linear-gradient(180deg,rgba(217,178,111,.12),rgba(217,178,111,.03))}
 .ped47 b{font-family:var(--display);font-size:18px;font-weight:400}.ped47>span:not(.mqk){font-size:14.5px;color:#e6dcc8;line-height:1.45}.ped47 small{color:var(--mute);font-weight:400}
+/* ===== Atualização 48: salto de qualidade ===== */
+.dfx48{position:fixed;transform:translate(-50%,0);font-family:var(--display);font-size:22px;font-weight:700;pointer-events:none;z-index:16;text-shadow:0 2px 0 rgba(0,0,0,.55),0 0 12px rgba(0,0,0,.4);animation:dfx48 1.05s cubic-bezier(.2,.7,.3,1) forwards}
+.dfx48.up{color:#9df0c4}.dfx48.down{color:#ff9aa9}
+@keyframes dfx48{0%{opacity:0;transform:translate(-50%,6px) scale(.8)}15%{opacity:1;transform:translate(-50%,-6px) scale(1.12)}100%{opacity:0;transform:translate(-50%,-34px) scale(1)}}
+.rgm.bump48 .rgc{animation:bump48 .42s ease-out}
+@keyframes bump48{40%{transform:scale(1.16)}}
+.rgm.warn::after{content:"!";position:absolute;top:4px;right:-4px;width:17px;height:17px;border-radius:50%;background:#ff5a74;color:#fff;font-size:12px;font-weight:800;display:grid;place-items:center;box-shadow:0 0 0 2px #120e1d}
+.rgbtns.one48{grid-template-columns:1fr!important}.rgbtns.one48 #rgL{max-width:340px;justify-self:center;width:100%}
+.rgname{display:inline-block;align-self:center;padding:4px 16px;border-radius:99px;background:rgba(12,9,22,.72);border:1px solid color-mix(in srgb,var(--c,#a69cbf) 60%,transparent);color:color-mix(in srgb,var(--c,#a69cbf) 55%,#fff);font-size:17px;min-height:0;margin-top:6px;box-shadow:0 6px 18px -8px rgba(0,0,0,.6)}
+.rgname.empty{visibility:hidden}
+.rgcard.deal48{animation:deal48 .34s cubic-bezier(.2,.8,.25,1)}
+@keyframes deal48{from{opacity:0;transform:translateY(26px) rotate(-4deg) scale(.94)}}
+#rw48{position:fixed;inset:0;z-index:30;display:grid;place-items:center;pointer-events:none;animation:rw48in .25s ease both}
+#rw48 .rwv{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.06),rgba(8,6,16,.94) 70%);backdrop-filter:grayscale(1) blur(2px);-webkit-backdrop-filter:grayscale(1) blur(2px)}
+#rw48 .rwc{position:relative;width:min(56vw,240px);height:auto;stroke:#cfeffd;fill:none;stroke-linecap:round;filter:drop-shadow(0 0 14px rgba(127,227,224,.55))}
+#rw48 .rim{stroke-width:2.4;opacity:.8}#rw48 .tk{stroke-width:2;opacity:.6}#rw48 .pin{fill:#cfeffd;stroke:none}
+#rw48 .hh line{stroke-width:5}#rw48 .mh line{stroke-width:3}
+#rw48 .hh{transform-origin:100px 100px;animation:rwh 1.2s cubic-bezier(.4,0,.2,1) both}#rw48 .mh{transform-origin:100px 100px;animation:rwm 1.2s cubic-bezier(.4,0,.2,1) both}
+@keyframes rwh{to{transform:rotate(-540deg)}}@keyframes rwm{to{transform:rotate(-2160deg)}}
+#rw48 .rwt{position:absolute;bottom:22%;left:0;right:0;text-align:center;font-family:var(--display);font-size:24px;letter-spacing:.06em;color:#e8fbff;margin:0;opacity:.9}
+#rw48.out{animation:rw48out .45s ease forwards}
+#rw48.calm .hh,#rw48.calm .mh{animation:none}
+@keyframes rw48in{from{opacity:0}}@keyframes rw48out{to{opacity:0}}
+#overlay.death.d48 .in{animation:d48 .6s ease both}
+@keyframes d48{0%{opacity:0;filter:blur(6px);transform:scale(1.04)}100%{opacity:1;filter:none;transform:none}}
+.mapwrap.lazy48{min-height:120px}
+.econ48{margin:0;font-size:14px;color:#ffd5dc;background:rgba(255,255,255,.06);border:1px solid rgba(255,190,200,.25);border-radius:10px;padding:8px 12px}
+html.calm .dfx48{animation-duration:.6s}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -9427,7 +9455,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 47 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 48 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -12127,8 +12155,9 @@ hzMark=function(){
   var s=hzSub();sb.innerHTML=[["lugar","Lugar"],["ativ","Atividades"]].map(function(x){return '<button role="tab" data-sub="'+x[0]+'" aria-selected="'+(s===x[0])+'">'+x[1]+'</button>'}).join("");
   sb.onclick=function(e){var b=e.target.closest&&e.target.closest("[data-sub]");if(!b)return;UI().hzs=b.getAttribute("data-sub");pfSave();sfx("swipe");hzMark();try{window.scrollTo(0,0)}catch(x){}};
   /* conteúdo dos cartões novos */
-  try{reinoRender(rc)}catch(e){if(window.console)console.error(e)}
-  try{pessRender(pc)}catch(e){if(window.console)console.error(e)}
+  var kk=hzCur();
+  try{if(kk==="reino")reinoRender(rc);else rc.innerHTML=""}catch(e){if(window.console)console.error(e)}
+  try{if(kk==="pess")pessRender(pc);else pc.innerHTML=""}catch(e){if(window.console)console.error(e)}
   var k=hzContent();hub.classList.add("hz");keys.forEach(function(x){hub.classList.toggle("hz-"+x,k===x)});hub.classList.remove("hz-aqui");
   if(k==="ativ"){var ds=hub.querySelectorAll(':scope > details.big');if(ds.length&&![].some.call(ds,function(d){return d.open}))ds[0].open=true}
 };
@@ -12727,6 +12756,158 @@ reinoRender=function(el){_rr47(el);try{if(RUI!=="regioes"||!thrActive())return;v
   b.querySelectorAll(".reg44").forEach(function(x,i){x.style.cursor="pointer";x.onclick=function(){regionCard(REG[i])}});
 }catch(e){}};
 TUT.trono.push(["❖","Pedidos e rivais","Cada cidade tem um pedido do povo por dia. As rivais aparecem com debates, sabotagens, desafios e até propostas de aliança."]);
+
+
+/* ===== Atualização 48: salto de qualidade — rodada 1 da nova equipe =====
+   Visão: "Cada volta pesa, cada laço segura." Foco no ciclo principal do Modo Retornos:
+   escolher → ver a consequência → morrer → voltar. Feito por design, arte, som, narrativa,
+   engenharia e economia em conjunto. */
+
+/* ---------- Som: o motivo do Retorno (4 notas originais) e os efeitos do ciclo ---------- */
+var MOTIF48=[[69,0,.55],[76,.3,.55],[74,.6,.55],[72,.9,1.8]];
+function sndOk(){return SET.snd!==false&&!!aud()}
+function noiseSwell(t,dur,v,f0,f1){
+  var len=Math.floor(AC.sampleRate*dur),buf=AC.createBuffer(1,len,AC.sampleRate),d=buf.getChannelData(0);for(var i=0;i<len;i++)d[i]=Math.random()*2-1;
+  var s=AC.createBufferSource(),bp=AC.createBiquadFilter(),g=AC.createGain();s.buffer=buf;bp.type="bandpass";bp.Q.value=1.2;
+  bp.frequency.setValueAtTime(f0,t);bp.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+dur*.92);g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  s.connect(bp);bp.connect(g);g.connect(AUD.fx);var r=AC.createGain();r.gain.value=.5;g.connect(r);r.connect(AUD.rev);s.start(t);s.stop(t+dur+.05);
+}
+function duckMusic(to,secs){try{if(!AUD||!AC||SET.mus===false)return;var n=AC.currentTime;AUD.mus.gain.cancelScheduledValues(n);AUD.mus.gain.setTargetAtTime(musVol()*to,n,.15);AUD.mus.gain.setTargetAtTime(musVol(),n+secs,.8)}catch(e){}}
+/* Retorno: um "respiro ao contrário" sobe e o motivo toca claro, como um relógio que volta */
+function sndReturn(){
+  if(!sndOk())return;try{var t=AC.currentTime+.05;duckMusic(.15,3.2);noiseSwell(t,.75,.09,280,3600);
+    MOTIF48.forEach(function(n){tone(mf(n[0]+12),t+.75+n[1],n[2]+.9,{w:"sine",v:.055,a:.004,rv:.85,bus:AUD.fx});tone(mf(n[0]),t+.75+n[1],n[2]+1.1,{w:"triangle",v:.026,a:.01,rv:.6,bus:AUD.fx})});
+    [57,64,69].forEach(function(m,i){tone(mf(m),t+.75,3.2,{w:"sine",v:.018,a:.6,rv:.7,bus:AUD.fx,det:(i-1)*4})});
+  }catch(e){}
+}
+/* Morte: o mesmo motivo, grave, lento e incompleto. O coração para. */
+function sndDeath(){
+  if(!sndOk())return;try{var t=AC.currentTime+.05;duckMusic(.05,3.6);
+    tone(mf(33),t,2.6,{w:"sawtooth",v:.028,a:.02,bus:AUD.fx});tone(mf(34),t,2.4,{w:"sawtooth",v:.02,a:.02,bus:AUD.fx,det:-8});
+    [[57,.4,1.1],[64,1.1,1.1],[62,1.8,2.2]].forEach(function(n){tone(mf(n[0]-12),t+n[1],n[2]+.6,{w:"triangle",v:.05,a:.03,rv:.7,bus:AUD.fx})});
+    [0,.36,1.1,1.46].forEach(function(o,i){if(i<3)beatAt(t+o,.16-i*.04)});
+  }catch(e){}
+}
+function beatAt(t,v){tone(56,t,.22,{w:"sine",v:v,a:.004,bus:AUD.fx});tone(110,t,.06,{w:"sine",v:v*.35,a:.002,bus:AUD.fx})}
+/* carta nova: um sopro curto; escolha confirmada: um baque macio */
+function sndDeal(){if(!sndOk())return;try{noiseSwell(AC.currentTime+.01,.22,.025,1800,600)}catch(e){}}
+function sndCommit(d){if(!sndOk())return;try{var t=AC.currentTime+.01;tone(d==="L"?131:147,t,.18,{w:"triangle",v:.06,a:.003,bus:AUD.fx});tone(d==="L"?262:294,t+.02,.12,{w:"sine",v:.025,a:.003,bus:AUD.fx})}catch(e){}}
+/* batimento quando um medidor está perto do limite: aviso antes da morte */
+var HB48={t:0};
+setInterval(function(){
+  try{if(!RG||!S||S.mode!=="rg"||$("#rg").hidden||!$("#overlay").hidden||document.hidden||!sndOk())return;
+    var d=RG.m.some(function(v){return v<=12||v>=88}),w=RG.m.some(function(v){return v<=15||v>=85});if(!w)return;
+    var t=AC.currentTime+.02;beatAt(t,d?.14:.09);beatAt(t+.3,d?.1:.06);
+  }catch(e){}
+},1100);
+
+/* ---------- Design: a consequência aparece; a narração tem um botão só ---------- */
+function deltaFx(m0,m1){
+  var els=document.querySelectorAll("#rg .meters .rgm"),fx=$("#fxl");if(!fx){fx=document.createElement("div");fx.id="fxl";document.body.appendChild(fx)}if(!els.length)return;
+  for(var i=0;i<4;i++){var d=Math.round(m1[i]-m0[i]);if(!d)continue;var el=els[i];if(!el)continue;var r=el.getBoundingClientRect();
+    var f=document.createElement("div");f.className="dfx48 "+(d>0?"up":"down");f.textContent=(d>0?"+":"−")+Math.abs(d);f.style.left=(r.left+r.width/2)+"px";f.style.top=(r.top+r.height*0.3)+"px";fx.appendChild(f);
+    (function(f){setTimeout(function(){if(f.parentNode)f.parentNode.removeChild(f)},1100)})(f);
+    el.classList.remove("bump48");void el.offsetWidth;el.classList.add("bump48");}
+}
+var _rp48=rgPick;
+rgPick=function(dir){
+  var m0=RG&&RG.m?RG.m.slice():null,ret0=RG?RG.ret:0,narr=RG&&RG.cur&&RG.cur.o&&RG.cur.o.narr;
+  if(!narr)sndCommit(dir);
+  var r=_rp48.apply(this,arguments);
+  try{if(m0&&RG&&RG.ret===ret0&&!narr)deltaFx(m0,RG.m)}catch(e){}
+  return r;
+};
+var _rs48=rgShow;
+rgShow=function(c,resume){
+  _rs48(c,resume);
+  try{
+    var L1=$("#rgL"),R1=$("#rgR");if(L1&&R1&&c.L&&c.R&&c.L.t===c.R.t){R1.hidden=true;L1.parentNode.classList.add("one48")}
+    var nm=$("#rg .rgname");if(nm&&!nm.textContent.trim())nm.classList.add("empty");
+    if(!resume)sndDeal();
+    var card=$("#rgcard");if(card&&!document.documentElement.classList.contains("calm")){card.classList.add("deal48");setTimeout(function(){card.classList.remove("deal48")},400)}
+  }catch(e){}
+};
+
+/* ---------- Arte: morte e retorno como ritual ---------- */
+function rewindFx(n){
+  var calm=document.documentElement.classList.contains("calm"),old=$("#rw48");if(old)old.parentNode.removeChild(old);
+  var el=document.createElement("div");el.id="rw48";el.setAttribute("aria-hidden","true");
+  var ticks="";for(var i=0;i<12;i++){var a=i*30*Math.PI/180;ticks+='<line x1="'+(100+78*Math.sin(a)).toFixed(1)+'" y1="'+(100-78*Math.cos(a)).toFixed(1)+'" x2="'+(100+(i%3?72:66)*Math.sin(a)).toFixed(1)+'" y2="'+(100-(i%3?72:66)*Math.cos(a)).toFixed(1)+'"/>'}
+  el.innerHTML='<div class="rwv"></div><svg viewBox="0 0 200 200" class="rwc"><circle cx="100" cy="100" r="84" class="rim"/><g class="tk">'+ticks+'</g><g class="hh"><line x1="100" y1="100" x2="100" y2="56"/></g><g class="mh"><line x1="100" y1="100" x2="100" y2="34"/></g><circle cx="100" cy="100" r="4" class="pin"/></svg><p class="rwt">Retorno '+n+'</p>';
+  if(calm)el.classList.add("calm");document.body.appendChild(el);
+  setTimeout(function(){el.classList.add("out")},calm?500:1250);setTimeout(function(){if(el.parentNode)el.parentNode.removeChild(el)},calm?900:1750);
+}
+var _rd48=rgDie;
+rgDie=function(id){_rd48.apply(this,arguments);try{sndDeath();var o=$("#overlay");if(o&&o.classList.contains("death"))o.classList.add("d48")}catch(e){}};
+
+/* ---------- Narrativa: o Retorno lembra o que aconteceu (falas com condição, estilo storylet) ---------- */
+var RL48=[
+ {id:"r1",p:5,c:function(){return RG.ret===1},t:"A primeira vez é a pior. O corpo lembra de uma dor que ainda nem aconteceu. Subaru olha as próprias mãos, inteiras, e entende: o mundo voltou. Ele, não."},
+ {id:"r5",p:5,c:function(){return RG.ret===5},t:"Cinco vezes. Ele já reconhece o cheiro exato deste momento: o mesmo vento, a mesma voz ao longe."},
+ {id:"r10",p:5,c:function(){return RG.ret===10},t:"Dez. Subaru sabe de cor a ordem dos passos na rua. Saber não dói menos. Só dói mais rápido."},
+ {id:"r25",p:5,c:function(){return RG.ret===25},t:"Vinte e cinco recomeços. Às vezes ele sorri sem motivo, só para lembrar que ainda consegue."},
+ {id:"r50",p:5,c:function(){return RG.ret===50},t:"Cinquenta. O número não cabe em ninguém. Subaru guarda mesmo assim."},
+ {id:"rep",p:3,c:function(){return RG.prevDie&&RG.prevDie===RG.lastDie},t:"De novo o mesmo fim. Desta vez, a raiva chega antes do medo. Ótimo: raiva dá para usar."},
+ {id:"m0",p:2,c:function(){return /^m0_0/.test(RG.lastDie||"")},t:"A cabeça ainda ecoa vozes que não são dele. Respirar devagar. Contar até dez. Começar de novo."},
+ {id:"m1",p:2,c:function(){return /^m1_0/.test(RG.lastDie||"")},t:"O corpo voltou inteiro; a lembrança da fraqueza, não. Antes de qualquer decisão, ele come alguma coisa."},
+ {id:"m2",p:2,c:function(){return /^m2_0/.test(RG.lastDie||"")},t:"Sozinho, ele não chega a lugar nenhum. Desta vez, vai pedir ajuda antes de precisar."},
+ {id:"m3",p:2,c:function(){return /^m3_0/.test(RG.lastDie||"")},t:"Ninguém sabia o nome dele. Desta vez, o nome vai valer alguma coisa."},
+ {id:"hi",p:2,c:function(){return /_100/.test(RG.lastDie||"")},t:"Exagerou. Até o que é bom, em excesso, derruba. Equilíbrio, Subaru. Equilíbrio."},
+ {id:"bt",p:2,c:function(){return !!(RG.battleCfg&&RG.battleCfg.die&&RG.battleCfg.die===RG.lastDie)},t:"Ele ainda sente o golpe que o derrubou. Mas agora conhece o ritmo do inimigo."},
+ {id:"a1",p:1,c:function(){return RG.arc===1},t:"A Capital de novo: o mesmo mercado, a mesma fruta rolando da banca. Desta vez, ele pega a fruta no ar."},
+ {id:"a2",p:1,c:function(){return RG.arc===2},t:"A mansão silenciosa, as camas arrumadas como se nada tivesse acontecido. Para todos, nada aconteceu."},
+ {id:"a3",p:1,c:function(){return RG.arc===3},t:"O mapa aberto sobre a mesa, a névoa ainda longe no horizonte. Dá tempo. Precisa dar."},
+ {id:"a4",p:1,c:function(){return RG.arc===4},t:"O Santuário respira devagar. Quem guarda segredos aqui guarda muitos, e ele acabou de ganhar mais um."},
+ {id:"a5",p:1,c:function(){return RG.arc===5},t:"Os canais correm calmos. Calmos demais para quem sabe o que vem."},
+ {id:"a6",p:1,c:function(){return RG.arc===6},t:"A areia volta a cobrir pegadas que ele ainda não deixou."},
+ {id:"a7",p:1,c:function(){return RG.arc===7},t:"Terra estrangeira, regras estrangeiras. Para sobreviver, ele precisa parecer daqui."},
+ {id:"a8",p:1,c:function(){return RG.arc>=8},t:"Os mortos andam e o tempo corre. Ainda assim, ele volta. Sempre volta."}
+];
+function rlPick(){
+  RG.rl=RG.rl||{};var ok=RL48.filter(function(l){try{return l.c()}catch(e){return false}});if(!ok.length)return null;
+  var fresh=ok.filter(function(l){return !RG.rl[l.id]||l.p>=5}),pool=fresh.length?fresh:ok.filter(function(l){return l.p<5});if(!pool.length)return null;
+  var top=Math.max.apply(null,pool.map(function(l){return l.p})),best=pool.filter(function(l){return l.p===top}),l=rnd(best);RG.rl[l.id]=(RG.rl[l.id]||0)+1;return l.t;
+}
+var _rdp48=rgDie;
+rgDie=function(id){if(RG)RG.prevDie=RG.lastDie;return _rdp48.apply(this,arguments)};
+var _rr48=rgReturn;
+rgReturn=function(){
+  var n=RG?RG.ret:0;rewindFx(n);sndReturn();
+  _rr48.apply(this,arguments);
+  try{var t=rlPick();if(t&&RG.cur&&RG.cur.o&&RG.cur.o.narr){RG.cur.t=t;RG.qtxt=(RG.cur.title?RG.cur.title+"\n":"")+t;var q=$("#rgq");if(q)q.textContent=RG.qtxt;save()}}catch(e){}
+};
+
+/* ---------- Engenharia: o mapa só é desenhado quando a aba Mapa está aberta ----------
+   Medição (30 renderizações do hub): a maior parte do tempo ia para medir e montar o SVG
+   do mapa (216 KB), mesmo com a aba escondida. Agora, fora da aba Mapa, o hub leva só a moldura. */
+var _ms48=mapSVG;
+mapSVG=function(lf){
+  var s=_ms48(lf);
+  try{if(S&&S.mode==="free"&&typeof hzCur==="function"&&hzCur()!=="mapa"&&!FORCEMAP48){s=s.replace(/(<div class="mapwrap m2)("[^>]*>)<svg[\s\S]*<\/svg>/,'$1 lazy48$2')}}catch(e){}
+  return s;
+};
+
+/* ---------- Economia: a morte mostra o que rendeu e onde gastar ----------
+   Simulação (2.500 ações no Retornos): ◆ 135 acumulados no Arco 5 sem nenhuma relíquia comprada.
+   O dreno existe (relíquias, cartas, equipamentos), mas o jogador não o vê na hora certa. */
+var _rde48=rgDie;
+rgDie=function(id){
+  _rde48.apply(this,arguments);
+  try{var o=$("#overlay");if(!o||!o.classList.contains("death"))return;var p=o.querySelector(".in p:last-of-type"),fr=S.frags||0;
+    var opts=RELICS.filter(function(r){return RG.relics.indexOf(r.id)<0}).sort(function(a,b){return a.c-b.c}),txt;
+    if(!opts.length)txt="◆ "+fr+" guardados. Use na Loja (cartas e chá) ou em Equipamento.";
+    else if(fr>=opts[0].c)txt="◆ "+fr+": já dá para levar a relíquia “"+opts[0].n+"” (◆ "+opts[0].c+"). Menu › Relíquias.";
+    else txt="◆ "+fr+" de "+opts[0].c+" para a próxima relíquia (“"+opts[0].n+"”).";
+    var bb=$("#bBack");if(bb)bb.insertAdjacentHTML("beforebegin",'<p class="econ48">'+esc(txt)+'</p>');
+  }catch(e){}
+};
+var FORCEMAP48=false;
+
+var _cm48=centerMap;
+centerMap=function(){if(document.querySelector("#hub .mapwrap.lazy48"))return;return _cm48.apply(this,arguments)};
+var _hz48=hzSet;
+hzSet=function(k){_hz48(k);try{if(k==="mapa"&&document.querySelector("#hub .mapwrap.lazy48")){renderHub();try{centerMap()}catch(e){}}}catch(e){}};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

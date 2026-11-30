@@ -340,3 +340,13 @@ O dono escolheu as quatro melhorias propostas.
 - **Bônus de liderança**: cada região liderada rende ¤ 20 × fase da história por dia. A aba Reino › Regiões mostra quantas você lidera e quem saiu da disputa.
 - Conquistas: "Juntos pelo trono" e "Campeão da Seleção".
 - Teste: `tests/v47_trono2.js`.
+
+## Atualização 48 — salto de qualidade, rodada 1 da nova equipe
+Direção (`docs/DIRECAO.md`): "Cada volta pesa, cada laço segura". Rodada focada no ciclo principal do Modo Retornos.
+- **Design**: depois de cada escolha, os números da mudança sobem de cada medidor (+5 verde, −8 vermelho) e o medidor pulsa (`deltaFx`). Cartas de narração com as duas opções iguais mostram um botão só. Medidor perto do limite ganha um "!".
+- **Arte**: o nome de quem fala virou uma plaquinha legível com a cor do personagem; a carta entra como se fosse dada da mesa; a tela de morte entra com desfoque; o **Retorno** tem um ritual próprio (tela dessatura, um relógio gira para trás, "Retorno N"). Respeita "menos movimento".
+- **Som**: motivo original de 4 notas do Retorno (Lá, Mi, Ré, Dó): claro e com um sopro ao contrário no retorno, grave e incompleto na morte, com o coração parando. Batimento quando um medidor está perto do limite (aviso antes da morte). Som de carta sendo dada e de escolha confirmada. A música abaixa nesses momentos.
+- **Narrativa**: o texto do Retorno passa a lembrar o que aconteceu (`RL48`, estilo storylet): primeira volta, marcos de 5/10/25/50 retornos, morte repetida, causa da morte (cada medidor, excesso, batalha) e o arco atual. Falas inéditas têm prioridade.
+- **Economia**: simulação mostrou ◆ 135 acumulados no Arco 5 sem nenhuma relíquia comprada. A tela de morte agora diz quanto falta para a próxima relíquia ou que já dá para comprar.
+- **Engenharia**: medição do hub (30 renderizações) apontou o SVG do mapa e as medidas de layout como o maior custo. O mapa só é desenhado na aba Mapa e os cartões Reino/Pessoas só nas suas abas: 29 ms → 15 ms por renderização, 3.005 → 351 elementos no hub.
+- Testes: `tests/v48_qualidade.js`; `tests/v24_mapa.js`, `v26_visual.js` e `v27_atlas.js` abrem a aba Mapa antes.

@@ -1,0 +1,32 @@
+# Documento de Direção (equipe lendária)
+
+## Visão
+**"Cada volta pesa, cada laço segura."** Um jogo de cartas e de vida em que morrer é um ritual que ensina, e as pessoas são o que mantém Subaru de pé.
+
+## Fantasia do jogador
+Ser alguém comum que só tem uma vantagem: lembrar. Errar, voltar, entender e salvar quem importa.
+
+## Pilares
+1. **Toda escolha tem peso visível**: o jogador vê o que pode mudar antes de escolher e vê o que mudou depois.
+2. **A morte é ritual, não castigo**: cada morte mostra o que rendeu, e cada volta é diferente.
+3. **Laços são a salvação**: relacionamentos, campos e alianças abrem caminhos que força sozinha não abre.
+4. **Feito à mão**: identidade "cristal e miasma", textos próprios, música própria, nada de genérico.
+
+## Anti-pilares
+Não é um jogo de grind; não pune quem joga pouco; não reproduz falas, letras ou arte oficial; não usa dark patterns.
+
+## Restrições
+PWA de um arquivo, offline, celular de 390 px como referência, saves antigos sempre válidos.
+
+## Rodadas
+| Rodada | Foco | Situação |
+|---|---|---|
+| 1 (Atualização 48) | ciclo principal do Retornos: escolha → consequência → morte → retorno; desempenho do hub | feita |
+| 2 | primeiros 10 minutos para quem nunca jogou (FTUE) e identidade visual de cada arco | proposta |
+| 3 | Modo Livre: eventos de coração e horta por estação | proposta |
+| 4 | fundação técnica: dividir o código em partes com build de um arquivo, testes automáticos no GitHub | proposta |
+
+## Registro de decisões
+- 2026-11-30 — Rodada 1 foca no Retornos (modo principal) em vez de espalhar polimento pelo jogo todo. Motivo: é o que todo jogador vê primeiro e mais vezes. Descartado: polir todas as telas ao mesmo tempo (escopo).
+- 2026-11-30 — Mapa do hub só é desenhado na aba Mapa. Motivo: medição mostrou que o SVG de 216 KB e as medidas de layout eram a maior parte do custo de cada renderização. Resultado: 29 ms → 15 ms por renderização no computador de teste (no celular a diferença é maior).
+- 2026-11-30 — Motivo musical do Retorno (Lá, Mi, Ré, Dó) vira a assinatura sonora: claro no retorno, grave e incompleto na morte.

@@ -2,7 +2,7 @@
 module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const sh=async n=>{await p.waitForTimeout(450);await p.screenshot({path:'/tmp/shots/'+n+'.png'})};const o=[];
  const st=async(n,c)=>{try{o.push(n+': '+JSON.stringify(await ev(c)).slice(0,300))}catch(e){o.push('FAIL '+n+': '+e.message.slice(0,300))}};
  await ev(`SET.tips=false;META.maxArc=1`);
- await ev(`document.querySelector('#bFree').click()`);
+ await ev(`document.querySelector('#bFree').click()`);await ev(`UI().hz="mapa";FORCEMAP48=true;document.querySelector("#overlay").hidden=true;renderHub()`);
  await st('places',`PLACES.length+' fish '+FISH.length`);
  await ev(`document.querySelector('#hMapCard').scrollIntoView()`);await sh('60_map_a1');
  await st('tap bairro',`(function(){var n=document.querySelector('[data-pl="bairro"]');n.dispatchEvent(new MouseEvent('click',{bubbles:true}));return document.querySelector('#plSheet').innerText.replace(/\\n/g,' / ')})()`);

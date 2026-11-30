@@ -1,0 +1,22 @@
+// Atualização 48: consequência visível, narração com um botão, morte e retorno como ritual, falas do Retorno, dica de fragmentos, mapa sob demanda.
+module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const o=[];const sh=async n=>{await p.waitForTimeout(350);await p.screenshot({path:'/tmp/shots/'+n+'.png'})};
+ const st=async(n,c)=>{try{o.push(n+': '+JSON.stringify(await ev(c)).slice(0,400))}catch(e){o.push('FAIL '+n+': '+e.message.slice(0,300))}};
+ await ev(`SET.tips=false;try{localStorage.removeItem("rpm_slot_rg")}catch(e){}`);await ev(`document.querySelector('#bRG').click()`);await p.waitForTimeout(300);
+ await st('narração com um botão',`(function(){var r=document.querySelector('#rgR');return [RG.cur.o&&RG.cur.o.narr,r.hidden,document.querySelector('#rgL').parentNode.className]})()`);
+ await sh('v48_intro');
+ await st('escolha mostra a consequência',`(function(){for(var i=0;i<6&&RG.cur.o&&RG.cur.o.narr;i++)rgPick("L");var c=RG.cur,m0=RG.m.slice();rgPick("L");return [document.querySelectorAll('#fxl .dfx48').length,[].map.call(document.querySelectorAll('#fxl .dfx48'),function(x){return x.textContent}).join(" ")]})()`);
+ await sh('v48_delta');
+ await st('nome do personagem legível',`(function(){var n=document.querySelector('#rg .rgname');var cs=getComputedStyle(n);return [n.textContent,cs.backgroundColor]})()`);
+ await st('morte',`(function(){S.frags=3;rgDie("m0_0");var e=document.querySelector('#overlay .econ48');return [document.querySelector('#overlay').classList.contains("d48"),e&&e.textContent]})()`);
+ await sh('v48_morte');
+ await st('retorno',`(function(){document.querySelector('#bBack').disabled=false;document.querySelector('#bBack').click();var rw=!!document.querySelector('#rw48');return [rw,document.querySelector('#rgq').textContent.slice(0,90)]})()`);
+ await p.waitForTimeout(300);await sh('v48_rewind');
+ await p.waitForTimeout(1700);
+ await st('relógio some',`!document.querySelector('#rw48')`);
+ await st('mesma morte de novo',`(function(){document.querySelector('#overlay').hidden=true;rgDie("m0_0");document.querySelector('#bBack').disabled=false;document.querySelector('#bBack').click();return document.querySelector('#rgq').textContent.slice(0,90)})()`);
+ await st('perigo nos medidores',`(function(){RG.m[1]=10;rgShow(RG.cur,true);return document.querySelectorAll('#rg .rgm.warn').length})()`);
+ await p.waitForTimeout(1300);
+ await ev(`toTitle()`);await ev(`document.querySelector('#bFree').click()`);
+ await st('mapa só na aba Mapa',`(function(){document.querySelector('#overlay').hidden=true;hzSet("aqui");renderHub();var a=[!!document.querySelector('#hub .mapwrap svg'),document.querySelectorAll('#hub *').length];hzSet("mapa");var b=[!!document.querySelector('#hub .mapwrap svg'),document.querySelectorAll('#hub [data-pl]').length];return {aqui:a,mapa:b}})()`);
+ o.forEach(x=>console.log(x));
+};

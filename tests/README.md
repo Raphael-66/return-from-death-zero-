@@ -31,6 +31,7 @@ node tests/harness.js tests/v44_trono.js   # corrida ao trono e hub em cinco aba
 node tests/harness.js tests/v45_guerra2.js   # guerra 2.0: cidades e postos, povos, diplomacia, etapas, domínio
 node tests/harness.js tests/v46_pessoas.js   # pessoas no Aqui e aba Pessoas com ações
 node tests/harness.js tests/v47_trono2.js   # mapa de apoio, pedidos, rivais, torneio, bônus
+node tests/harness.js tests/v48_qualidade.js   # consequência visível, ritual de morte e retorno, falas do Retorno, mapa sob demanda
 ```
 
 Saída esperada no fim: `no page errors`. Linhas `FAIL` indicam passo de teste quebrado.
