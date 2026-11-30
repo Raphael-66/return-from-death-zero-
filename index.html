@@ -1124,6 +1124,7 @@ html.calm .dfx48{animation-duration:.6s}
 .hero49.tod-night .orb{width:34px;height:34px;box-shadow:0 0 18px #c9c3ff}
 .hero49.s-pri{--hill1:#3f7d4f;--hill2:#2e6040}.hero49.s-ver{--hill1:#5b8f3a;--hill2:#3f6f2c}.hero49.s-out{--hill1:#a0602e;--hill2:#7a4523}.hero49.s-inv{--hill1:#c9d6e8;--hill2:#9fb1c9}
 .hero49.tod-night .hz1,.hero49.tod-night .hz2{filter:brightness(.45)}.hero49.tod-dusk .hz1,.hero49.tod-dusk .hz2{filter:brightness(.75)}
+#hub{overflow-anchor:none}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -9613,7 +9614,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 50 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Atualização 51 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -10052,6 +10053,7 @@ document.addEventListener("toggle",function(e){
   var d=e.target;if(!d||!d.classList||!d.classList.contains("drawer")||!d.open||DRQ)return;
   DRQ=true;drSibs(d).forEach(function(x){if(x.open)x.open=false});DRQ=false;
   /* a gaveta de cima fechou: traz a que abriu para a vista */
+  if(Date.now()-(window.DRU51||0)>900)return;
   setTimeout(function(){try{var r=d.getBoundingClientRect();if(r.top<60||r.top>window.innerHeight*0.6)d.scrollIntoView({block:"start",behavior:document.documentElement.classList.contains("calm")?"auto":"smooth"})}catch(_){}},30);
 },true);
 function drNormalize(root){
@@ -13251,7 +13253,7 @@ var LOGO50='<svg viewBox="0 0 512 512" aria-hidden="true"><defs>'+
  '<circle cx="300" cy="150" r="3.5" fill="#fff6e3"/><path d="M300 136v28M286 150h28" stroke="#fff6e3" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
 LOGO_SVG=LOGO50;
 (function(){var c=document.querySelector("#title .clock.logo");if(c)c.innerHTML=LOGO50})();
-(function(){var v=$("#verLine");if(v)v.textContent="Atualização 50 · funciona offline"})();
+(function(){var v=$("#verLine");if(v)v.textContent="Atualização 51 · funciona offline"})();
 
 /* ---------- Som: trilha "Horas" — temas compostos por hora e lugar, com o motivo do Retorno (Lá Mi Ré Dó) ----------
    Cada tema tem 8 compassos de colcheias (64 passos): acorde, baixo, melodia escrita, arpejo e sinos.
@@ -13337,6 +13339,22 @@ musStep=function(M,t,sd){
     else if(c==="x")tick(t,M.clock?.016:.02)}
   MUS.step++;
 };
+
+
+/* ===== Atualização 51: rodada de testes (QA) da equipe =====
+   Achado no teste de primeira vez: o hub abria rolado até o fim. As gavetas que já nascem abertas
+   disparam "toggle", e o código antigo trazia cada uma para a vista. Agora só a gaveta que o
+   jogador tocou é rolada até a vista, e o hub volta ao topo ao abrir e ao trocar de aba. */
+document.addEventListener("click",function(e){var t=e.target;if(t&&t.closest&&t.closest("details.drawer > summary"))window.DRU51=Date.now()},true);
+function hubTop51(){TOP51=true;setTimeout(function(){TOP51=false},0);var h=$("#hub");if(h)h.scrollTop=0;try{window.scrollTo(0,0)}catch(e){}}
+var _sh51=show;
+show=function(id){var was=SHOWN51;_sh51(id);SHOWN51=id;if(id==="hub"&&was!=="hub"){hubTop51();setTimeout(hubTop51,60)}};
+var SHOWN51=null;
+var _rh51=renderHub;
+renderHub=function(){var h=$("#hub"),y=h?h.scrollTop:0;_rh51.apply(this,arguments);try{if(h&&!h.hidden&&y&&!TOP51){var m=h.scrollHeight-h.clientHeight;h.scrollTop=Math.min(y,Math.max(0,m))}TOP51=false}catch(e){}};
+var TOP51=false;
+var _hz51=hzSet;
+hzSet=function(k){_hz51(k);hubTop51()};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

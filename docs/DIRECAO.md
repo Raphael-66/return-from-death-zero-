@@ -37,3 +37,4 @@ PWA de um arquivo, offline, celular de 390 px como referência, saves antigos se
 - 2026-11-30 — Identidade "Livro de Horas" substitui "Cristal e Miasma". Motivo: o roxo com verde-água lia como painel de aplicativo; o ouro sobre tinta dá um rosto próprio e deixa claro o que é tocável. Descartado: trocar só as cores (não resolvia a tipografia de sistema nem a trilha sorteada).
 - 2026-11-30 — Fontes Cardo e Fira Sans embutidas no arquivo (~200 KB). Motivo: o jogo é offline e a fonte do Google não chegava no primeiro uso sem internet.
 - 2026-11-30 — Trilha sorteada vira trilha composta por hora e lugar, com o motivo do Retorno como leitmotiv.
+- 2026-11-30 — Rodada 3 (QA): lição registrada como regra: **o evento "toggle" também dispara quando o código abre uma gaveta**; toda rolagem automática precisa vir de um toque do jogador. Teste novo "abre no topo e não pula" entra na suíte.

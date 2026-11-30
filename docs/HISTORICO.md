@@ -370,3 +370,10 @@ Direção (`docs/DIRECAO.md`): "Cada volta pesa, cada laço segura". Rodada foca
 - **Cor da hora**: aurora (rosa-pêssego), dia (ouro), ocaso (brasa), noite (lápis) tingem o brilho do fundo, o dia da semana, o filete e o marcador de joia da barra de baixo.
 - **Trilha "Horas"** (`MUS50`): no lugar da melodia sorteada, temas compostos de 8 compassos para título, aurora, dia na cidade, dia na natureza, ocaso, noite, Retornos, luta e pesca, com acorde, baixo, melodia escrita, arpejo, sinos e percussão leve. O motivo do Retorno (Lá, Mi, Ré, Dó) é o leitmotiv. Variação em 3 voltas (melodia, melodia com arpejo, respiro com eco do motivo). Rádio e canções de encerramento continuam com prioridade.
 - Teste: `tests/v50_identidade.js`.
+
+## Atualização 51 — rodada de testes (QA) da equipe
+Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga no celular, inclusive com saves antigos?"
+- **Matriz de interface em 390 px** (`tests/v51_matriz_ui.js`): as 5 abas do hub, as 18 abas do menu e a tela inicial, conferindo rolagem lateral, cartões com altura zero, alvos de toque pequenos e texto abaixo de 11 px. Resultado: nada a corrigir fora do mapa (rótulos pequenos de propósito no zoom afastado).
+- **Saves fósseis** (`tests/v51_fosseis.js`): um save sem os campos das Atualizações 40–49 abre, troca de aba, usa o quartel, a campanha, o comércio e dorme sem nenhum erro; uma guerra antiga sem rainha fica em pausa.
+- **Bug achado no teste de primeira vez**: o hub abria rolado até o fim, e às vezes pulava sozinho. Causa 1: gavetas que já nascem abertas disparam "toggle", e o código trazia cada uma para a vista. Causa 2: ao redesenhar o hub, o navegador "ancorava" a rolagem e ela mudava de lugar. Correção: só a gaveta que o jogador toca é rolada até a vista; o hub abre no topo, volta ao topo ao trocar de aba e mantém a posição quando se redesenha (`overflow-anchor:none`). Teste: `tests/v51_hub_rolagem.js`.
+- Monkey nos dois modos (2.500 e 1.500 ações) sem erro, sem NaN e sem valores negativos.
