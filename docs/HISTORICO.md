@@ -386,3 +386,17 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - Não repete o que já existe: as candidatas e o pessoal da mansão continuam com as cenas marco (`REL_SC`) e as histórias pessoais (`STORY`).
 - Estado em `PF.hsc` (`seen`, `day`) com valor padrão; saves antigos não mudam.
 - Teste novo: `tests/v52_cenas.js`. `tests/v32_historias.js` ajustado ao mapa preguiçoso da Atualização 48.
+
+## Atualização 53 — a fazenda (Modo Livre)
+- Cadeia completa: **comprar o terreno → construir a casa → contratar a equipe → plantar, criar, transformar e vender**.
+- **Compra com personalização** (`farmBuyUI`): 3 terrenos (`FLAND`: Campo de Irlam, Clareira do lago com solo fértil, Várzea Real perto do mercado da capital), 3 tamanhos (6, 9 ou 12 canteiros), 3 cercas com efeito (madeira, pedra sem bichos, sebe florida que anima a equipe), 4 cores de telhado, 6 símbolos de placa e nome livre. Prévia ilustrada que muda a cada escolha.
+- **Obras** (`FBLD`, uma por vez, prontas em 2–3 noites): casa, galinheiro, estábulo, estufa (4 canteiros de qualquer estação), moinho (trigo → farinha), queijaria (leite → queijo) e alojamento (+2 vagas). Dá para ampliar o campo depois.
+- **Lavoura**: 9 culturas por estação (`FCROP`), algumas rebrotam. Só cresce o que foi regado (a chuva rega). Na troca de estação, o que é de fora murcha, menos na estufa. Se o plano não dá tempo, a fazenda planta sozinha a melhor cultura que ainda cabe na estação.
+- **Lida do dia** (2 horas, uma por dia): colhe, planta, rega e alimenta os animais.
+- **Animais** (`FAN`): galinhas, vacas e ovelhas, com ração diária.
+- **Equipe** (`FROLE`): Lavoura (8 canteiros por pessoa), Criação e Vendas. Três níveis com salário e bônus, candidatos novos a cada semana, ânimo que cai sem pagamento (a pessoa vai embora em 0), agrado de ¤ 20.
+- **Relatório da noite** na aba Noite e uma linha no "Bom dia". Produtos viram mercadorias comuns (`fz_*`): vendem no Mercado e morangos e uvas servem nas doações que pedem frutas.
+- Ilustração em SVG no estilo "Livro de Horas": telhado e cerca escolhidos, canteiros que mostram rega, broto e fruto, animais, moinho que gira (parado no modo calmo), chuva e noite.
+- Mundo ganhou a seção "Fazenda"; ação nova no mapa na categoria "Fazenda" (`ACAT`). Guia de primeira vez e 4 conquistas.
+- Estado em `PF.farm` (nulo até a compra); saves antigos não mudam.
+- Testes: `tests/v53_fazenda.js` (fluxo inteiro pela interface), `tests/v53_sim.js` (economia por 84 dias, 4 perfis), `tests/v53_monkey_fazenda.js` (900 cliques aleatórios com invariantes).

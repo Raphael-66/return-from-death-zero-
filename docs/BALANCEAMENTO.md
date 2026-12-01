@@ -36,3 +36,20 @@
 
 ## Super chefes canônicos (`CANON`)
 Elsa, Baleia Branca, Petelgeuse, Garfiel, Regulus, Reid, Sphinx, Roswaal, Sirius, Julius, Wilhelm — cada um com `tr`, `tr2` e texto de fase 2 (`p2`).
+
+## Fazenda (Atualização 53)
+Alvo: um canteiro rende cerca de ¤ 4,5–6 por dia; um lavrador (¤ 12/dia, 8 canteiros) se paga com folga; animais se pagam em 20–30 dias.
+- Terrenos: Irlam ¤ 700, Lago ¤ 900, Várzea ¤ 1.800 (× 1 / 1,5 / 2,1 pelo tamanho). Cerca de pedra + ¤ 220, sebe + ¤ 160.
+- Obras: casa 400, galinheiro 450, estábulo 800, estufa 1.000, moinho 700, queijaria 650, alojamento 600.
+- Animais: galinha ¤ 90 (ovo 5, ração 1), vaca ¤ 320 (leite 14, ração 4), ovelha ¤ 180 (lã 16 a cada 2 dias, ração 2). Revenda pela metade.
+- Equipe: aprendiz 12, experiente 17 (+10%), mestre 24 (+20%). Vendas: 85/90/95% do preço × bônus do terreno (Irlam 1,1, Várzea 1,25).
+- Simulação (`tests/v53_sim.js`, 84 dias, 3 sementes):
+
+| Perfil | Investimento | Saldo/dia | Se paga em |
+|---|---|---|---|
+| Pequena, lida diária | 1.100 | +30 | ~36 dias |
+| Média, lavoura + vendas, sem lida | 1.670 | +17 | ~95 dias |
+| Média, lida + 8 galinhas | 3.140 | +79 | ~40 dias |
+| Completa, 4 na equipe nível 2 | 10.600 | +149 | ~72 dias |
+
+Referência: a renda mediana do Modo Livre sem fazenda é ~¤ 55/dia.

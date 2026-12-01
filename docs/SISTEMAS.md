@@ -63,3 +63,10 @@
 - `CAMP` (5 campos), `CRK` (postos), `PF.camp {id, inf{}, sw, task}`; `campPerk()` soma bônus no `eq()` do Modo Livre; `campJoin(id)` faz a troca com custo.
 - Mapa: `MOX/MOY` (140, 200) deslocam o mapa antigo; `mapArt` envolve o desenho antigo num `<g transform>` e acrescenta Gusteko, Kararagi e o sul. Lugares `post:1` têm arco 9 até `warEra()` (= `META.ends` não vazio); `postOpen()` libera.
 - Guerra: `PF.war {on, ter{id:{o,s}}, rel{vol,gus,kar}, atk[], mor{}, ban, log[], fr}`; `warTick()` roda ao dormir; `warBattle(kind, ter, nat, wave, ref)` monta a batalha (`cfg.war`); o `endBattle` troca o botão Continuar para a segunda onda ou para `warResult`. `placeOcc(loc)` bloqueia comércio e atividade única.
+
+## Fazenda (Atualização 53)
+- `PF.farm {land, loc, name, size, fence, roof, sym, built{}, obra{id,left}, plots[{c,g,w,r}], gh[], plan, gplan, an{gal,vac,ove}, fed, lida, work[{n,lv,tr,role,mood,unp,bon}], pool{day,c[]}, keep, conv{}, rep, tot{h,sold}}`. `FZ()` devolve `null` sem fazenda.
+- `farmNight(d)` roda no `sleepDay` (camada 53) **antes** do resumo da manhã: obra → salários e ânimo → lavoura da equipe → crescimento (rega ou chuva; estação) → bichos → animais → moinho/queijaria → vendas → relatório (`F.rep`). `today49` ganha uma linha.
+- `farmWork()` é a lida manual (2h, uma por dia). `fzPick`/`fzBest` escolhem a cultura que dá tempo na estação.
+- Produtos são `GOODS` com prefixo `fz_` no `LT()`; frutas entram nas listas `any` de `DON` que pedem frutas.
+- Interface: `farmBuyUI(land)`, `farmOpen()` (abas em `FZUI.tab`), ilustração `fzSVG(o, live)`. Ação no mapa: `faz:buy`/`faz:open` (categoria `faz` em `ACAT`). Mundo: `WSEC` id `faz`.
