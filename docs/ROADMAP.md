@@ -6,7 +6,7 @@ Rebalancear batalhas · super chefes canônicos · masmorras maiores · dormir o
 ## Sugestões ainda não feitas
 ### Prioridade alta
 - ~~Exportar/importar o save~~ (Atualização 21) e ~~backup automático~~ (Atualização 22).
-- **Tutorial** curto e dicas na primeira vez de cada sistema.
+- ~~**Tutorial** curto e dicas na primeira vez de cada sistema~~ (Atualização 40; prólogo jogável na Versão 2.0).
 - **Hub com abas fixas** no rodapé (Mapa, Atividades, Pessoas, Vida, Menu): a tela do Modo Livre está muito longa.
 
 ### Vida a dois e família
@@ -20,6 +20,6 @@ Rebalancear batalhas · super chefes canônicos · masmorras maiores · dormir o
 
 ### Técnico
 - Dividir o `index.html` em módulos (dados, batalha, mapa, interface) e reduzir as camadas de "embrulho".
-- Rodar `tests/` automaticamente com GitHub Actions.
+- ~~Rodar `tests/` automaticamente com GitHub Actions~~ (Versão 2.0).
 - ~~Aviso "nova versão disponível"~~ (Atualização 22).
-- Acessibilidade: ~~texto maior~~ e ~~menos movimento~~ (Atualização 23); falta alto contraste.
+- Acessibilidade: ~~texto maior~~ e ~~menos movimento~~ (Atualização 23); ~~alto contraste~~ (Atualização 40).

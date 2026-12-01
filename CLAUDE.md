@@ -1,6 +1,6 @@
 # Retorno pela Morte — guia para o Claude
 
-Jogo de fã (não oficial, sem fins lucrativos) inspirado em Re:Zero, em **português do Brasil**, feito como PWA de um arquivo só. Dono: Raphael-66. Publicado no GitHub Pages: https://raphael-66.github.io/return-from-death-zero-/
+Jogo de fã (não oficial, sem fins lucrativos) inspirado em Re:Zero, em **português do Brasil**, feito como PWA de um arquivo só. Dono: Raphael-66. Versão atual: **2.0** (rodapé "Versão 2.0 · funciona offline"; nas próximas, troque pelo número novo). Publicado no GitHub Pages: https://raphael-66.github.io/return-from-death-zero-/
 
 Leia também: `docs/ARQUITETURA.md`, `docs/SISTEMAS.md`, `docs/BALANCEAMENTO.md`, `docs/HISTORICO.md`, `docs/ROADMAP.md`.
 
@@ -25,7 +25,7 @@ Leia também: `docs/ARQUITETURA.md`, `docs/SISTEMAS.md`, `docs/BALANCEAMENTO.md`
 1. `git pull`, ler a parte relevante do `index.html` (grep pelo nome da função).
 2. Escrever o pacote novo numa camada no fim do script (ou editar no lugar, se for correção pontual).
 3. Checar sintaxe: extrair o `<script>` e rodar `node --check`.
-4. Rodar os testes em `tests/` (veja `tests/README.md`): pelo menos `flow.js`, `rg.js` e o `monkey.js` nos dois modos.
+4. Rodar os testes em `tests/` (veja `tests/README.md`): no mínimo `bash tests/ci.sh` (o mesmo que o GitHub Actions roda a cada envio).
 5. **Atualizar a versão do service worker** em `sw.js` (as strings `versão XXXX` e `rpm-XXXX` com um hash novo); sem isso o celular continua com a versão antiga.
 6. Atualizar `docs/HISTORICO.md` (e os outros docs se mudar algo estrutural).
 7. Commit em português, push na `main`. O GitHub Pages publica sozinho em ~1 minuto.

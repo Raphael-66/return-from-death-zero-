@@ -400,3 +400,13 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - Mundo ganhou a seção "Fazenda"; ação nova no mapa na categoria "Fazenda" (`ACAT`). Guia de primeira vez e 4 conquistas.
 - Estado em `PF.farm` (nulo até a compra); saves antigos não mudam.
 - Testes: `tests/v53_fazenda.js` (fluxo inteiro pela interface), `tests/v53_sim.js` (economia por 84 dias, 4 perfis), `tests/v53_monkey_fazenda.js` (900 cliques aleatórios com invariantes).
+
+## Versão 2.0 — "O livro ganha rosto"
+- **Iluminuras**: brasões originais em SVG para 34 personagens (`EMB`, símbolos como cristal de gelo, livro com chave, roda de carroça, espada com flor; nunca retratos) e 11 figuras próprias de inimigos (`FIG`: lobo, golem, sombra, ladrão encapuzado, soldado, culto, baleia, serpente, coelho, ave, escorpião), escolhidas pelo nome (`FIGRX`).
+  - Carta do Retornos: medalhão iluminado (`embBig`) no lugar da letra (a imagem própria do jogador continua com prioridade).
+  - Batalha: o centro do emblema (`sigil`) mostra o brasão ou a figura.
+  - Listas de pessoas: toda `.rpic` com inicial vira brasão (`illum`, via `MutationObserver`), sem mexer nas telas antigas.
+- **Prólogo jogável** (`PRO`, `proPlay`): loja de conveniência → mundo novo → praça → beco → primeira morte → primeiro retorno → a escolha que matou aparece com ⚠ → começa o Arco 1. Cenas com silhuetas desenhadas, som da morte e do retorno, "Pular prólogo". Só para quem nunca jogou (`META.pro2`); dá para rever pelas Novidades. Conquista "O primeiro passo".
+- **Selo 2.0** no título e tela **Novidades da 2.0** (uma vez, para quem já jogava; `META.v20`).
+- **Testes automáticos no GitHub** (`.github/workflows/testes.yml` + `tests/ci.sh`): sintaxe, 9 testes e monkey nos dois modos a cada envio na `main`.
+- O harness marca o prólogo e as novidades como vistos (testes antigos começam direto); `tests/v20_versao.js` testa o jogador novo.

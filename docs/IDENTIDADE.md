@@ -61,3 +61,8 @@ Grade de 24 px, traço de 1,6, pontas redondas, um preenchimento leve (`.f`) par
   - Retornos: Si frígio, pulso de relógio.
   - Luta: Ré menor, ostinato rápido e motivo em marcha. Pesca: Fá pentatônico calmo.
 - Rádio e canções de encerramento continuam iguais e têm prioridade.
+
+## Iluminuras (Versão 2.0)
+- **Brasões de personagem** (`EMB`): símbolo de traço único (2,6 na grade de 48), pontas redondas, em tinta escura sobre a cor da pessoa (listas) ou na cor da pessoa sobre medalhão de tinta com anel pontilhado de ouro e quatro losangos (carta). Regra: **símbolo, nunca retrato**. Nada de rosto, roupa ou penteado dos personagens da obra.
+- **Figuras de inimigos** (`FIG`): silhuetas cheias em marfim, olhos em rubi (a única cor de perigo), dentro do emblema da batalha.
+- **Prólogo**: cada cena tem uma cor de luz (loja fria e branca, rua ao entardecer, praça dourada, beco azul-escuro, morte em rubi, fim em tinta e ouro) e uma silhueta simples.

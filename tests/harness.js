@@ -17,6 +17,8 @@ const fs=require('fs'),path=require('path'),os=require('os');
   p.on('console',m=>{if(m.type()==='error'&&!/ERR_FAILED|net::/.test(m.text()))errs.push('CONSOLE '+m.text())});
   await p.route(/fonts\.(googleapis|gstatic)/,r=>r.abort());
   await p.goto('file://'+path.join(tmp,'index.html'));await p.waitForTimeout(500);
+  // Versão 2.0: o prólogo e as novidades já vistos, para os testes antigos começarem direto (o v20_versao testa o jogador novo).
+  await p.evaluate(()=>__T('META.pro2=1;META.v20=1;gset("rpm_meta",META)'));
   try{await require(path.resolve(process.argv[2]))(p)}catch(e){errs.push('TESTERR '+e.message)}
   console.log(errs.length?errs.join('\n'):'no page errors');
   await b.close();

@@ -1,0 +1,22 @@
+name: Testes do jogo
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  testes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Instalar Playwright (usa o Chrome do próprio runner)
+        run: npm install --no-save playwright@1
+        env:
+          PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"
+      - name: Rodar a bateria
+        run: bash tests/ci.sh
+        env:
+          CHROME: /usr/bin/google-chrome

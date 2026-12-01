@@ -1,0 +1,26 @@
+// Versão 2.0: prólogo para jogador novo, brasões na carta e nas listas, figuras na batalha, selo e novidades.
+module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const o=[];const sh=async n=>{await p.waitForTimeout(500);await p.screenshot({path:'/tmp/shots/'+n+'.png'})};
+ const st=async(n,c)=>{try{o.push(n+': '+JSON.stringify(await ev(c)).slice(0,400))}catch(e){o.push('FAIL '+n+': '+e.message.slice(0,300))}};
+ await ev(`delete META.pro2;META.v20=0;gset('rpm_meta',META)`);
+ await st('título tem selo e jogador novo não vê novidades',`[!!document.querySelector('#seal20'),document.querySelector('#overlay').hidden]`);
+ await sh('v20_titulo');
+ await st('novo jogo abre o prólogo',`(function(){SET.tips=false;document.querySelector('#bRG').click();var e=document.querySelector('#pro2');return [!!e,e&&e.querySelector('h2').textContent]})()`);
+ await sh('v20_pro_loja');
+ await st('caminho até a morte e o retorno',`(function(){var path=[],q=s=>document.querySelector(s);function c(i){var b=document.querySelectorAll('#pro2 [data-po]')[i||0];path.push(b.getAttribute('data-po'));b.click()}c();c();c(1);c();return [path,q('#pro2').className,q('#pro2 h2').textContent]})()`);
+ await sh('v20_pro_morte');
+ await st('volta lembrando: aviso na escolha que matou',`(function(){var q=s=>document.querySelector(s);q('#pro2 [data-po]').click();q('#pro2 [data-po]').click();var bs=[].map.call(document.querySelectorAll('#pro2 [data-po]'),b=>b.textContent);return [q('#pro2 h2').textContent,bs]})()`);
+ await sh('v20_pro_lembra');
+ await st('termina e começa o Arco 1',`(function(){var q=s=>document.querySelector(s);q('#pro2 [data-po="vence"]').click();q('#pro2 [data-po]').click();q('#pro2 [data-po]').click();return new Promise(r=>setTimeout(()=>r([!document.querySelector('#pro2'),META.pro2,S&&S.mode,META.ach.indexOf("pro2")>=0,!document.querySelector('#rg').hidden]),700))})()`);
+ await st('segundo novo jogo não repete',`(function(){localStorage.removeItem(skey("rg"));toTitle();document.querySelector('#bRG').click();return !document.querySelector('#pro2')})()`);
+ await st('carta com brasão',`(function(){var t=document.querySelector('#tut');if(t)t.remove();rgShow({w:"Emilia",t:"Teste de carta.",L:{t:"A"},R:{t:"B"}});var el=document.querySelector('#rgcard .rgpic');return [el.classList.contains('ill'),!!el.querySelector('.embbig')]})()`);
+ await sh('v20_carta');
+ await st('pular funciona',`(function(){proPlay(null,true);document.querySelector('#proSkip').click();return new Promise(r=>setTimeout(()=>r(!document.querySelector('#pro2')),600))})()`);
+ await st('batalha: figura e brasão',`(function(){toTitle();document.querySelector('#bFree').click();document.querySelector('#overlay').hidden=true;var a=sigil({enemy:"Bando de lobos"}),b=sigil({enemy:"Elsa, a Estripadora"}),c=sigil({enemy:"Coisa sem nome"});return [/fig2/.test(a),/emb /.test(b),/<b>C<\\/b>/.test(c)]})()`);
+ await st('todas as figuras e brasões válidos',`(function(){var bad=[];Object.keys(EMB).forEach(k=>{var d=document.createElement('div');d.innerHTML=embSVG(k);if(!d.querySelector('svg g').children.length)bad.push(k)});["Mabeast solitário","Golem da floresta","Sombra errante","Ladrão de caravana","Soldados do Império","Culto das Bruxas","A Baleia Branca","Hidra","Grande Coelho","Fênix Cinzenta","Escorpião Imperador"].forEach(n=>{if(!figKey(n))bad.push(n)});return bad})()`);
+ await st('pessoas com brasões',`(function(){var t=document.querySelector('#tut');if(t)t.remove();META.maxArc=4;hzSet("pess");renderHub();return new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(()=>{var a=document.querySelectorAll('#pessCard .rpic').length,b=document.querySelectorAll('#pessCard .rpic.ill').length;r([a,b])})))})()`);
+ await sh('v20_pessoas');
+ await st('novidades para quem já jogava',`(function(){META.v20=0;toTitle();return new Promise(r=>setTimeout(()=>{var ov=document.querySelector('#overlay');r([!ov.hidden,!!ov.querySelector('.new20')])},800))})()`);
+ await sh('v20_novidades');
+ await st('sem rolagem lateral',`document.documentElement.scrollWidth<=innerWidth`);
+ o.forEach(x=>console.log(x));
+};
