@@ -1,6 +1,6 @@
 # Retorno pela Morte — guia para o Claude
 
-Jogo de fã (não oficial, sem fins lucrativos) inspirado em Re:Zero, em **português do Brasil**, feito como PWA de um arquivo só. Dono: Raphael-66. Versão atual: **2.2** (rodapé "Versão 2.2 · funciona offline"; nas próximas, troque pelo número novo). Publicado no GitHub Pages: https://raphael-66.github.io/return-from-death-zero-/
+Jogo de fã (não oficial, sem fins lucrativos) inspirado em Re:Zero, em **português do Brasil**, feito como PWA de um arquivo só. Dono: Raphael-66. Versão atual: **2.3** (rodapé "Versão 2.3 · funciona offline"; nas próximas, troque pelo número novo). Publicado no GitHub Pages: https://raphael-66.github.io/return-from-death-zero-/
 
 Leia também: `docs/ARQUITETURA.md`, `docs/SISTEMAS.md`, `docs/BALANCEAMENTO.md`, `docs/HISTORICO.md`, `docs/ROADMAP.md`.
 
@@ -37,6 +37,7 @@ Leia também: `docs/ARQUITETURA.md`, `docs/SISTEMAS.md`, `docs/BALANCEAMENTO.md`
 - Overlays (`#overlay`) são reaproveitados: sempre conferir `$("#overlay").hidden` antes de abrir outro automaticamente.
 - `renderBattle` recria o DOM da batalha: animações flutuantes vão para a camada fixa `#fxl`.
 - Perfil compartilhado entre modos: `PF` (`rpm_pf`). Cartas extras, moedas, fragmentos etc. sincronizam via `pfPull`/`pfPush` (`PF.sh`).
+- **Celular**: não use `filter` CSS (drop-shadow, blur) em elementos que são arrastados ou girados (a carta do Retornos): no Android vira uma camada solta. Som novo precisa caber no orçamento de processamento (veja `docs/DIRECAO.md`, Versão 2.3).
 - A classe CSS `.me` era usada no painel e na barra de vida: a barra do jogador agora é `.bar.hpme`.
 
 ## Ferramentas externas

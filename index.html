@@ -1183,13 +1183,14 @@ html.calm .hsc52 .hb{animation:none}
 html.calm .fz53 .fzmill{animation:none}
 @media (prefers-reduced-motion:reduce){.fz53 .fzmill{animation:none}}
 .rgcard .rgpic.ill{display:grid;place-items:center;text-shadow:none}
-.rgcard .rgpic.ill .embbig{width:min(60vw,232px);height:auto;color:var(--c,#e2b867);filter:drop-shadow(0 0 18px color-mix(in srgb,var(--c,#e2b867) 55%,transparent));animation:eb20in .5s ease both}
-.embbig .eb-r0{fill:color-mix(in srgb,var(--c,#e2b867) 10%,#100e16);stroke:var(--c,#e2b867);stroke-opacity:.55;stroke-width:1.5}
+.rgcard .rgpic.ill{position:absolute;inset:0;width:auto!important;height:auto!important}
+.rgcard .rgpic.ill .embbig{display:block;width:78%;max-width:232px;aspect-ratio:1/1;height:auto;color:var(--c,#e2b867);animation:eb20in .5s ease-out}
+.embbig .eb-r0{fill:#15121d;stroke:var(--c,#e2b867);stroke-opacity:.55;stroke-width:1.5}
 .embbig .eb-r1{fill:none;stroke:#e2b867;stroke-opacity:.5;stroke-width:1;stroke-dasharray:3 5}
 .embbig .eb-dots{fill:#e2b867;opacity:.7}.embbig .eb-orn{fill:#e2b867;opacity:.85}
 @keyframes eb20in{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
 .rpic.ill{font-size:0!important}.rpic.ill svg.emb{width:64%;height:64%;color:#100e16}
-.sig b.ill{text-shadow:none}.sig b.ill svg{width:42%;height:42%;color:var(--paper);filter:drop-shadow(0 0 10px currentColor)}
+.sig b.ill{text-shadow:none}.sig b.ill svg{width:42%;height:42%;color:var(--paper)}
 .sig b.ill svg.fig2 .fe{fill:#d6334f}
 #pro2{position:fixed;inset:0;z-index:45;display:flex;flex-direction:column;justify-content:flex-end;padding:24px 20px calc(28px + env(safe-area-inset-bottom));color:#f3ead8;transition:background 1.2s ease,opacity .45s;background:#100e16;overflow:auto}
 #pro2.out{opacity:0}
@@ -9726,7 +9727,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Versão 2.2 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Versão 2.3 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -13365,7 +13366,7 @@ var LOGO50='<svg viewBox="0 0 512 512" aria-hidden="true"><defs>'+
  '<circle cx="300" cy="150" r="3.5" fill="#fff6e3"/><path d="M300 136v28M286 150h28" stroke="#fff6e3" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
 LOGO_SVG=LOGO50;
 (function(){var c=document.querySelector("#title .clock.logo");if(c)c.innerHTML=LOGO50})();
-(function(){var v=$("#verLine");if(v)v.textContent="Versão 2.2 · funciona offline"})();
+(function(){var v=$("#verLine");if(v)v.textContent="Versão 2.3 · funciona offline"})();
 
 /* ---------- Som: trilha "Horas" — temas compostos por hora e lugar, com o motivo do Retorno (Lá Mi Ré Dó) ----------
    Cada tema tem 8 compassos de colcheias (64 passos): acorde, baixo, melodia escrita, arpejo e sinos.
@@ -13924,7 +13925,7 @@ function embSVG(name,cls){var k=embKey(name)||"_";return '<svg class="emb '+(cls
 function embBig(name){
   var ring="";for(var i=0;i<24;i++){var a=i*15*Math.PI/180,r1=i%2?86:82;ring+='<circle cx="'+(100+r1*Math.cos(a)).toFixed(1)+'" cy="'+(100+r1*Math.sin(a)).toFixed(1)+'" r="'+(i%2?1.2:2)+'"/>'}
   var k=embKey(name)||"_";
-  return '<svg class="embbig" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="92" class="eb-r0"/><circle cx="100" cy="100" r="76" class="eb-r1"/><g class="eb-dots">'+ring+'</g>'+
+  return '<svg class="embbig" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="ebGlow"><stop offset=".45" stop-color="currentColor" stop-opacity=".28"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="100" r="99" fill="url(#ebGlow)"/><circle cx="100" cy="100" r="92" class="eb-r0"/><circle cx="100" cy="100" r="76" class="eb-r1"/><g class="eb-dots">'+ring+'</g>'+
    '<path class="eb-orn" d="M100 8l6 10-6 10-6-10zM100 172l6 10-6 10-6-10zM8 100l10-6 10 6-10 6zM172 100l10-6 10 6-10 6z"/>'+
    '<g transform="translate(40 40) scale(2.5)" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="eb-sym">'+EMB[k]+'</g></svg>';
 }
@@ -14172,18 +14173,23 @@ function m2Init(){
     var sh=AC.createBiquadFilter();sh.type="highshelf";sh.frequency.value=7000;sh.gain.value=-3;
     var lc=AC.createBiquadFilter();lc.type="highpass";lc.frequency.value=38;
     var mk=AC.createGain();mk.gain.value=1.4;AUD.mus.connect(lc);lc.connect(sh);sh.connect(mk);mk.connect(AUD.comp);
-    var len=Math.floor(AC.sampleRate*3.6),buf=AC.createBuffer(2,len,AC.sampleRate);
-    for(var c=0;c<2;c++){var d=buf.getChannelData(c),lp=0;for(var i=0;i<len;i++){var w=Math.random()*2-1;lp=lp*.55+w*.45;d[i]=lp*Math.exp(-3.1*i/len*3.6/1.6)*(i<200?i/200:1)}}
-    var cv=AC.createConvolver();cv.buffer=buf;var pd=AC.createDelay(.2);pd.delayTime.value=.028;var wl=AC.createBiquadFilter();wl.type="lowpass";wl.frequency.value=5200;
-    var send=AC.createGain();send.gain.value=1;send.connect(pd);pd.connect(cv);cv.connect(wl);var wg=AC.createGain();wg.gain.value=.55;wl.connect(wg);wg.connect(AUD.mus);
-    M2.hall=cv;M2.send=send;M2.ok=true;
+    /* sala leve: 4 linhas de atraso com realimentação filtrada (custo mínimo no celular), espalhadas em estéreo */
+    var send=AC.createGain();send.gain.value=1;var pd=AC.createDelay(.2);pd.delayTime.value=.024;send.connect(pd);
+    var mg=AC.createChannelMerger(2),wg=AC.createGain();wg.gain.value=.42;mg.connect(wg);wg.connect(AUD.mus);
+    [[.0313,.80],[.0371,.79],[.0411,.78],[.0457,.77]].forEach(function(x,i){var dl=AC.createDelay(.1);dl.delayTime.value=x[0];var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3600;var fb=AC.createGain();fb.gain.value=x[1];
+      pd.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(mg,0,i%2)});
+    M2.hall=mg;M2.send=send;M2.ok=true;
+    /* reverb dos efeitos mais curto (2,6 s → 1,4 s): menos processamento contínuo no celular */
+    try{var rl=Math.floor(AC.sampleRate*1.4),rb=AC.createBuffer(2,rl,AC.sampleRate);for(var rc=0;rc<2;rc++){var rd=rb.getChannelData(rc);for(var ri=0;ri<rl;ri++)rd[ri]=(Math.random()*2-1)*Math.pow(1-ri/rl,2.6)}
+      var nr=AC.createConvolver();nr.buffer=rb;var nw=AC.createGain();nw.gain.value=.5;nr.connect(nw);nw.connect(AUD.comp);AUD.rev=nr}catch(e){}
   }catch(e){}
   return M2.ok;
 }
 function m2Out(node,rv){node.connect(AUD.mus);if(rv&&M2.send){var s=AC.createGain();s.gain.value=rv;node.connect(s);s.connect(M2.send)}}
 function m2Env(g,t,a,peak,hold,rel){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);if(hold>0)g.gain.setValueAtTime(peak,t+a+hold);g.gain.exponentialRampToValueAtTime(.0001,t+a+Math.max(0,hold)+rel)}
 function m2Osc(type,f,t,end,det){var o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(det)o.detune.setValueAtTime(det,t);o.start(t);o.stop(end);return o}
-function m2Vib(o,t,end,rate,cents,delay){var l=AC.createOscillator(),g=AC.createGain();l.frequency.value=rate;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(cents,t+delay+.4);l.connect(g);g.connect(o.detune);l.start(t);l.stop(end)}
+/* vibrato compartilhado: um só oscilador para todas as notas (cada nota só ganha a própria profundidade) */
+function m2Vib(o,t,end,rate,cents,delay){if(!M2.vib||M2.vibC!==AC){var l=AC.createOscillator();l.frequency.value=5.1;l.start();M2.vib=l;M2.vibC=AC}var g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(cents,t+delay+.4);M2.vib.connect(g);g.connect(o.detune);setTimeout(function(){try{M2.vib.disconnect(g)}catch(e){}},Math.max(0,(end-AC.currentTime)*1000+200))}
 var M2NB=null;function m2Noise(){if(M2NB)return M2NB;var n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;M2NB=b;return b}
 function m2Nz(t,dur,v,type,f,q,rv){var s=AC.createBufferSource();s.buffer=m2Noise();var fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||1;var g=AC.createGain();m2Env(g,t,.002,v,0,dur);s.connect(fl);fl.connect(g);m2Out(g,rv||0);s.start(t,Math.random());s.stop(t+dur+.05)}
 /* instrumentos */
@@ -14202,14 +14208,14 @@ var INS={
    m2Vib(o,t,end,5.2,9,.22);m2Vib(o2,t,end,5.2,9,.22);o.connect(g);o2.connect(g2);g2.connect(g);m2Env(g,t,.07,v,dur-.1,.22);m2Out(g,.38);m2Nz(t,.14,v*.35,"bandpass",f*2,2,.2)},
  cello:function(m,t,d,v){var f=mf(m),dur=Math.max(.3,d),end=t+dur+.6,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1100;lp.Q.value=.8;var g=AC.createGain();
    [-6,6].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);m2Vib(o,t,end,5,14,.3);o.connect(lp)});lp.connect(g);m2Env(g,t,.12,v,dur-.1,.4);m2Out(g,.35)},
- str:function(m,t,d,v){var f=mf(m),dur=Math.max(.4,d),end=t+dur+1.4,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1500;lp.Q.value=.4;var g=AC.createGain();
-   [-9,0,9].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);m2Vib(o,t,end,4.6+Math.random()*.6,6,.5);o.connect(lp)});lp.connect(g);m2Env(g,t,.9,v,Math.max(0,dur-.9),1.2);m2Out(g,.55)},
+ str:function(m,t,d,v){var f=mf(m),dur=Math.max(.4,d),end=t+dur+1.0,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1500;lp.Q.value=.4;var g=AC.createGain();
+   [-8,8].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);m2Vib(o,t,end,4.6+Math.random()*.6,6,.5);o.connect(lp)});lp.connect(g);m2Env(g,t,.9,v*1.2,Math.max(0,dur-.9),.9);m2Out(g,.55)},
  choir:function(m,t,d,v){var f=mf(m),dur=Math.max(.6,d),end=t+dur+1.5,src=AC.createGain(),g=AC.createGain();
-   [-7,7].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);m2Vib(o,t,end,4.8,10,.6);o.connect(src)});
-   [[760,1],[1150,.55],[2800,.18]].forEach(function(fm){var b=AC.createBiquadFilter();b.type="bandpass";b.frequency.value=fm[0];b.Q.value=7;var bg=AC.createGain();bg.gain.value=fm[1]*2.2;src.connect(b);b.connect(bg);bg.connect(g)});
+   var oc=m2Osc("sawtooth",f,t,end,0);m2Vib(oc,t,end,4.8,10,.6);oc.connect(src);
+   [[760,1.3],[1150,.7]].forEach(function(fm){var b=AC.createBiquadFilter();b.type="bandpass";b.frequency.value=fm[0];b.Q.value=7;var bg=AC.createGain();bg.gain.value=fm[1]*2.2;src.connect(b);b.connect(bg);bg.connect(g)});
    m2Env(g,t,1.1,v,Math.max(0,dur-1),1.3);m2Out(g,.6)},
  stac:function(m,t,d,v){var f=mf(m),end=t+.4,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(2600,t);lp.frequency.exponentialRampToValueAtTime(500,t+.16);var g=AC.createGain();
-   [-8,8].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);o.connect(lp)});lp.connect(g);m2Env(g,t,.006,v,0,.2);m2Out(g,.2)},
+   var o=m2Osc("sawtooth",f,t,end,0);o.connect(lp);lp.connect(g);m2Env(g,t,.006,v*1.3,0,.2);m2Out(g,.2)},
  brass:function(m,t,d,v){var f=mf(m),dur=Math.max(.2,d),end=t+dur+.4,lp=AC.createBiquadFilter();lp.type="lowpass";lp.Q.value=1.4;lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(2300,t+.08);lp.frequency.linearRampToValueAtTime(1500,t+dur);
    var g=AC.createGain();[-5,5].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);m2Vib(o,t,end,5.5,8,.25);o.connect(lp)});lp.connect(g);m2Env(g,t,.03,v,dur-.05,.18);m2Out(g,.3)},
  bass:function(m,t,d,v){var f=mf(m),dur=Math.max(.3,d),end=t+dur+.5,o=m2Osc("triangle",f,t,end),o2=m2Osc("sine",f*2,t,end),g2=AC.createGain();g2.gain.value=.25;var g=AC.createGain();o.connect(g);o2.connect(g2);g2.connect(g);m2Env(g,t,.02,v,dur*.6,.35);m2Out(g,.08)},
@@ -14272,7 +14278,7 @@ function m2Step(M,t,sd){
     if(boss&&M.pad.indexOf("choir")<0)vs.forEach(function(n){INS.choir(n+12,t,sd*8,.022)})}
   /* baixo */
   var bc=M.bass.charAt(b8);if(bc&&bc!=="."){var bn=r-12+m2Pick(ch,bc==="8"?"8":bc==="5"?"5":"1");while(bn>r-5)bn-=12;
-    if(M.bassI)INS[M.bassI](bn,t,sd*.9,boss?.07:.055);else INS.bass(bn+12,t,sd*(M.bass.indexOf(".")>0?4:1.8),.075)}
+    if(M.bassI)INS[M.bassI](M===H2.rg?bn+12:bn,t,sd*.9,M===H2.rg?(b8%2?.018:.028):(boss?.07:.055));else INS.bass(bn+12,t,sd*(M.bass.indexOf(".")>0?4:1.8),.075)}
   /* arpejo (a partir da 2ª volta; na aurora e na feira, sempre) */
   if(M.arp&&(pass>=1||M===H2.dawn||M===H2.day)){var ac=M.arpp.charAt(b8);if(ac&&ac!=="."){var pk=m2Pick(ch,ac);if(pk!=null){var an=r+12+pk;while(an>r+26)an-=12;INS[M.arp](an,t,sd*2,rest?.02:.03)}}}
   /* melodia: 1ª volta com o instrumento principal, 2ª com o segundo, 3ª respira */

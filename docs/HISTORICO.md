@@ -432,3 +432,13 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
   - Renders: RMS entre −30 e −36 dBFS, sem silêncios nem clipping; custo de 0,1–0,5 ms por passo.
 - **Ambiência refeita** (`ambLayer2`, `AEV2`): murmúrio de gente com "sílabas" (formantes que andam), vento em duas faixas com rajadas, chuva com chiado, ronco e pingos espalhados, água batendo, lareira com grave e estalos, ar de dentro de casa; pássaros de três espécies (pios, trinado, chamado de duas notas), grilos com pulsos, coruja com sopro, tilintar com parcial metálica, carroça que passa de um lado ao outro, relógio tique-taque com caixa, sino de igreja longo. Volume ~5–8 dB abaixo da música.
 - Teste novo: `tests/v22_trilha.js` (render de cada tema e cena com pico, RMS e porcentagem de grave; `SEC=28` gera a audição completa); entrou no `tests/ci.sh`.
+
+## Versão 2.3 — correções do vídeo do dono (carta e cortes de som)
+- **Bolinha que se soltava da carta**: o brasão da carta usava `filter: drop-shadow(... color-mix(...))`. No Chrome do Android, o filtro vira uma camada própria que não é recortada pela borda da carta nem acompanha a rotação no mesmo quadro: o brasão sumia e sobrava o brilho, que escorregava ao arrastar. Agora o brilho é um degradê dentro do próprio SVG (sem filtro CSS), o desenho tem tamanho explícito (`width:78%; aspect-ratio:1`) e ocupa a carta inteira. O mesmo filtro saiu do emblema da batalha.
+- **Cortes de áudio** (buracos de 50–400 ms vistos no espectrograma do vídeo): processamento pesado demais para o celular.
+  - A sala de concerto da música deixou de ser convolução de 3,6 s em estéreo e virou uma rede de 4 atrasos com realimentação filtrada.
+  - Vibrato compartilhado (um oscilador para todas as notas).
+  - Coral com uma serra e dois formantes; cordas com duas serras e cauda mais curta; staccato com uma serra.
+  - Reverb dos efeitos encurtado de 2,6 s para 1,4 s.
+  - Render offline do tema do Retornos: de 158 para 81 ms de processamento por segundo de áudio (−49%).
+- **Grave pesado no Retornos**: o ostinato subiu uma oitava e ficou mais baixo, com acento nos tempos (grave de 17% para 3–4% da energia).
