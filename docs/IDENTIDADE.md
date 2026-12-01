@@ -69,3 +69,16 @@ Grade de 24 px, traço de 1,6, pontas redondas, um preenchimento leve (`.f`) par
 
 ## Som ambiente (Versão 2.1)
 Frase: **"o lugar respira por baixo da música".** Ambiência é cama, não tema: ruído filtrado que respira devagar e poucos eventos espalhados no estéreo. Cada tipo de lugar tem uma assinatura (cidade = murmúrio e tilintar; mansão = relógio e lareira; floresta = pássaros de dia, grilos à noite; água = bolhas; deserto = vento que varre; frio = assobio). Nível ~10–15 dB abaixo da música. Nada de loop curto: os eventos são sorteados a cada segundo.
+
+## Trilha "Horas II" (Versão 2.2)
+| Momento | Tema | Tom | Instrumento principal → segundo |
+|---|---|---|---|
+| Título | Livro aberto | Lá menor, 64 | harpa → flauta, sobre coral e cordas |
+| Aurora | Aurora | Ré maior, 76 | caixinha de música → harpa, arpejo de harpa |
+| Dia na cidade | Feira de Irlam | Sol maior, 96 | flauta → alaúde, chocalho e bumbo |
+| Dia na natureza | Trilha do lago | Fá (lídio), 70 | flauta → harpa, contracanto de violoncelo |
+| Ocaso | Ocaso | Mi bemol (sétimas), 66 | piano elétrico → violoncelo |
+| Noite | Noturno | Mi menor, 56 | harpa → sinos, violoncelo |
+| Retornos | Volta | Si menor (2ª frígia), 72 | harpa → coral, staccato e relógio |
+| Batalha | Luta | Ré menor, 132 | metais → cordas, taiko (coral nos chefes) |
+Regra: a melodia mora na região média (alto-falante do celular); o grave é apoio, não protagonista.

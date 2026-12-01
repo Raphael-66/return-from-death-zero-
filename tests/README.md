@@ -39,6 +39,7 @@ node tests/harness.js tests/v51_hub_rolagem.js   # o hub abre no topo e não pul
 node tests/harness.js tests/v52_cenas.js   # cenas de coração dos amigos
 node tests/harness.js tests/v20_versao.js   # versão 2.0: prólogo, brasões, figuras, selo e novidades
 node tests/harness.js tests/v21_ambiente.js   # som ambiente: cenas, render com pico/RMS, Ajustes, céu vivo
+node tests/harness.js tests/v22_trilha.js   # trilha Horas II e ambiência: render com pico/RMS/grave (SEC=28 para audição)
 bash tests/ci.sh   # bateria rápida do GitHub Actions (falha em qualquer erro)
 node tests/harness.js tests/v53_fazenda.js   # fazenda: compra, obras, lavoura, equipe, animais, vendas
 node tests/harness.js tests/v53_sim.js   # economia da fazenda por 84 dias (4 perfis)

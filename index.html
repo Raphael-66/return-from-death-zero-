@@ -9726,7 +9726,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Versão 2.1 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Versão 2.2 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -13365,7 +13365,7 @@ var LOGO50='<svg viewBox="0 0 512 512" aria-hidden="true"><defs>'+
  '<circle cx="300" cy="150" r="3.5" fill="#fff6e3"/><path d="M300 136v28M286 150h28" stroke="#fff6e3" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
 LOGO_SVG=LOGO50;
 (function(){var c=document.querySelector("#title .clock.logo");if(c)c.innerHTML=LOGO50})();
-(function(){var v=$("#verLine");if(v)v.textContent="Versão 2.1 · funciona offline"})();
+(function(){var v=$("#verLine");if(v)v.textContent="Versão 2.2 · funciona offline"})();
 
 /* ---------- Som: trilha "Horas" — temas compostos por hora e lugar, com o motivo do Retorno (Lá Mi Ré Dó) ----------
    Cada tema tem 8 compassos de colcheias (64 passos): acorde, baixo, melodia escrita, arpejo e sinos.
@@ -14060,7 +14060,7 @@ setTimeout(title20,0);
 var AMBP={casa:"int",vila:"cid",capital:"cid",pristella:"agu",vollachia:"fri",floresta:"flo",santuario:"flo",torre:"des"};
 var AMB={key:"",lay:[],nb:null,t:null,ev:0};
 function ambOn(){return SET.amb!==false}
-function ambVol(){var v=SET.ambv==null?.55:+SET.ambv;return Math.max(0,Math.min(1,v))*3.6}
+function ambVol(){var v=SET.ambv==null?.55:+SET.ambv;return Math.max(0,Math.min(1,v))*2.3}
 function ambBus(){var A=aud();if(!A)return null;if(!A.amb){A.amb=AC.createGain();A.amb.gain.value=ambVol();A.amb.connect(A.comp)}return A.amb}
 function ambNoise(){if(AMB.nb)return AMB.nb;var len=AC.sampleRate*4,b=AC.createBuffer(2,len,AC.sampleRate);for(var c=0;c<2;c++){var d=b.getChannelData(c),last=0;for(var i=0;i<len;i++){var w=Math.random()*2-1;d[i]=w}}AMB.nb=b;return b}
 /* uma camada contínua: ruído filtrado com respiração lenta */
@@ -14156,6 +14156,210 @@ function sky21(){
 }
 var _h49=hero49;
 hero49=function(){var h=_h49();try{if(h&&!document.documentElement.classList.contains("calm"))h=h.replace('<i class="hz2"></i></div>','<i class="hz2"></i>'+sky21()+'</div>')}catch(e){}return h};
+
+/* ===== Versão 2.2: trilha "Horas II" e ambiência refeita =====
+   Música: 8 temas de 16 compassos (A e B), escritos à mão, com o motivo do Retorno (Lá, Mi, Ré, Dó) em cada um.
+   Instrumentos sintetizados por função (harpa, alaúde, piano FM, caixinha, flauta, violoncelo, cordas, coral,
+   staccato, metais, percussão), sala de concerto própria e camadas que mudam a cada volta.
+   Ambiência: camadas por tipo (vento, murmúrio, água, chuva, lareira) e eventos com ataque, corpo e cauda. */
+
+/* ---------- cadeia de música ---------- */
+var M2={hall:null,send:null,ok:false};
+function m2Init(){
+  if(M2.ok||!AUD||!AC)return M2.ok;
+  try{
+    try{AUD.mus.disconnect()}catch(e){}
+    var sh=AC.createBiquadFilter();sh.type="highshelf";sh.frequency.value=7000;sh.gain.value=-3;
+    var lc=AC.createBiquadFilter();lc.type="highpass";lc.frequency.value=38;
+    var mk=AC.createGain();mk.gain.value=1.4;AUD.mus.connect(lc);lc.connect(sh);sh.connect(mk);mk.connect(AUD.comp);
+    var len=Math.floor(AC.sampleRate*3.6),buf=AC.createBuffer(2,len,AC.sampleRate);
+    for(var c=0;c<2;c++){var d=buf.getChannelData(c),lp=0;for(var i=0;i<len;i++){var w=Math.random()*2-1;lp=lp*.55+w*.45;d[i]=lp*Math.exp(-3.1*i/len*3.6/1.6)*(i<200?i/200:1)}}
+    var cv=AC.createConvolver();cv.buffer=buf;var pd=AC.createDelay(.2);pd.delayTime.value=.028;var wl=AC.createBiquadFilter();wl.type="lowpass";wl.frequency.value=5200;
+    var send=AC.createGain();send.gain.value=1;send.connect(pd);pd.connect(cv);cv.connect(wl);var wg=AC.createGain();wg.gain.value=.55;wl.connect(wg);wg.connect(AUD.mus);
+    M2.hall=cv;M2.send=send;M2.ok=true;
+  }catch(e){}
+  return M2.ok;
+}
+function m2Out(node,rv){node.connect(AUD.mus);if(rv&&M2.send){var s=AC.createGain();s.gain.value=rv;node.connect(s);s.connect(M2.send)}}
+function m2Env(g,t,a,peak,hold,rel){g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(peak,t+a);if(hold>0)g.gain.setValueAtTime(peak,t+a+hold);g.gain.exponentialRampToValueAtTime(.0001,t+a+Math.max(0,hold)+rel)}
+function m2Osc(type,f,t,end,det){var o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f,t);if(det)o.detune.setValueAtTime(det,t);o.start(t);o.stop(end);return o}
+function m2Vib(o,t,end,rate,cents,delay){var l=AC.createOscillator(),g=AC.createGain();l.frequency.value=rate;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(cents,t+delay+.4);l.connect(g);g.connect(o.detune);l.start(t);l.stop(end)}
+var M2NB=null;function m2Noise(){if(M2NB)return M2NB;var n=AC.sampleRate*2,b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0);for(var i=0;i<n;i++)d[i]=Math.random()*2-1;M2NB=b;return b}
+function m2Nz(t,dur,v,type,f,q,rv){var s=AC.createBufferSource();s.buffer=m2Noise();var fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||1;var g=AC.createGain();m2Env(g,t,.002,v,0,dur);s.connect(fl);fl.connect(g);m2Out(g,rv||0);s.start(t,Math.random());s.stop(t+dur+.05)}
+/* instrumentos */
+var INS={
+ harp:function(m,t,d,v){var f=mf(m),end=t+Math.max(1.6,d+1),g=AC.createGain(),lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(5200,t);lp.frequency.exponentialRampToValueAtTime(900,t+.7);
+   var a=m2Osc("triangle",f,t,end),b=m2Osc("sine",f*2,t,end),bg=AC.createGain();bg.gain.value=.35;a.connect(lp);b.connect(bg);bg.connect(lp);lp.connect(g);m2Env(g,t,.004,v,0,Math.max(1.5,d+.9));m2Out(g,.42)},
+ lute:function(m,t,d,v){var f=mf(m),end=t+1.1,g=AC.createGain(),lp=AC.createBiquadFilter();lp.type="lowpass";lp.Q.value=2;lp.frequency.setValueAtTime(3800,t);lp.frequency.exponentialRampToValueAtTime(700,t+.35);
+   var a=m2Osc("sawtooth",f,t,end,-4),b=m2Osc("sawtooth",f,t,end,4);a.connect(lp);b.connect(lp);lp.connect(g);m2Env(g,t,.003,v*.7,0,.95);m2Out(g,.3);m2Nz(t,.02,v*.25,"bandpass",2600,1.5,0)},
+ ep:function(m,t,d,v){var f=mf(m),end=t+Math.max(2,d+1.2),c=m2Osc("sine",f,t,end),mo=m2Osc("sine",f,t,end),mg=AC.createGain();mg.gain.setValueAtTime(f*1.6,t);mg.gain.exponentialRampToValueAtTime(f*.12,t+.9);mo.connect(mg);mg.connect(c.frequency);
+   var tn=m2Osc("sine",f*4,t,t+.4),tg=AC.createGain();m2Env(tg,t,.002,v*.12,0,.25);tn.connect(tg);m2Out(tg,.3);
+   var g=AC.createGain();c.connect(g);m2Env(g,t,.005,v,Math.max(0,d-.3),1.4);m2Out(g,.4)},
+ box:function(m,t,d,v){var f=mf(m+12),end=t+2.2,c=m2Osc("sine",f,t,end),mo=m2Osc("sine",f*3.5,t,end),mg=AC.createGain();mg.gain.setValueAtTime(f*.9,t);mg.gain.exponentialRampToValueAtTime(f*.02,t+.5);mo.connect(mg);mg.connect(c.frequency);
+   var g=AC.createGain();c.connect(g);m2Env(g,t,.002,v,0,1.9);m2Out(g,.5)},
+ bell:function(m,t,d,v){var f=mf(m),end=t+3.5;[[1,1,3],[2.76,.32,1.6],[5.4,.12,.7]].forEach(function(p){var o=m2Osc("sine",f*p[0],t,end),g=AC.createGain();o.connect(g);m2Env(g,t,.002,v*p[1],0,p[2]);m2Out(g,.6)})},
+ flute:function(m,t,d,v){var f=mf(m),dur=Math.max(.25,d),end=t+dur+.4,o=m2Osc("sine",f,t,end),o2=m2Osc("triangle",f,t,end),g=AC.createGain(),g2=AC.createGain();g2.gain.value=.22;
+   m2Vib(o,t,end,5.2,9,.22);m2Vib(o2,t,end,5.2,9,.22);o.connect(g);o2.connect(g2);g2.connect(g);m2Env(g,t,.07,v,dur-.1,.22);m2Out(g,.38);m2Nz(t,.14,v*.35,"bandpass",f*2,2,.2)},
+ cello:function(m,t,d,v){var f=mf(m),dur=Math.max(.3,d),end=t+dur+.6,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1100;lp.Q.value=.8;var g=AC.createGain();
+   [-6,6].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);m2Vib(o,t,end,5,14,.3);o.connect(lp)});lp.connect(g);m2Env(g,t,.12,v,dur-.1,.4);m2Out(g,.35)},
+ str:function(m,t,d,v){var f=mf(m),dur=Math.max(.4,d),end=t+dur+1.4,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1500;lp.Q.value=.4;var g=AC.createGain();
+   [-9,0,9].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);m2Vib(o,t,end,4.6+Math.random()*.6,6,.5);o.connect(lp)});lp.connect(g);m2Env(g,t,.9,v,Math.max(0,dur-.9),1.2);m2Out(g,.55)},
+ choir:function(m,t,d,v){var f=mf(m),dur=Math.max(.6,d),end=t+dur+1.5,src=AC.createGain(),g=AC.createGain();
+   [-7,7].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);m2Vib(o,t,end,4.8,10,.6);o.connect(src)});
+   [[760,1],[1150,.55],[2800,.18]].forEach(function(fm){var b=AC.createBiquadFilter();b.type="bandpass";b.frequency.value=fm[0];b.Q.value=7;var bg=AC.createGain();bg.gain.value=fm[1]*2.2;src.connect(b);b.connect(bg);bg.connect(g)});
+   m2Env(g,t,1.1,v,Math.max(0,dur-1),1.3);m2Out(g,.6)},
+ stac:function(m,t,d,v){var f=mf(m),end=t+.4,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.setValueAtTime(2600,t);lp.frequency.exponentialRampToValueAtTime(500,t+.16);var g=AC.createGain();
+   [-8,8].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);o.connect(lp)});lp.connect(g);m2Env(g,t,.006,v,0,.2);m2Out(g,.2)},
+ brass:function(m,t,d,v){var f=mf(m),dur=Math.max(.2,d),end=t+dur+.4,lp=AC.createBiquadFilter();lp.type="lowpass";lp.Q.value=1.4;lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(2300,t+.08);lp.frequency.linearRampToValueAtTime(1500,t+dur);
+   var g=AC.createGain();[-5,5].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);m2Vib(o,t,end,5.5,8,.25);o.connect(lp)});lp.connect(g);m2Env(g,t,.03,v,dur-.05,.18);m2Out(g,.3)},
+ bass:function(m,t,d,v){var f=mf(m),dur=Math.max(.3,d),end=t+dur+.5,o=m2Osc("triangle",f,t,end),o2=m2Osc("sine",f*2,t,end),g2=AC.createGain();g2.gain.value=.25;var g=AC.createGain();o.connect(g);o2.connect(g2);g2.connect(g);m2Env(g,t,.02,v,dur*.6,.35);m2Out(g,.08)},
+ kick:function(t,v){var o=m2Osc("sine",110,t,t+.4);o.frequency.exponentialRampToValueAtTime(44,t+.22);var g=AC.createGain();o.connect(g);m2Env(g,t,.003,v,0,.3);m2Out(g,.05)},
+ taiko:function(t,v){var o=m2Osc("sine",92,t,t+.8);o.frequency.exponentialRampToValueAtTime(48,t+.4);var g=AC.createGain();o.connect(g);m2Env(g,t,.003,v,0,.6);m2Out(g,.35);m2Nz(t,.12,v*.5,"lowpass",420,1,.3)},
+ shaker:function(t,v){m2Nz(t,.06+Math.random()*.03,v,"highpass",6500,.7,.1)},
+ rim:function(t,v){m2Nz(t,.035,v,"bandpass",1900,3,.25);var o=m2Osc("sine",820,t,t+.06),g=AC.createGain();o.connect(g);m2Env(g,t,.001,v*.4,0,.04);m2Out(g,.2)},
+ tick:function(t,v){m2Nz(t,.018,v,"bandpass",3200,9,.15)}
+};
+/* acordes por grau (semitons a partir da tônica) */
+var CHD={I:[0,4,7],ii:[2,5,9],iii:[4,7,11],IV:[5,9,12],V:[7,11,14],vi:[9,12,16],i:[0,3,7],III:[3,7,10],iv:[5,8,12],v:[7,10,14],VI:[8,12,15],VII:[10,14,17],II:[2,6,9],bII:[1,5,8],iio:[2,5,8],
+ Imaj7:[0,4,7,11],IVmaj7:[5,9,12,16],vi7:[9,12,16,19],ii7:[2,5,9,12],Vsus:[7,12,14],Isus:[0,5,7]};
+function m2Parse(bars){var ix={};bars.forEach(function(b,bi){var pos=bi*8;b.split(/\s+/).forEach(function(tk){if(!tk)return;var p=tk.split("/"),len=+p[1]||1;if(p[0]!=="r")(ix[pos]=ix[pos]||[]).push([+p[0],len]);pos+=len})});return ix}
+/* os temas (melodia relativa à tônica + oitava; acordes por grau; camadas por função) */
+var H2={
+ title:{n:"Livro aberto",gm:1.35,bpm:64,root:57,mo:12,lead:"harp",lead2:"flute",pad:["choir","str"],bass:"1.......",perc:"",bell:[0,64],
+  ch:"i VI III VII i iv VI V iv i VI III iv VI Vsus V",
+  mel:["0/2 7/2 5/2 3/2","0/3 3/1 0/2 -4/2","3/2 7/2 10/3 7/1","5/3 2/1 -2/4","0/2 7/2 5/2 3/2","5/3 8/1 12/2 8/2","7/2 8/2 12/3 10/1","11/4 7/4",
+       "12/3 10/1 8/2 5/2","7/3 5/1 3/2 0/2","3/2 0/2 -4/2 0/2","7/6 r/2","8/2 12/2 15/3 12/1","12/2 8/2 7/2 3/2","5/4 2/4","-1/6 r/2"]},
+ dawn:{n:"Aurora",bpm:76,root:62,mo:0,lead:"box",lead2:"harp",pad:["str"],bass:"1...5...",arp:"harp",arpp:"13583538",perc:"",
+  ch:"I vi IV V I iii IV V IV I vi iii IV V vi V",
+  mel:["12/2 7/2 9/1 11/1 12/2","14/3 12/1 9/4","9/2 12/2 14/2 12/2","11/4 7/4","12/2 16/2 14/1 12/1 14/2","16/3 14/1 11/4","12/2 9/2 7/2 5/2","4/2 7/2 11/4",
+       "17/3 16/1 14/2 12/2","16/3 14/1 12/4","14/2 12/2 9/2 12/2","11/6 r/2","9/2 12/2 17/2 16/2","14/2 11/2 7/4","9/2 11/2 12/2 14/2","11/4 r/4"]},
+ day:{n:"Feira de Irlam",bpm:96,root:55,mo:12,lead:"flute",lead2:"lute",pad:["str"],bass:"1.5.8.5.",arp:"lute",arpp:"1.3.5.3.",perc:"k.s.ks.s",
+  ch:"I IV V I vi ii V I IV V iii vi ii V I V",
+  mel:["7/1 12/1 11/1 12/1 14/2 12/2","16/2 14/1 12/1 9/2 12/2","11/1 12/1 14/2 11/2 7/2","12/3 11/1 12/4","11/1 12/1 14/2 16/2 14/2","12/2 16/2 14/1 12/1 9/2","11/2 9/2 7/2 11/2","12/4 r/4",
+       "17/2 16/2 14/2 12/2","14/3 11/1 7/4","14/2 18/2 16/2 14/2","16/3 14/1 11/4","9/2 12/2 16/2 14/2","14/2 18/2 19/2 18/2","19/3 16/1 12/2 14/2","11/4 7/4"]},
+ nature:{n:"Trilha do lago",bpm:70,root:53,mo:12,lead:"flute",lead2:"harp",pad:["str"],bass:"1.......",arp:"harp",arpp:"1358.853",counter:"cello",perc:"",
+  ch:"I II I II vi IV ii V IV V iii vi IV II Vsus V",
+  mel:["12/3 9/1 7/4","6/2 9/2 14/4","16/3 14/1 12/2 9/2","11/6 r/2","9/2 12/2 16/2 14/2","12/4 9/2 5/2","7/2 9/2 10/2 9/2","7/6 r/2",
+       "17/3 16/1 14/4","16/2 14/2 11/4","12/3 11/1 9/4","9/2 14/2 12/4","10/2 12/2 14/2 17/2","18/4 14/4","12/4 11/2 9/2","7/4 r/4"]},
+ dusk:{n:"Ocaso",bpm:66,root:51,mo:12,lead:"ep",lead2:"cello",pad:["str"],bass:"1..5..1.",perc:"..s...s.",
+  ch:"Imaj7 vi7 IVmaj7 V iii vi ii7 Vsus IVmaj7 iii ii7 V vi7 IVmaj7 ii7 V",
+  mel:["14/3 12/1 7/4","16/2 14/2 12/4","16/3 12/1 9/4","11/2 14/2 7/4","11/3 9/1 7/4","9/2 12/2 16/4","14/2 12/2 9/2 5/2","7/6 r/2",
+       "19/4 16/2 14/2","14/3 11/1 7/4","12/2 9/2 5/2 9/2","11/6 r/2","16/2 19/2 21/4","19/2 16/2 12/4","14/2 12/2 9/2 7/2","11/4 r/4"]},
+ night:{n:"Noturno",gm:1.2,bpm:56,root:52,mo:12,lead:"harp",lead2:"bell",pad:["str"],bass:"1.......",perc:"",bell:[16,48,80,112],counter:"cello",
+  ch:"i VI iv V i III VI V iv i VI III iv VI iio V",
+  mel:["12/4 7/4","8/6 r/2","12/3 10/1 8/4","11/6 r/2","12/4 7/2 10/2","10/3 7/1 3/4","8/2 12/2 15/4","14/4 11/4",
+       "17/4 15/2 12/2","15/4 12/4","12/2 15/2 20/4","19/6 r/2","17/2 15/2 12/2 10/2","8/4 12/4","10/4 8/4","11/6 r/2"]},
+ rg:{n:"Volta",gm:1.9,bpm:72,root:47,mo:12,lead:"harp",lead2:"choir",pad:["choir"],bass:"11111111",bassI:"stac",perc:"xxxxxxxx",
+  ch:"i VI bII i iv VI bII V VI III iv V i VI bII V",
+  mel:["12/2 19/2 17/2 r/2","15/3 12/1 r/4","13/4 8/4","12/6 r/2","17/2 15/2 12/2 r/2","15/3 17/1 20/4","13/2 17/2 20/2 17/2","11/6 r/2",
+       "20/3 19/1 15/4","15/2 19/2 22/4","20/3 17/1 15/4","19/4 14/4","12/2 19/2 17/2 15/2","12/6 r/2","13/4 17/4","11/8"]},
+ battle:{n:"Luta",bpm:132,root:50,mo:0,lead:"brass",lead2:"str",pad:["str"],bass:"18181818",bassI:"stac",perc:"T.kTr.k.",
+  ch:"i i VI VII i iv V V VI VII i i iv VI V V",
+  mel:["12/1 12/1 19/1 17/1 15/2 12/2","12/1 12/1 19/1 17/1 15/1 17/1 19/2","20/2 19/2 15/2 12/2","17/3 14/1 10/4","12/1 12/1 19/1 17/1 15/2 12/2","17/2 20/2 24/2 20/2","19/2 23/2 19/2 14/2","11/4 r/4",
+       "24/3 22/1 20/2 15/2","22/3 20/1 17/4","19/2 15/2 12/2 15/2","19/2 24/2 22/2 19/2","20/2 17/2 12/2 17/2","20/2 24/2 27/4","26/2 23/2 19/2 23/2","19/4 r/4"]}
+};
+var MOTIF2=[0,7,5,3];
+Object.keys(H2).forEach(function(k){var M=H2[k];M.ix=m2Parse(M.mel);M.chs=M.ch.split(" ").map(function(s){return CHD[s]||CHD.i});M.v22=true;MOODS["h2_"+k]=M});
+function m2Boss(){try{return !!(B&&B.cfg&&/boss|super/.test(B.cfg.tier||""))}catch(e){return false}}
+function m2Pick(ch,dg){var m={"1":ch[0],"3":ch[1],"5":ch[2],"7":ch[3]!=null?ch[3]:ch[0]+10,"8":ch[0]+12,"9":ch[1]+12};return m[dg]}
+function m2Voice(ch,r){/* traz as notas do acorde para perto da tônica (condução de vozes simples) */return ch.map(function(x){var n=r+x;while(n>r+5)n-=12;while(n<r-7)n+=12;return n})}
+function m2Step(M,t,sd){
+  if(!m2Init())return;
+  var st=MUS.step%128,pass=Math.floor(MUS.step/128)%3,bar=st>>3,b8=st&7,ch=M.chs[bar],r=M.root,boss=M===H2.battle&&m2Boss(),rest=pass===2&&M!==H2.battle;
+  var low=S&&S.mode==="rg"&&typeof RG!=="undefined"&&RG&&RG.m&&RG.m[0]<30;
+  /* acorde (pad) no começo do compasso */
+  if(b8===0){var vs=m2Voice(ch,r);M.pad.forEach(function(p,pi){if(pi>0&&pass===0&&!boss)return;vs.forEach(function(n,i){INS[p](n,t+i*.02,sd*8,(M.gm||1)*(p==="choir"?.035:.022)/(vs.length/3))})});
+    if(boss&&M.pad.indexOf("choir")<0)vs.forEach(function(n){INS.choir(n+12,t,sd*8,.022)})}
+  /* baixo */
+  var bc=M.bass.charAt(b8);if(bc&&bc!=="."){var bn=r-12+m2Pick(ch,bc==="8"?"8":bc==="5"?"5":"1");while(bn>r-5)bn-=12;
+    if(M.bassI)INS[M.bassI](bn,t,sd*.9,boss?.07:.055);else INS.bass(bn+12,t,sd*(M.bass.indexOf(".")>0?4:1.8),.075)}
+  /* arpejo (a partir da 2ª volta; na aurora e na feira, sempre) */
+  if(M.arp&&(pass>=1||M===H2.dawn||M===H2.day)){var ac=M.arpp.charAt(b8);if(ac&&ac!=="."){var pk=m2Pick(ch,ac);if(pk!=null){var an=r+12+pk;while(an>r+26)an-=12;INS[M.arp](an,t,sd*2,rest?.02:.03)}}}
+  /* melodia: 1ª volta com o instrumento principal, 2ª com o segundo, 3ª respira */
+  var mel=M.ix[st];
+  if(mel&&!rest)mel.forEach(function(n){var ins=pass===1&&M.lead2?M.lead2:M.lead,m=r+M.mo+n[0],v=ins==="brass"?.05:ins==="choir"?.04:ins==="box"?.05:ins==="bell"?.045:ins==="flute"?.06:.07;
+    if(low)m+=Math.random()<.25?(Math.random()<.5?-1:1):0;v*=M.gm||1;INS[ins](m,t,n[1]*sd,v);if(boss&&ins==="brass")INS.brass(m-12,t,n[1]*sd,.03)});
+  /* contracanto do violoncelo (2ª volta): a fundamental do acorde, longa */
+  if(M.counter&&pass===1&&b8===0)INS[M.counter](r+m2Pick(ch,"5"),t,sd*7,.03);
+  /* respiro: o motivo do Retorno, baixinho, nos dois primeiros compassos */
+  if(rest&&st<8&&b8%2===0)INS.bell(r+M.mo+MOTIF2[b8/2],t,0,.03);
+  if(M.bell&&M.bell.indexOf(st)>=0)INS.bell(r+24+ch[0],t,0,.028);
+  /* percussão */
+  if(M.perc&&!(rest&&M!==H2.day)){var pc=M.perc.charAt(b8),hum=(Math.random()-.5)*.006;
+    if(pc==="k")INS.kick(t+hum,M===H2.day?.12:.16);else if(pc==="s")INS.shaker(t+hum,M===H2.dusk?.025:.04);else if(pc==="T")INS.taiko(t,boss?.32:.24);else if(pc==="r")INS.rim(t,.06);else if(pc==="x")INS.tick(t,b8%2?.02:.035);
+    if(boss&&b8%2===1)INS.taiko(t,.14)}
+  MUS.step++;
+}
+/* liga os temas novos aos mesmos momentos da trilha anterior */
+function cue22(m){if(!m)return m;var k=String(m).replace(/^h50_/,"");return H2[k]?"h2_"+k:m}
+var _mm22=musMood;musMood=function(){return cue22(_mm22())};
+var _msH2=musStep;musStep=function(M,t,sd){if(M&&M.v22)return m2Step(M,t,sd);return _msH2(M,t,sd)};
+
+/* ---------- ambiência refeita ---------- */
+function ambLayer2(o){
+  var bus=ambBus();if(!bus)return null;var t=AC.currentTime,nodes=[],out=AC.createGain();out.gain.value=0;out.connect(bus);
+  function src(){var s=AC.createBufferSource();s.buffer=ambNoise();s.loop=true;s.start(t,Math.random()*3);nodes.push(s);return s}
+  function lfo(rate,depth,param){var l=AC.createOscillator(),g=AC.createGain();l.frequency.value=rate;g.gain.value=depth;l.connect(g);g.connect(param);l.start(t);nodes.push(l)}
+  var k=o.k||"noise";
+  if(k==="babble"){/* várias "vozes": formantes que andam e sílabas que pulsam */
+    for(var i=0;i<(o.n||5);i++){var s=src(),bp=AC.createBiquadFilter();bp.type="bandpass";bp.Q.value=5;bp.frequency.value=380+Math.random()*520;lfo(.25+Math.random()*.6,140+Math.random()*120,bp.frequency);
+      var g=AC.createGain();g.gain.value=.5;lfo(2.2+Math.random()*2.6,.5,g.gain);var pn=AC.createStereoPanner?AC.createStereoPanner():null;s.connect(bp);bp.connect(g);if(pn){pn.pan.value=Math.random()*1.6-.8;g.connect(pn);pn.connect(out)}else g.connect(out)}}
+  else if(k==="wind"){[[420,.7,.05],[900,1.4,.08]].forEach(function(w){var s=src(),bp=AC.createBiquadFilter();bp.type="bandpass";bp.frequency.value=w[0];bp.Q.value=w[1];lfo(w[2],w[0]*.45,bp.frequency);var g=AC.createGain();g.gain.value=.5;lfo(w[2]*.7,.35,g.gain);s.connect(bp);bp.connect(g);g.connect(out)})}
+  else if(k==="rain"){var s=src(),hp=AC.createBiquadFilter();hp.type="highpass";hp.frequency.value=1800;var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=8500;s.connect(hp);hp.connect(lp);lp.connect(out);
+    var s2=src(),l2=AC.createBiquadFilter();l2.type="lowpass";l2.frequency.value=260;var g2=AC.createGain();g2.gain.value=.8;s2.connect(l2);l2.connect(g2);g2.connect(out)}
+  else if(k==="water"){var s=src(),lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=700;lfo(.18,350,lp.frequency);var g=AC.createGain();g.gain.value=.6;lfo(.22,.45,g.gain);s.connect(lp);lp.connect(g);g.connect(out)}
+  else if(k==="fire"){var s=src(),lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=220;var g=AC.createGain();g.gain.value=.7;lfo(3.1,.25,g.gain);lfo(.7,.2,g.gain);s.connect(lp);lp.connect(g);g.connect(out)}
+  else if(k==="room"){var s=src(),lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=180;s.connect(lp);lp.connect(out)}
+  else{var s=src(),f=AC.createBiquadFilter();f.type=o.type||"lowpass";f.frequency.value=o.f||600;f.Q.value=o.q||.7;if(o.sweep)lfo(o.sweep[0],o.sweep[1],f.frequency);s.connect(f);f.connect(out)}
+  out.gain.linearRampToValueAtTime(o.v||.05,t+2.5);
+  return {stop:function(fade){var n=AC.currentTime;try{out.gain.cancelScheduledValues(n);out.gain.setValueAtTime(out.gain.value,n);out.gain.linearRampToValueAtTime(0,n+fade);nodes.forEach(function(x){x.stop(n+fade+.1)})}catch(e){}}};
+}
+ambLayer=ambLayer2;
+var _asOld=ambStop;ambStop=function(L,fade){if(!L||!AC)return;if(L.stop)return L.stop(fade||2);return _asOld(L,fade)};
+/* eventos com ataque, corpo e cauda, e variação a cada vez */
+function aT(f0,f1,dur,v,t,pan,type,trill){var bus=ambBus();if(!bus)return;var o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  if(trill){var tl=AC.createOscillator(),tg=AC.createGain();tl.frequency.value=trill[0];tg.gain.value=trill[1];tl.connect(tg);tg.connect(o.frequency);tl.start(t);tl.stop(t+dur+.05)}
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.015,dur/4));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  var out=g;if(AC.createStereoPanner){var p=AC.createStereoPanner();p.pan.value=pan;g.connect(p);out=p}o.connect(g);out.connect(bus);
+  if(AUD.rev){var r=AC.createGain();r.gain.value=.3;out.connect(r);r.connect(AUD.rev)}o.start(t);o.stop(t+dur+.05)}
+function aN(dur,v,f,type,q,t,pan){var bus=ambBus();if(!bus)return;var s=AC.createBufferSource();s.buffer=ambNoise();var fl=AC.createBiquadFilter();fl.type=type;fl.frequency.value=f;fl.Q.value=q||1;var g=AC.createGain();
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.006,dur/3));g.gain.exponentialRampToValueAtTime(.0001,t+dur);var out=g;if(AC.createStereoPanner){var p=AC.createStereoPanner();p.pan.value=pan;g.connect(p);out=p}
+  s.connect(fl);fl.connect(g);out.connect(bus);s.start(t,Math.random()*3);s.stop(t+dur+.05)}
+function rp(){return Math.random()*1.4-.7}
+var AEV2={
+  passaro:function(){var t=AC.currentTime+Math.random()*.6,p=rp(),k=Math.floor(Math.random()*3),b=2100+Math.random()*1700;
+    if(k===0){for(var i=0;i<3+Math.floor(Math.random()*4);i++)aT(b*(1+Math.random()*.15),b*(1.3+Math.random()*.2),.08+Math.random()*.05,.022,t+i*(.1+Math.random()*.06),p)}
+    else if(k===1)aT(b,b*.9,.55+Math.random()*.4,.018,t,p,"sine",[28+Math.random()*12,b*.08]);
+    else{aT(b*.8,b*.95,.18,.02,t,p);aT(b*.66,b*.7,.26,.018,t+.24,p)}},
+  grilo:function(){var t=AC.currentTime+Math.random()*.5,f=4300+Math.random()*700,p=rp(),reps=2+Math.floor(Math.random()*3);for(var r=0;r<reps;r++)for(var i=0;i<4;i++)aT(f,f*.99,.022,.009,t+r*.32+i*.034,p,"triangle")},
+  coruja:function(){var t=AC.currentTime,p=rp();aT(430,390,.32,.02,t,p);aN(.3,.004,500,"bandpass",3,t,p);aT(410,350,.6,.018,t+.52,p);aN(.5,.003,480,"bandpass",3,t+.52,p)},
+  tilintar:function(){var t=AC.currentTime+Math.random()*.6,f=1500+Math.random()*1200,p=rp();aT(f,null,.6,.009,t,p,"triangle");aT(f*2.76,null,.25,.003,t,p);if(Math.random()<.6)aT(f*1.33,null,.5,.006,t+.07+Math.random()*.05,p,"triangle")},
+  carroca:function(){var t=AC.currentTime,p0=-.8+Math.random()*.4;aN(3,.025,160,"lowpass",.7,t,p0);for(var i=0;i<8;i++)aN(.05,.012,800+Math.random()*400,"bandpass",2,t+.25+i*.32+Math.random()*.05,p0+i*.18)},
+  relogio:function(){var t=AC.currentTime;for(var i=0;i<4;i++){aN(.025,.016,i%2?2100:2900,"bandpass",12,t+i*.5,.35);aT(i%2?1050:1450,null,.05,.004,t+i*.5,.35)}},
+  lareira:function(){var t=AC.currentTime;for(var i=0;i<2+Math.floor(Math.random()*5);i++){var tt=t+Math.random()*1.1;aN(.012+Math.random()*.025,.04,1200+Math.random()*2600,"bandpass",2,tt,-.4+Math.random()*.3);if(Math.random()<.3)aN(.08,.015,500,"bandpass",1.5,tt,-.3)}},
+  chuva:function(){var t=AC.currentTime;for(var i=0;i<14;i++)aN(.006+Math.random()*.01,.012+Math.random()*.02,1800+Math.random()*3800,"bandpass",4,t+Math.random(),rp())},
+  gota:function(){var t=AC.currentTime+Math.random()*.6,f=700+Math.random()*900;aT(f,f*1.8,.07,.016,t,rp())},
+  agua:function(){var t=AC.currentTime,p=rp();for(var i=0;i<2+Math.floor(Math.random()*3);i++){var f=260+Math.random()*260;aT(f,f*2.4,.1+Math.random()*.05,.016,t+i*.15+Math.random()*.1,p)}},
+  sino:function(){var t=AC.currentTime,f=392,p=.5;[[1,.014,4],[2.76,.005,2.2],[5.4,.002,1],[.5,.006,5]].forEach(function(x){aT(f*x[0],null,x[2],x[1],t,p)})},
+  rajada:function(){var t=AC.currentTime;aN(3.2,.03,700+Math.random()*500,"bandpass",1.2,t,rp())},
+  uivo:function(){var t=AC.currentTime;aN(3.5,.022,1000+Math.random()*400,"bandpass",4,t,rp())}
+};
+Object.keys(AEV2).forEach(function(k){AEV[k]=AEV2[k]});
+var _asc22=ambScene;
+ambScene=function(){
+  var sc=_asc22();if(!sc)return sc;var k=sc.key.split("|")[0],night=sc.key.split("|")[1]==="n",w=wxOf().n,se=seasonOf(S.day).id,lay=[],ev=[];
+  if(k==="cid"){lay.push({k:"babble",n:night?2:5,v:night?.018:.05});lay.push({k:"wind",v:.025});if(!night)ev.push(["tilintar",.12],["carroca",.04],["sino",.006],["passaro",.05]);else ev.push(["grilo",.12])}
+  else if(k==="int"){lay.push({k:"room",v:.03});if(night||se==="inv")lay.push({k:"fire",v:.05});ev.push(["relogio",.25],["lareira",night||se==="inv"?.45:.08])}
+  else if(k==="flo"){lay.push({k:"wind",v:.03});lay.push({k:"water",v:.02});if(night)ev.push(["grilo",.55],["coruja",.025]);else ev.push(["passaro",.4],["agua",.06])}
+  else if(k==="agu"){lay.push({k:"water",v:.06});lay.push({k:"babble",n:night?1:3,v:night?.01:.03});ev.push(["agua",.25],["gota",.08]);if(!night)ev.push(["tilintar",.06],["sino",.006])}
+  else if(k==="des"){lay.push({k:"wind",v:.055});ev.push(["uivo",.03],["rajada",.05])}
+  else if(k==="fri"){lay.push({k:"wind",v:.05});lay.push({type:"bandpass",f:1300,q:8,v:.012,sweep:[.07,300]});if(!night)ev.push(["carroca",.02],["sino",.006]);ev.push(["rajada",.04])}
+  else{lay.push({k:"wind",v:.035});ev.push([night?"grilo":"passaro",night?.3:.2])}
+  if(w==="Chuva fina"){lay.push({k:"rain",v:.06});ev=ev.filter(function(e){return e[0]!=="passaro"&&e[0]!=="grilo"});ev.push(["chuva",1],["gota",.2])}
+  if(w==="Vento frio"){lay.push({k:"wind",v:.035});ev.push(["rajada",.05])}
+  if(w==="Neblina")lay.forEach(function(x){x.v*=.7});
+  sc.lay=lay;sc.ev=ev;return sc;
+};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

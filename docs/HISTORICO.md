@@ -421,3 +421,14 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - **Transição de tela**: cada tela entra com um fade curto (desliga no modo calmo).
 - Correção: `ambStop` sem contexto de áudio (trocar de aba antes do primeiro som).
 - Teste novo: `tests/v21_ambiente.js` (cenas, render com pico e RMS, Ajustes, céu); entrou no `tests/ci.sh`.
+
+## Versão 2.2 — trilha "Horas II" e ambiência refeita
+- **Trilha nova** (`H2`): 8 temas compostos de 16 compassos (parte A e parte B), escritos à mão em notação compacta (`"semitom/duração"` por compasso, acordes por grau):
+  Livro aberto (título, Lá menor), Aurora (Ré maior), Feira de Irlam (dia na cidade, Sol maior), Trilha do lago (dia na natureza, Fá com toque lídio), Ocaso (Mi bemol com sétimas), Noturno (Mi menor), Volta (Retornos, Si menor com segunda frígia) e Luta (Ré menor, em marcha).
+  - O **motivo do Retorno** (Lá, Mi, Ré, Dó) está em todos: inteiro no título, pela metade no Noturno, partido na Volta, em marcha na Luta, e como eco de sinos na volta de respiro.
+  - **Instrumentos sintetizados por função** (`INS`): harpa e alaúde dedilhados (filtro que fecha), piano elétrico e caixinha de música por FM, sinos com parciais inarmônicas, flauta com vibrato atrasado e sopro, violoncelo e naipe de cordas desafinados com vibrato, coral com três formantes, staccato e metais na luta, baixo, bumbo, taiko, chocalho, aro e relógio.
+  - **Arranjo contra cansaço**: 1ª volta com o instrumento principal, 2ª com o segundo instrumento + arpejo + contracanto, 3ª respira (só harmonia e o motivo nos sinos). Nos chefes, a luta ganha coral, metais dobrados e taiko em dobro. Com a mente baixa no Retornos, a melodia desafina de leve.
+  - **Mixagem**: a música não passa mais pelo filtro de 2,4 kHz (cadeia própria com corte de grave abaixo de 38 Hz, prateleira suave nos agudos e sala de concerto com pré-atraso). Baixo uma oitava acima para soar no alto-falante do celular (grave de 8–22% da energia; 37% na luta, de propósito).
+  - Renders: RMS entre −30 e −36 dBFS, sem silêncios nem clipping; custo de 0,1–0,5 ms por passo.
+- **Ambiência refeita** (`ambLayer2`, `AEV2`): murmúrio de gente com "sílabas" (formantes que andam), vento em duas faixas com rajadas, chuva com chiado, ronco e pingos espalhados, água batendo, lareira com grave e estalos, ar de dentro de casa; pássaros de três espécies (pios, trinado, chamado de duas notas), grilos com pulsos, coruja com sopro, tilintar com parcial metálica, carroça que passa de um lado ao outro, relógio tique-taque com caixa, sino de igreja longo. Volume ~5–8 dB abaixo da música.
+- Teste novo: `tests/v22_trilha.js` (render de cada tema e cena com pico, RMS e porcentagem de grave; `SEC=28` gera a audição completa); entrou no `tests/ci.sh`.
