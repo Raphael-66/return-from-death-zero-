@@ -1220,6 +1220,23 @@ html.calm #pro2 .pin,html.calm .rgcard .rgpic.ill .embbig{animation:none}
 .new20 .n20l>div{display:flex;gap:12px;align-items:flex-start}.new20 .n20l i{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--ink2);border:1px solid var(--line);color:var(--gold)}
 .new20 .n20l i svg{width:66%;height:66%}.new20 .n20l b{display:block;font-family:"Cardo",serif;font-size:17px}.new20 .n20l span{font-size:14px;color:var(--mute);line-height:1.45}
 .new20 .n20l span b{color:var(--paper)}
+.hero49 .hsky{overflow:hidden}
+.wx21{position:absolute;inset:0;pointer-events:none}
+.wx21 i{position:absolute;display:block}
+.wx21.rain i{top:-20%;width:1.2px;height:16px;background:linear-gradient(transparent,rgba(190,215,255,.7));animation:rain21 1s linear infinite;transform:rotate(12deg)}
+@keyframes rain21{to{transform:translate(-26px,180px) rotate(12deg)}}
+.wx21.snow i{top:-10%;width:var(--s,3px);height:var(--s,3px);border-radius:50%;background:#f3ead8;opacity:.85;animation:snow21 6s linear infinite}
+@keyframes snow21{0%{transform:translate(0,0)}50%{transform:translate(10px,90px)}100%{transform:translate(-6px,190px)}}
+.wx21.fly i{width:4px;height:4px;border-radius:50%;background:#f6dc9c;box-shadow:0 0 8px 2px rgba(246,220,156,.7);animation:fly21 5s ease-in-out infinite}
+@keyframes fly21{0%,100%{transform:translate(0,0);opacity:.15}30%{opacity:1}50%{transform:translate(14px,-10px);opacity:.9}80%{transform:translate(-8px,6px);opacity:.3}}
+.wx21.mote i{width:3px;height:3px;border-radius:50%;background:rgba(246,220,156,.75);animation:mote21 9s ease-in-out infinite}
+@keyframes mote21{0%,100%{transform:translate(0,0);opacity:0}20%{opacity:.8}60%{transform:translate(22px,-14px);opacity:.5}}
+.wx21.fog{background:linear-gradient(90deg,transparent,rgba(220,220,235,.16),transparent);animation:fog21 14s ease-in-out infinite alternate}
+@keyframes fog21{from{transform:translateX(-30%)}to{transform:translateX(30%)}}
+.screen:not([hidden]){animation:scr21 .28s ease both}
+@keyframes scr21{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+html.calm .screen:not([hidden]){animation:none}
+@media (prefers-reduced-motion:reduce){.wx21 i,.wx21.fog{animation:none;display:none}}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -9709,7 +9726,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Versão 2.0 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Versão 2.1 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -13348,7 +13365,7 @@ var LOGO50='<svg viewBox="0 0 512 512" aria-hidden="true"><defs>'+
  '<circle cx="300" cy="150" r="3.5" fill="#fff6e3"/><path d="M300 136v28M286 150h28" stroke="#fff6e3" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
 LOGO_SVG=LOGO50;
 (function(){var c=document.querySelector("#title .clock.logo");if(c)c.innerHTML=LOGO50})();
-(function(){var v=$("#verLine");if(v)v.textContent="Versão 2.0 · funciona offline"})();
+(function(){var v=$("#verLine");if(v)v.textContent="Versão 2.1 · funciona offline"})();
 
 /* ---------- Som: trilha "Horas" — temas compostos por hora e lugar, com o motivo do Retorno (Lá Mi Ré Dó) ----------
    Cada tema tem 8 compassos de colcheias (64 passos): acorde, baixo, melodia escrita, arpejo e sinos.
@@ -14035,6 +14052,110 @@ function title20(){
 }
 var _tt20=toTitle;toTitle=function(){var r=_tt20.apply(this,arguments);title20();return r};
 setTimeout(title20,0);
+
+/* ===== Versão 2.1: som ambiente e o lugar vivo =====
+   Ambiência sintetizada (sem arquivos): camadas contínuas (vento, chuva, gente, água, lareira) + eventos soltos
+   (pássaros, grilos, coruja, tilintar, carroça, relógio, gotas), escolhidos pelo lugar, hora e clima.
+   Barramento próprio (AUD.amb) direto no compressor, com volume em Ajustes. Só toca no hub do Modo Livre. */
+var AMBP={casa:"int",vila:"cid",capital:"cid",pristella:"agu",vollachia:"fri",floresta:"flo",santuario:"flo",torre:"des"};
+var AMB={key:"",lay:[],nb:null,t:null,ev:0};
+function ambOn(){return SET.amb!==false}
+function ambVol(){var v=SET.ambv==null?.55:+SET.ambv;return Math.max(0,Math.min(1,v))*3.6}
+function ambBus(){var A=aud();if(!A)return null;if(!A.amb){A.amb=AC.createGain();A.amb.gain.value=ambVol();A.amb.connect(A.comp)}return A.amb}
+function ambNoise(){if(AMB.nb)return AMB.nb;var len=AC.sampleRate*4,b=AC.createBuffer(2,len,AC.sampleRate);for(var c=0;c<2;c++){var d=b.getChannelData(c),last=0;for(var i=0;i<len;i++){var w=Math.random()*2-1;d[i]=w}}AMB.nb=b;return b}
+/* uma camada contínua: ruído filtrado com respiração lenta */
+function ambLayer(o){
+  var bus=ambBus();if(!bus)return null;var t=AC.currentTime;
+  var s=AC.createBufferSource();s.buffer=ambNoise();s.loop=true;s.loopStart=Math.random()*2;
+  var f=AC.createBiquadFilter();f.type=o.type||"lowpass";f.frequency.value=o.f||600;f.Q.value=o.q||.7;
+  var f2=null;if(o.lp){f2=AC.createBiquadFilter();f2.type="lowpass";f2.frequency.value=o.lp}
+  var g=AC.createGain();g.gain.value=0;
+  var lfo=AC.createOscillator(),lg=AC.createGain();lfo.frequency.value=o.lf||.07;lg.gain.value=(o.v||.05)*(o.dep||.45);lfo.connect(lg);lg.connect(g.gain);
+  var sw=null;if(o.sweep){sw=AC.createOscillator();var sg=AC.createGain();sw.frequency.value=o.sweep[0];sg.gain.value=o.sweep[1];sw.connect(sg);sg.connect(f.frequency);sw.start()}
+  s.connect(f);if(f2){f.connect(f2);f2.connect(g)}else f.connect(g);g.connect(bus);
+  g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(o.v||.05,t+2.5);s.start(t,Math.random()*3);lfo.start(t);
+  return {s:s,g:g,l:lfo,sw:sw,v:o.v||.05};
+}
+function ambStop(L,fade){if(!L||!AC)return;var t=AC.currentTime;try{L.g.gain.cancelScheduledValues(t);L.g.gain.setValueAtTime(L.g.gain.value,t);L.g.gain.linearRampToValueAtTime(0,t+(fade||2));L.s.stop(t+(fade||2)+.1);L.l.stop(t+(fade||2)+.1);if(L.sw)L.sw.stop(t+(fade||2)+.1)}catch(e){}}
+/* eventos soltos */
+function ambTone(f0,f1,dur,v,type,t,pan){
+  var bus=ambBus();if(!bus)return;t=t||AC.currentTime;var o=AC.createOscillator(),g=AC.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f0,t);if(f1)o.frequency.exponentialRampToValueAtTime(f1,t+dur);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.02,dur/4));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  var out=g;if(AC.createStereoPanner){var p=AC.createStereoPanner();p.pan.value=pan==null?(Math.random()*1.4-.7):pan;g.connect(p);out=p}
+  o.connect(g);out.connect(bus);if(AUD.rev){var r=AC.createGain();r.gain.value=.25;out.connect(r);r.connect(AUD.rev)}o.start(t);o.stop(t+dur+.05);
+}
+function ambBurst(dur,v,f,type,t,pan){
+  var bus=ambBus();if(!bus)return;t=t||AC.currentTime;var s=AC.createBufferSource();s.buffer=ambNoise();var fl=AC.createBiquadFilter();fl.type=type||"bandpass";fl.frequency.value=f;fl.Q.value=1;
+  var g=AC.createGain();g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+Math.min(.01,dur/3));g.gain.exponentialRampToValueAtTime(.0001,t+dur);
+  var out=g;if(AC.createStereoPanner){var p=AC.createStereoPanner();p.pan.value=pan==null?(Math.random()*1.2-.6):pan;g.connect(p);out=p}
+  s.connect(fl);fl.connect(g);out.connect(bus);s.start(t,Math.random()*3);s.stop(t+dur+.05);
+}
+var AEV={
+  passaro:function(){var t=AC.currentTime,b=2200+Math.random()*1800,n=2+Math.floor(Math.random()*4),p=Math.random()*1.4-.7;for(var i=0;i<n;i++)ambTone(b*(1+Math.random()*.25),b*(1.15+Math.random()*.3),.09+Math.random()*.06,.018,"sine",t+i*(.12+Math.random()*.08),p)},
+  grilo:function(){var t=AC.currentTime,f=4200+Math.random()*600,p=Math.random()*1.4-.7;for(var i=0;i<6+Math.floor(Math.random()*6);i++)ambTone(f,null,.035,.006,"triangle",t+i*.055,p)},
+  coruja:function(){var t=AC.currentTime,p=Math.random()-.5;ambTone(420,380,.35,.016,"sine",t,p);ambTone(400,350,.55,.014,"sine",t+.5,p)},
+  tilintar:function(){var t=AC.currentTime,f=1600+Math.random()*900;ambTone(f,null,.5,.008,"triangle",t);if(Math.random()<.5)ambTone(f*1.5,null,.4,.005,"triangle",t+.08)},
+  carroca:function(){var t=AC.currentTime;ambBurst(2.4,.02,180,"lowpass",t,Math.random()-.5);for(var i=0;i<6;i++)ambBurst(.05,.01,900,"bandpass",t+.3+i*.3)},
+  relogio:function(){var t=AC.currentTime;for(var i=0;i<4;i++)ambBurst(.02,.012,i%2?2600:3200,"bandpass",t+i,.3)},
+  lareira:function(){var t=AC.currentTime;for(var i=0;i<3+Math.floor(Math.random()*4);i++)ambBurst(.03+Math.random()*.04,.03,1400+Math.random()*1800,"bandpass",t+Math.random()*1.4,-.4+Math.random()*.3)},
+  gota:function(){var t=AC.currentTime;for(var i=0;i<2+Math.floor(Math.random()*3);i++){var f=900+Math.random()*900;ambTone(f,f*1.6,.06,.012,"sine",t+Math.random()*.9)}},
+  agua:function(){var t=AC.currentTime;for(var i=0;i<3;i++){var f=300+Math.random()*250;ambTone(f,f*2.2,.12,.012,"sine",t+i*.14+Math.random()*.1)}},
+  sino:function(){var t=AC.currentTime;ambTone(523,null,2.4,.01,"sine",t,.2);ambTone(1046,null,1.6,.004,"sine",t,.2)},
+  uivo:function(){var t=AC.currentTime;ambBurst(3,.018,1100,"bandpass",t,Math.random()-.5)}
+};
+/* o que toca em cada cena: camadas e chance de eventos por segundo */
+function ambScene(){
+  if(!S||S.mode!=="free")return null;var loc=L().loc,k=AMBP[loc]||"cam",h=S.h%24,night=h>=19.5||h<5,w=wxOf().n,se=seasonOf(S.day).id;
+  var lay=[],ev=[];
+  var wind={f:520,v:.035,lf:.06};
+  if(k==="cid"){lay.push({type:"bandpass",f:520,q:.6,v:night?.012:.04,lf:.11,dep:.5});lay.push(wind);if(!night){ev.push(["tilintar",.06],["carroca",.03],["sino",.008])}else ev.push(["grilo",.05])}
+  else if(k==="int"){lay.push({f:260,v:.018,lf:.05});ev.push(["relogio",.08],["lareira",night||se==="inv"?.22:.06])}
+  else if(k==="flo"){lay.push({f:700,v:.03,lf:.05});lay.push({type:"bandpass",f:650,q:.4,v:.018,lf:.04});if(night)ev.push(["grilo",.35],["coruja",.02]);else ev.push(["passaro",.28],["agua",.05])}
+  else if(k==="agu"){lay.push({type:"bandpass",f:620,q:.45,v:.035,lf:.08});lay.push({type:"bandpass",f:480,q:.6,v:night?.01:.03,lf:.12});ev.push(["agua",.18],["gota",.05]);if(!night)ev.push(["tilintar",.04],["sino",.006])}
+  else if(k==="des"){lay.push({type:"bandpass",f:900,q:1.2,v:.04,lf:.04,sweep:[.05,500]});ev.push(["uivo",.02])}
+  else if(k==="fri"){lay.push({type:"bandpass",f:1300,q:6,v:.012,lf:.05,sweep:[.07,300]});lay.push({f:420,v:.045,lf:.05});if(!night)ev.push(["carroca",.02],["sino",.006])}
+  else{lay.push(wind);ev.push([night?"grilo":"passaro",.08])}
+  if(w==="Chuva fina"){lay.push({type:"highpass",f:1400,lp:7000,v:.05,lf:.2,dep:.15});ev=ev.filter(function(e){return e[0]!=="passaro"});ev.push(["gota",.25])}
+  if(w==="Vento frio")lay.push({type:"bandpass",f:800,q:2,v:.03,lf:.08,sweep:[.06,300]});
+  if(w==="Neblina")lay.forEach(function(x){x.v*=.75});
+  if(se==="inv"&&k!=="int")lay.push({type:"bandpass",f:1100,q:5,v:.008,lf:.05,sweep:[.05,250]});
+  var key=k+"|"+(night?"n":"d")+"|"+w+"|"+se;
+  return {key:key,lay:lay,ev:ev};
+}
+function ambActive(){return ambOn()&&S&&S.mode==="free"&&!$("#hub").hidden&&!B&&!document.hidden&&!(EP&&EP.on)}
+function ambTick(){
+  try{
+    if(!AC||AC.state!=="running"){return}
+    var sc=ambActive()?ambScene():null,key=sc?sc.key:"";
+    if(key!==AMB.key){AMB.lay.forEach(function(L){ambStop(L,2.2)});AMB.lay=[];AMB.key=key;if(sc)AMB.lay=sc.lay.map(ambLayer).filter(Boolean)}
+    if(sc)sc.ev.forEach(function(e){if(Math.random()<e[1]&&AEV[e[0]])AEV[e[0]]()});
+  }catch(e){}
+}
+setInterval(ambTick,1000);
+document.addEventListener("visibilitychange",function(){if(document.hidden){AMB.lay.forEach(function(L){ambStop(L,.3)});AMB.lay=[];AMB.key=""}});
+/* Ajustes: liga/desliga e volume */
+var _psAmb=paneSet;
+paneSet=function(p){
+  _psAmb(p);
+  try{var on=ambOn(),v=Math.round((SET.ambv==null?.55:+SET.ambv)*100);
+    var h='<div class="item'+(on?" got":"")+'" id="ambRow"><div><b>Som ambiente</b><span>Vento, chuva, gente na rua, pássaros, grilos e lareira. Muda com o lugar, a hora e o clima.</span><div class="volrow"><span class="fine" style="margin:0">Volume</span><input type="range" min="0" max="100" value="'+v+'" id="ambV" aria-label="Volume do som ambiente"></div></div><button class="btn small" id="ambTg">'+(on?"Ligado":"Desligado")+'</button></div>';
+    var mr=p.querySelector("#musV");var row=mr&&mr.closest(".item");if(row)row.insertAdjacentHTML("afterend",h);else p.insertAdjacentHTML("beforeend",h);
+    $("#ambTg").onclick=function(e){e.stopPropagation();SET.amb=!ambOn();gset("rpm_set",SET);if(!SET.amb){AMB.lay.forEach(function(L){ambStop(L,.5)});AMB.lay=[];AMB.key=""}sfx("ok");paneSet(p)};
+    var r=$("#ambV");r.oninput=function(){SET.ambv=+r.value/100;if(AUD&&AUD.amb)AUD.amb.gain.setTargetAtTime(ambVol(),AC.currentTime,.1)};r.onchange=function(){gset("rpm_set",SET)};
+  }catch(e){}
+};
+/* ---------- o lugar vivo: clima animado no céu do cabeçalho ---------- */
+function sky21(){
+  var w=wxOf().n,h=S.h%24,night=h>=19.5||h<5,se=seasonOf(S.day).id,nat=["floresta","santuario"].indexOf(L().loc)>=0,i,s="";
+  if(w==="Chuva fina"){s+='<span class="wx21 rain">';for(i=0;i<22;i++)s+='<i style="left:'+((i*4.7+Math.random()*3)%100).toFixed(1)+'%;animation-delay:-'+(Math.random()*1.2).toFixed(2)+'s;animation-duration:'+(0.7+Math.random()*.5).toFixed(2)+'s"></i>';s+='</span>'}
+  else if(se==="inv"){s+='<span class="wx21 snow">';for(i=0;i<18;i++)s+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;animation-delay:-'+(Math.random()*6).toFixed(2)+'s;animation-duration:'+(4+Math.random()*4).toFixed(2)+'s;--s:'+(2+Math.random()*2.5).toFixed(1)+'px"></i>';s+='</span>'}
+  else if(night&&(nat||se==="ver")){s+='<span class="wx21 fly">';for(i=0;i<9;i++)s+='<i style="left:'+(8+Math.random()*84).toFixed(1)+'%;top:'+(30+Math.random()*55).toFixed(1)+'%;animation-delay:-'+(Math.random()*5).toFixed(2)+'s"></i>';s+='</span>'}
+  else if(!night){s+='<span class="wx21 mote">';for(i=0;i<8;i++)s+='<i style="left:'+(Math.random()*100).toFixed(1)+'%;top:'+(20+Math.random()*60).toFixed(1)+'%;animation-delay:-'+(Math.random()*9).toFixed(2)+'s"></i>';s+='</span>'}
+  if(w==="Neblina")s+='<span class="wx21 fog"></span>';
+  return s;
+}
+var _h49=hero49;
+hero49=function(){var h=_h49();try{if(h&&!document.documentElement.classList.contains("calm"))h=h.replace('<i class="hz2"></i></div>','<i class="hz2"></i>'+sky21()+'</div>')}catch(e){}return h};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

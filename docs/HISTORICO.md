@@ -410,3 +410,14 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - **Selo 2.0** no título e tela **Novidades da 2.0** (uma vez, para quem já jogava; `META.v20`).
 - **Testes automáticos no GitHub** (`.github/workflows/testes.yml` + `tests/ci.sh`): sintaxe, 9 testes e monkey nos dois modos a cada envio na `main`.
 - O harness marca o prólogo e as novidades como vistos (testes antigos começam direto); `tests/v20_versao.js` testa o jogador novo.
+
+## Versão 2.1 — som ambiente e o lugar vivo
+- **Ambiência sintetizada** (sem arquivos, offline): camadas contínuas de ruído filtrado que respiram (vento, chuva, murmúrio de gente, água, ar de dentro de casa) + eventos soltos com posição no estéreo (`AEV`: pássaros, grilos, coruja, tilintar, carroça, sino, relógio, lareira, gotas, água, uivo do vento).
+  - Cenas por tipo de lugar (`AMBP`): cidade (Irlam, Capital), mansão, floresta (lago, Santuário), água (Pristella), deserto (Torre), frio (Vollachia). Muda de dia para a noite (pássaros → grilos e coruja; a rua esvazia; a lareira acende), com o clima (chuva por cima de tudo, vento frio, neblina abafa) e no inverno (assobio de vento).
+  - Barramento próprio (`AUD.amb`) direto no compressor, fora do filtro da música; troca de cena com fade de 2 s; só toca no hub do Modo Livre (para na batalha, no Retornos, nas canções de encerramento e com a aba escondida).
+  - Ajustes: "Som ambiente" com liga/desliga e volume (`SET.amb`, `SET.ambv`).
+  - Render offline das 8 cenas: RMS entre −34 e −40 dBFS, picos abaixo de −18 dBFS (por baixo da música).
+- **Céu vivo** no cabeçalho do lugar (`sky21`): chuva, neve no inverno, vaga-lumes nas noites de natureza e de verão, poeira de luz de dia, névoa. Desliga no modo calmo e com "reduzir movimento".
+- **Transição de tela**: cada tela entra com um fade curto (desliga no modo calmo).
+- Correção: `ambStop` sem contexto de áudio (trocar de aba antes do primeiro som).
+- Teste novo: `tests/v21_ambiente.js` (cenas, render com pico e RMS, Ajustes, céu); entrou no `tests/ci.sh`.

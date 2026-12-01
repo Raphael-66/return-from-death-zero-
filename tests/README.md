@@ -38,6 +38,7 @@ node tests/harness.js tests/v51_fosseis.js   # saves antigos carregam e rodam o 
 node tests/harness.js tests/v51_hub_rolagem.js   # o hub abre no topo e não pula sozinho
 node tests/harness.js tests/v52_cenas.js   # cenas de coração dos amigos
 node tests/harness.js tests/v20_versao.js   # versão 2.0: prólogo, brasões, figuras, selo e novidades
+node tests/harness.js tests/v21_ambiente.js   # som ambiente: cenas, render com pico/RMS, Ajustes, céu vivo
 bash tests/ci.sh   # bateria rápida do GitHub Actions (falha em qualquer erro)
 node tests/harness.js tests/v53_fazenda.js   # fazenda: compra, obras, lavoura, equipe, animais, vendas
 node tests/harness.js tests/v53_sim.js   # economia da fazenda por 84 dias (4 perfis)

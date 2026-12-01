@@ -27,7 +27,8 @@ PWA de um arquivo, offline, celular de 390 px como referência, saves antigos se
 | 2c (Atualização 50) | identidade "Livro de Horas": paleta, fontes embutidas, ícones, trilha composta por hora, hub do Modo Livre mais direto | feita |
 | 3 (Atualizações 52–53) | Modo Livre: cenas de coração dos amigos e a fazenda completa | feita |
 | 4 (Versão 2.0) | "O livro ganha rosto": iluminuras, prólogo jogável, selo 2.0 e testes automáticos no GitHub | feita |
-| 5 | fundação técnica: dividir o código em partes com build de um arquivo; sons de ambiente por lugar | proposta |
+| 5 (Versão 2.1) | som ambiente por lugar, hora e clima; céu vivo no cabeçalho | feita |
+| 6 | fundação técnica: dividir o código em partes com build de um arquivo | proposta |
 
 ## Registro de decisões
 - 2026-11-30 — Rodada 1 foca no Retornos (modo principal) em vez de espalhar polimento pelo jogo todo. Motivo: é o que todo jogador vê primeiro e mais vezes. Descartado: polir todas as telas ao mesmo tempo (escopo).
@@ -41,3 +42,4 @@ PWA de um arquivo, offline, celular de 390 px como referência, saves antigos se
 - 2026-11-30 — Rodada 3 (QA): lição registrada como regra: **o evento "toggle" também dispara quando o código abre uma gaveta**; toda rolagem automática precisa vir de um toque do jogador. Teste novo "abre no topo e não pula" entra na suíte.
 - 2026-12-01 — **Versão 2.0 = "O livro ganha rosto".** Diagnóstico jogando: a carta do Retornos, a batalha e as listas mostravam só iniciais; o novo jogador não vivia a morte e o retorno logo de cara. Decisão: brasões e figuras originais em SVG (símbolos, nunca retratos de personagens da obra) e prólogo jogável curto. Descartado nesta versão: dividir o código em módulos (risco alto para saves e para as 50 camadas de envoltório; vira rodada própria) e ambiência sonora por lugar (custo médio, impacto menor que o rosto do jogo).
 - 2026-12-01 — Testes passam a rodar sozinhos no GitHub a cada envio (`tests/ci.sh`). Lição: um sistema de primeira vez (prólogo) muda o caminho de todos os testes antigos que começam do zero; o harness agora marca o que é "primeira vez" como visto, e um teste próprio cobre o jogador novo.
+- 2026-12-01 — Versão 2.1: ambiência sintetizada em vez de gravações (mantém o arquivo único e offline). Lição: nomes de variáveis de camada colidem com o tempo (`_ps21` já existia); camadas novas usam nomes descritivos (`_psAmb`).

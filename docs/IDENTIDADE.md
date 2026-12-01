@@ -66,3 +66,6 @@ Grade de 24 px, traço de 1,6, pontas redondas, um preenchimento leve (`.f`) par
 - **Brasões de personagem** (`EMB`): símbolo de traço único (2,6 na grade de 48), pontas redondas, em tinta escura sobre a cor da pessoa (listas) ou na cor da pessoa sobre medalhão de tinta com anel pontilhado de ouro e quatro losangos (carta). Regra: **símbolo, nunca retrato**. Nada de rosto, roupa ou penteado dos personagens da obra.
 - **Figuras de inimigos** (`FIG`): silhuetas cheias em marfim, olhos em rubi (a única cor de perigo), dentro do emblema da batalha.
 - **Prólogo**: cada cena tem uma cor de luz (loja fria e branca, rua ao entardecer, praça dourada, beco azul-escuro, morte em rubi, fim em tinta e ouro) e uma silhueta simples.
+
+## Som ambiente (Versão 2.1)
+Frase: **"o lugar respira por baixo da música".** Ambiência é cama, não tema: ruído filtrado que respira devagar e poucos eventos espalhados no estéreo. Cada tipo de lugar tem uma assinatura (cidade = murmúrio e tilintar; mansão = relógio e lareira; floresta = pássaros de dia, grilos à noite; água = bolhas; deserto = vento que varre; frio = assobio). Nível ~10–15 dB abaixo da música. Nada de loop curto: os eventos são sorteados a cada segundo.
