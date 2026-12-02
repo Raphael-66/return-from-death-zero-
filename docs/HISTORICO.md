@@ -455,3 +455,11 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - `MG.memory` aceita símbolos e cores próprios (`o.runes`, `o.cols`).
 - Estado do dia em `PF.fe2` (zera sozinho no dia seguinte); saves antigos não mudam.
 - Teste novo: `tests/v54_festivais.js` (entrou no `tests/ci.sh`).
+
+## Atualização 55 — som corrigido e aviso de festival ao acordar
+- **Som "esquisito"** (vídeo do dono, Trilha do lago na floresta). O espectrograma mostrou duas causas:
+  1. **A sala da 2.3 soava metálica e tremida**: 4 atrasos curtos (31–46 ms) realimentados, sem difusão, viram um "flanger" em toda a música (listras finas verticais). Trocada por convolução **curta e mono** (1,5 s, um canal, com pré-atraso, corte de grave e estéreo por um atraso de 13 ms). O reverb dos efeitos virou o mesmo tipo (1,1 s mono). Custo: 59 ms por segundo de áudio no render (antes da 2.3 eram 158; com a rede de atrasos, 81).
+  2. **Acordes embolados no grave**: o colchão de cordas dobrava notas para perto da tônica (a sétima caía meio tom abaixo dela). Agora o acorde é aberto na região média (de Lá3 a Mi5), sem a tônica nos acordes de 4 notas e sem notas a menos de um tom. Cordas com serra + triângulo e filtro mais fechado, colchão mais baixo, baixo mais curto e mais baixo.
+  - Resultado na Trilha do lago: o grave embolado (80–300 Hz) ficou 10 dB abaixo da melodia (antes, 4 dB); Feira e Ocaso, ~7 dB.
+- **Aviso de festival ao acordar** (`fwakeShow`): no dia do festival, depois do resumo da manhã, uma tela mostra a praça desenhada, o horário (abre às 16h, o grande momento às 20h), a lembrança do ano e um botão "Ir para Irlam" (ou "Entrar na festa"). Uma vez por dia (`PF.fwake`), com um acorde de alaúde e sino.
+- `tests/v54_festivais.js` ganhou o aviso (aparece, leva a Irlam, não repete, não aparece em dia comum).

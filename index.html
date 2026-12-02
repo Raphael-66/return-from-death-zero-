@@ -1268,6 +1268,13 @@ html.calm .screen:not([hidden]){animation:none}
 .act.f2gate{border-color:#e2b867;box-shadow:inset 0 0 0 1px #e2b867}
 html.calm #f2 *{animation:none!important}
 @media (prefers-reduced-motion:reduce){#f2 .f2pet,#f2 .f2lan,#f2 .f2spark,#f2 .f2p,#f2 .f2fl,#f2 .f2lt{animation:none}}
+.fw55{text-align:center}.fw55 .fwk{margin:0;font-size:13px;letter-spacing:.06em;color:var(--fc)}
+.fw55 h2{margin:4px 0 8px;font-family:"Cardo",serif;font-weight:400;font-size:22px;line-height:1.2}.fw55 h2 b{font-size:30px;font-weight:400;color:var(--fc)}
+.fw55 .fwpic{border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 18px 40px -22px var(--fc);pointer-events:none}.fw55 .fwpic svg{display:block;width:100%;height:auto}
+.fw55 .fwl{display:flex;flex-direction:column;gap:10px;margin:12px 0;text-align:left}.fw55 .fwl>div{display:flex;gap:12px;align-items:flex-start}
+.fw55 .fwl i{flex:none;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink2);border:1px solid var(--fc);color:var(--fc)}
+.fw55 .fwl b{display:block;font-family:"Cardo",serif;font-size:17px;font-weight:400}.fw55 .fwl span{font-size:14px;color:var(--mute);line-height:1.45}.fw55 .fwl span b{color:var(--paper)}
+.fw55 .btn{width:100%;margin-top:6px}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -14203,15 +14210,14 @@ function m2Init(){
     var sh=AC.createBiquadFilter();sh.type="highshelf";sh.frequency.value=7000;sh.gain.value=-3;
     var lc=AC.createBiquadFilter();lc.type="highpass";lc.frequency.value=38;
     var mk=AC.createGain();mk.gain.value=1.4;AUD.mus.connect(lc);lc.connect(sh);sh.connect(mk);mk.connect(AUD.comp);
-    /* sala leve: 4 linhas de atraso com realimentação filtrada (custo mínimo no celular), espalhadas em estéreo */
-    var send=AC.createGain();send.gain.value=1;var pd=AC.createDelay(.2);pd.delayTime.value=.024;send.connect(pd);
-    var mg=AC.createChannelMerger(2),wg=AC.createGain();wg.gain.value=.42;mg.connect(wg);wg.connect(AUD.mus);
-    [[.0313,.80],[.0371,.79],[.0411,.78],[.0457,.77]].forEach(function(x,i){var dl=AC.createDelay(.1);dl.delayTime.value=x[0];var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=3600;var fb=AC.createGain();fb.gain.value=x[1];
-      pd.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);lp.connect(mg,0,i%2)});
-    M2.hall=mg;M2.send=send;M2.ok=true;
-    /* reverb dos efeitos mais curto (2,6 s → 1,4 s): menos processamento contínuo no celular */
-    try{var rl=Math.floor(AC.sampleRate*1.4),rb=AC.createBuffer(2,rl,AC.sampleRate);for(var rc=0;rc<2;rc++){var rd=rb.getChannelData(rc);for(var ri=0;ri<rl;ri++)rd[ri]=(Math.random()*2-1)*Math.pow(1-ri/rl,2.6)}
-      var nr=AC.createConvolver();nr.buffer=rb;var nw=AC.createGain();nw.gain.value=.5;nr.connect(nw);nw.connect(AUD.comp);AUD.rev=nr}catch(e){}
+    /* sala: convolução curta e MONO (1,5 s, um canal). Soa lisa como reverb de verdade e custa pouco no celular.
+       (A rede de atrasos da 2.3 soava metálica e tremida: listras finas no espectrograma.) */
+    function monoIR(sec,shape){var n=Math.floor(AC.sampleRate*sec),b=AC.createBuffer(1,n,AC.sampleRate),d=b.getChannelData(0),lp=0;for(var i=0;i<n;i++){var w=Math.random()*2-1;lp=lp*.6+w*.4;d[i]=lp*Math.pow(1-i/n,shape)*(i<120?i/120:1)}return b}
+    function monoVerb(sec,shape,dest,wet,lpf){var snd=AC.createGain();snd.channelCount=1;snd.channelCountMode="explicit";var cv=AC.createConvolver();cv.channelCount=1;cv.channelCountMode="explicit";cv.buffer=monoIR(sec,shape);
+      var pd=AC.createDelay(.2);pd.delayTime.value=.022;var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=lpf;var hp=AC.createBiquadFilter();hp.type="highpass";hp.frequency.value=180;
+      snd.connect(pd);pd.connect(cv);cv.connect(hp);hp.connect(lp);var mg=AC.createChannelMerger(2),dl=AC.createDelay(.05);dl.delayTime.value=.013;lp.connect(mg,0,0);lp.connect(dl);dl.connect(mg,0,1);var wg=AC.createGain();wg.gain.value=wet;mg.connect(wg);wg.connect(dest);return snd}
+    M2.send=monoVerb(1.5,3.2,AUD.mus,.5,4800);M2.hall=M2.send;M2.ok=true;
+    try{AUD.rev=monoVerb(1.1,3.6,AUD.comp,.55,5200)}catch(e){}
   }catch(e){}
   return M2.ok;
 }
@@ -14238,8 +14244,8 @@ var INS={
    m2Vib(o,t,end,5.2,9,.22);m2Vib(o2,t,end,5.2,9,.22);o.connect(g);o2.connect(g2);g2.connect(g);m2Env(g,t,.07,v,dur-.1,.22);m2Out(g,.38);m2Nz(t,.14,v*.35,"bandpass",f*2,2,.2)},
  cello:function(m,t,d,v){var f=mf(m),dur=Math.max(.3,d),end=t+dur+.6,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1100;lp.Q.value=.8;var g=AC.createGain();
    [-6,6].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);m2Vib(o,t,end,5,14,.3);o.connect(lp)});lp.connect(g);m2Env(g,t,.12,v,dur-.1,.4);m2Out(g,.35)},
- str:function(m,t,d,v){var f=mf(m),dur=Math.max(.4,d),end=t+dur+1.0,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1500;lp.Q.value=.4;var g=AC.createGain();
-   [-8,8].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);m2Vib(o,t,end,4.6+Math.random()*.6,6,.5);o.connect(lp)});lp.connect(g);m2Env(g,t,.9,v*1.2,Math.max(0,dur-.9),.9);m2Out(g,.55)},
+ str:function(m,t,d,v){var f=mf(m),dur=Math.max(.4,d),end=t+dur+1.0,lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=1200;lp.Q.value=.3;var g=AC.createGain();
+   var o1=m2Osc("sawtooth",f,t,end,-5),o2=m2Osc("triangle",f,t,end,5),g2=AC.createGain();g2.gain.value=1.6;m2Vib(o1,t,end,4.8,6,.5);m2Vib(o2,t,end,4.8,6,.5);o1.connect(lp);o2.connect(g2);g2.connect(lp);lp.connect(g);m2Env(g,t,.9,v*.85,Math.max(0,dur-.9),.9);m2Out(g,.55)},
  choir:function(m,t,d,v){var f=mf(m),dur=Math.max(.6,d),end=t+dur+1.5,src=AC.createGain(),g=AC.createGain();
    var oc=m2Osc("sawtooth",f,t,end,0);m2Vib(oc,t,end,4.8,10,.6);oc.connect(src);
    [[760,1.3],[1150,.7]].forEach(function(fm){var b=AC.createBiquadFilter();b.type="bandpass";b.frequency.value=fm[0];b.Q.value=7;var bg=AC.createGain();bg.gain.value=fm[1]*2.2;src.connect(b);b.connect(bg);bg.connect(g)});
@@ -14248,7 +14254,7 @@ var INS={
    var o=m2Osc("sawtooth",f,t,end,0);o.connect(lp);lp.connect(g);m2Env(g,t,.006,v*1.3,0,.2);m2Out(g,.2)},
  brass:function(m,t,d,v){var f=mf(m),dur=Math.max(.2,d),end=t+dur+.4,lp=AC.createBiquadFilter();lp.type="lowpass";lp.Q.value=1.4;lp.frequency.setValueAtTime(500,t);lp.frequency.linearRampToValueAtTime(2300,t+.08);lp.frequency.linearRampToValueAtTime(1500,t+dur);
    var g=AC.createGain();[-5,5].forEach(function(dt){var o=m2Osc("sawtooth",f,t,end,dt);m2Vib(o,t,end,5.5,8,.25);o.connect(lp)});lp.connect(g);m2Env(g,t,.03,v,dur-.05,.18);m2Out(g,.3)},
- bass:function(m,t,d,v){var f=mf(m),dur=Math.max(.3,d),end=t+dur+.5,o=m2Osc("triangle",f,t,end),o2=m2Osc("sine",f*2,t,end),g2=AC.createGain();g2.gain.value=.25;var g=AC.createGain();o.connect(g);o2.connect(g2);g2.connect(g);m2Env(g,t,.02,v,dur*.6,.35);m2Out(g,.08)},
+ bass:function(m,t,d,v){var f=mf(m),dur=Math.max(.3,d),end=t+dur+.5,o=m2Osc("triangle",f,t,end),o2=m2Osc("sine",f*2,t,end),g2=AC.createGain();g2.gain.value=.25;var g=AC.createGain();o.connect(g);o2.connect(g2);g2.connect(g);m2Env(g,t,.02,v,Math.min(dur*.35,1.2),.5);m2Out(g,.08)},
  kick:function(t,v){var o=m2Osc("sine",110,t,t+.4);o.frequency.exponentialRampToValueAtTime(44,t+.22);var g=AC.createGain();o.connect(g);m2Env(g,t,.003,v,0,.3);m2Out(g,.05)},
  taiko:function(t,v){var o=m2Osc("sine",92,t,t+.8);o.frequency.exponentialRampToValueAtTime(48,t+.4);var g=AC.createGain();o.connect(g);m2Env(g,t,.003,v,0,.6);m2Out(g,.35);m2Nz(t,.12,v*.5,"lowpass",420,1,.3)},
  shaker:function(t,v){m2Nz(t,.06+Math.random()*.03,v,"highpass",6500,.7,.1)},
@@ -14261,11 +14267,11 @@ var CHD={I:[0,4,7],ii:[2,5,9],iii:[4,7,11],IV:[5,9,12],V:[7,11,14],vi:[9,12,16],
 function m2Parse(bars){var ix={};bars.forEach(function(b,bi){var pos=bi*8;b.split(/\s+/).forEach(function(tk){if(!tk)return;var p=tk.split("/"),len=+p[1]||1;if(p[0]!=="r")(ix[pos]=ix[pos]||[]).push([+p[0],len]);pos+=len})});return ix}
 /* os temas (melodia relativa à tônica + oitava; acordes por grau; camadas por função) */
 var H2={
- title:{n:"Livro aberto",gm:1.35,bpm:64,root:57,mo:12,lead:"harp",lead2:"flute",pad:["choir","str"],bass:"1.......",perc:"",bell:[0,64],
+ title:{n:"Livro aberto",gm:1.6,bpm:64,root:57,mo:12,lead:"harp",lead2:"flute",pad:["choir","str"],bass:"1.......",perc:"",bell:[0,64],
   ch:"i VI III VII i iv VI V iv i VI III iv VI Vsus V",
   mel:["0/2 7/2 5/2 3/2","0/3 3/1 0/2 -4/2","3/2 7/2 10/3 7/1","5/3 2/1 -2/4","0/2 7/2 5/2 3/2","5/3 8/1 12/2 8/2","7/2 8/2 12/3 10/1","11/4 7/4",
        "12/3 10/1 8/2 5/2","7/3 5/1 3/2 0/2","3/2 0/2 -4/2 0/2","7/6 r/2","8/2 12/2 15/3 12/1","12/2 8/2 7/2 3/2","5/4 2/4","-1/6 r/2"]},
- dawn:{n:"Aurora",bpm:76,root:62,mo:0,lead:"box",lead2:"harp",pad:["str"],bass:"1...5...",arp:"harp",arpp:"13583538",perc:"",
+ dawn:{n:"Aurora",gm:1.4,bpm:76,root:62,mo:0,lead:"box",lead2:"harp",pad:["str"],bass:"1...5...",arp:"harp",arpp:"13583538",perc:"",
   ch:"I vi IV V I iii IV V IV I vi iii IV V vi V",
   mel:["12/2 7/2 9/1 11/1 12/2","14/3 12/1 9/4","9/2 12/2 14/2 12/2","11/4 7/4","12/2 16/2 14/1 12/1 14/2","16/3 14/1 11/4","12/2 9/2 7/2 5/2","4/2 7/2 11/4",
        "17/3 16/1 14/2 12/2","16/3 14/1 12/4","14/2 12/2 9/2 12/2","11/6 r/2","9/2 12/2 17/2 16/2","14/2 11/2 7/4","9/2 11/2 12/2 14/2","11/4 r/4"]},
@@ -14281,7 +14287,7 @@ var H2={
   ch:"Imaj7 vi7 IVmaj7 V iii vi ii7 Vsus IVmaj7 iii ii7 V vi7 IVmaj7 ii7 V",
   mel:["14/3 12/1 7/4","16/2 14/2 12/4","16/3 12/1 9/4","11/2 14/2 7/4","11/3 9/1 7/4","9/2 12/2 16/4","14/2 12/2 9/2 5/2","7/6 r/2",
        "19/4 16/2 14/2","14/3 11/1 7/4","12/2 9/2 5/2 9/2","11/6 r/2","16/2 19/2 21/4","19/2 16/2 12/4","14/2 12/2 9/2 7/2","11/4 r/4"]},
- night:{n:"Noturno",gm:1.2,bpm:56,root:52,mo:12,lead:"harp",lead2:"bell",pad:["str"],bass:"1.......",perc:"",bell:[16,48,80,112],counter:"cello",
+ night:{n:"Noturno",gm:1.6,bpm:56,root:52,mo:12,lead:"harp",lead2:"bell",pad:["str"],bass:"1.......",perc:"",bell:[16,48,80,112],counter:"cello",
   ch:"i VI iv V i III VI V iv i VI III iv VI iio V",
   mel:["12/4 7/4","8/6 r/2","12/3 10/1 8/4","11/6 r/2","12/4 7/2 10/2","10/3 7/1 3/4","8/2 12/2 15/4","14/4 11/4",
        "17/4 15/2 12/2","15/4 12/4","12/2 15/2 20/4","19/6 r/2","17/2 15/2 12/2 10/2","8/4 12/4","10/4 8/4","11/6 r/2"]},
@@ -14298,17 +14304,19 @@ var MOTIF2=[0,7,5,3];
 Object.keys(H2).forEach(function(k){var M=H2[k];M.ix=m2Parse(M.mel);M.chs=M.ch.split(" ").map(function(s){return CHD[s]||CHD.i});M.v22=true;MOODS["h2_"+k]=M});
 function m2Boss(){try{return !!(B&&B.cfg&&/boss|super/.test(B.cfg.tier||""))}catch(e){return false}}
 function m2Pick(ch,dg){var m={"1":ch[0],"3":ch[1],"5":ch[2],"7":ch[3]!=null?ch[3]:ch[0]+10,"8":ch[0]+12,"9":ch[1]+12};return m[dg]}
-function m2Voice(ch,r){/* traz as notas do acorde para perto da tônica (condução de vozes simples) */return ch.map(function(x){var n=r+x;while(n>r+5)n-=12;while(n<r-7)n+=12;return n})}
+/* acorde aberto na região média: nada abaixo de Sol3 (o baixo cuida da fundamental); acorde de 4 notas sem a tônica (evita meio tom entre a sétima e a tônica) */
+function m2Voice(ch,r){var xs=ch.length>3?ch.slice(1):ch.slice(),out=[];xs.forEach(function(x){var n=r+x;while(n<57)n+=12;while(n>76)n-=12;if(out.indexOf(n)<0)out.push(n)});out.sort(function(a,b){return a-b});
+  for(var i=1;i<out.length;i++)if(out[i]-out[i-1]<2)out[i]+=12;return out}
 function m2Step(M,t,sd){
   if(!m2Init())return;
   var st=MUS.step%128,pass=Math.floor(MUS.step/128)%3,bar=st>>3,b8=st&7,ch=M.chs[bar],r=M.root,boss=M===H2.battle&&m2Boss(),rest=pass===2&&M!==H2.battle;
   var low=S&&S.mode==="rg"&&typeof RG!=="undefined"&&RG&&RG.m&&RG.m[0]<30;
   /* acorde (pad) no começo do compasso */
-  if(b8===0){var vs=m2Voice(ch,r);M.pad.forEach(function(p,pi){if(pi>0&&pass===0&&!boss)return;vs.forEach(function(n,i){INS[p](n,t+i*.02,sd*8,(M.gm||1)*(p==="choir"?.035:.022)/(vs.length/3))})});
+  if(b8===0){var vs=m2Voice(ch,r);M.pad.forEach(function(p,pi){if(pi>0&&pass===0&&!boss)return;vs.forEach(function(n,i){INS[p](n,t+i*.02,sd*8,(M.gm||1)*(p==="choir"?.03:.015)/(vs.length/3))})});
     if(boss&&M.pad.indexOf("choir")<0)vs.forEach(function(n){INS.choir(n+12,t,sd*8,.022)})}
   /* baixo */
   var bc=M.bass.charAt(b8);if(bc&&bc!=="."){var bn=r-12+m2Pick(ch,bc==="8"?"8":bc==="5"?"5":"1");while(bn>r-5)bn-=12;
-    if(M.bassI)INS[M.bassI](M===H2.rg?bn+12:bn,t,sd*.9,M===H2.rg?(b8%2?.018:.028):(boss?.07:.055));else INS.bass(bn+12,t,sd*(M.bass.indexOf(".")>0?4:1.8),.075)}
+    if(M.bassI)INS[M.bassI](M===H2.rg?bn+12:bn,t,sd*.9,M===H2.rg?(b8%2?.018:.028):(boss?.07:.055));else INS.bass(bn+12,t,sd*(M.bass.indexOf(".")>0?4:1.8),.034)}
   /* arpejo (a partir da 2ª volta; na aurora e na feira, sempre) */
   if(M.arp&&(pass>=1||M===H2.dawn||M===H2.day)){var ac=M.arpp.charAt(b8);if(ac&&ac!=="."){var pk=m2Pick(ch,ac);if(pk!=null){var an=r+12+pk;while(an>r+26)an-=12;INS[M.arp](an,t,sd*2,rest?.02:.03)}}}
   /* melodia: 1ª volta com o instrumento principal, 2ª com o segundo, 3ª respira */
@@ -14562,6 +14570,27 @@ var _mmF2=musMood;musMood=function(){if(F2UI.open&&festToday()){try{var f=festTo
 var _ascF2=ambScene;ambScene=function(){var sc=_ascF2();if(sc&&F2UI.open){sc.key+="|fest";sc.lay=[{k:"babble",n:6,v:.06},{k:"wind",v:.015}];sc.ev=[["tilintar",.25],["sino",.01]];if(festToday()&&festToday().id==="neve")sc.lay.push({k:"fire",v:.04})}return sc};
 /* se o jogo voltar ao título ou trocar de tela, fecha a praça */
 var _ttF2=toTitle;toTitle=function(){if(F2UI.open){var el=$("#f2");if(el)el.remove();F2UI.open=false}return _ttF2.apply(this,arguments)};
+
+/* ===== Atualização 55: aviso de festival ao acordar ===== */
+function fwakeShow(){
+  var f=festToday();if(!f)return;var X=FX2[f.id],here=L().loc==="vila";PF.fwake=S.day;pfSave();
+  var h='<div class="fw55" style="--fc:'+X.cor+'"><p class="fwk">Bom dia · '+esc(SEAS[seasIdx(S.day)].n)+', dia '+seasonDay(S.day)+'</p><h2>Hoje é dia de<br><b>'+esc(f.n)+'</b>!</h2>'+
+   '<div class="fwpic">'+f2SVG(f.id,{},false)+'</div>'+
+   '<div class="fwl"><div><i>☀</i><span><b>A praça abre às 16h</b>em Irlam. Comida típica, '+esc(X.jogo.n.toLowerCase())+', concurso e prêmios.</span></div>'+
+   '<div><i>★</i><span><b>Às 20h: '+esc(X.clim.toLowerCase())+'</b>Convide alguém para passear antes: a cena é com essa pessoa.</span></div>'+
+   '<div><i>◈</i><span><b>Lembrança deste ano</b>'+esc(X.lemb)+(f2HasSouv(f.id)?" (você já tem a deste ano).":", trocada por fichas dos jogos.")+'</span></div></div>'+
+   (here?(S.h>=16?'<button class="btn primary" id="fwGo">Entrar na festa</button>':'<button class="btn primary" id="fwOk">Combinado, até as 16h</button>'):'<button class="btn primary" id="fwGo">Ir para Irlam</button>')+
+   '<button class="btn" id="fwLater">Mais tarde</button></div>';
+  var o=ovl(h);o.classList.add("fwov");
+  try{aud();if(m2Init()&&sndOk()){var t=AC.currentTime+.05;[0,4,7,12,16].forEach(function(x,i){INS.lute(62+x,t+i*.11,.3,.07)});INS.bell(86,t+.6,0,.04)}}catch(e){}
+  function close(){o.hidden=true;o.classList.remove("fwov")}
+  var go=$("#fwGo");if(go)go.onclick=function(){close();if(L().loc!=="vila"){goPlace("vila")}else if(S.h>=16)f2Enter();else renderHub()};
+  var ok=$("#fwOk");if(ok)ok.onclick=function(){close();renderHub()};
+  $("#fwLater").onclick=function(){close();renderHub()};
+}
+var _rhFw=renderHub;
+renderHub=function(){_rhFw.apply(this,arguments);try{if(!S||S.mode!=="free"||!festToday()||PF.fwake===S.day||F2UI.open)return;
+  setTimeout(function(){if(PF.fwake===S.day||!festToday()||F2UI.open)return;if(!$("#overlay").hidden||$("#hub").hidden||B||$("#tut:not(.out)"))return;fwakeShow()},650)}catch(e){}};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

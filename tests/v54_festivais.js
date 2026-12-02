@@ -21,6 +21,10 @@ module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const o=[];const 
   await sh('v54_momento_'+n);
   await ev(`document.querySelector('#f2X').click()`);
  }
+ await st('aviso ao acordar no dia do festival',`(function(){document.querySelector('#overlay').hidden=true;PF.fwake=-1;S.day=31;S.h=7;L().loc="casa";PF.lastLoc="casa";renderHub();return new Promise(r=>setTimeout(()=>{var o=document.querySelector('#overlay');r([!o.hidden,!!o.querySelector('.fw55'),o.innerText.indexOf("Noite das Lanternas")>=0,!!document.querySelector('#fwGo')])},900))})()`);
+ await sh('v55_aviso');
+ await st('ir para Irlam e não repetir',`(function(){document.querySelector('#fwGo').click();var loc=L().loc;renderHub();return new Promise(r=>setTimeout(()=>{r([loc,PF.fwake===S.day,document.querySelector('#overlay').hidden||!document.querySelector('#overlay .fw55')])},900))})()`);
+ await st('dia comum sem aviso',`(function(){document.querySelector('#overlay').hidden=true;S.day=33;renderHub();return new Promise(r=>setTimeout(()=>{r(!document.querySelector('#overlay .fw55'))},900))})()`);
  await st('save antigo sem PF.fe2',`(function(){delete PF.fe2;delete PF.fsv;S.day=10;S.h=17;renderHub();return !!document.querySelector('[data-ac="fest:enter"]')})()`);
  o.forEach(x=>console.log(x));
 };
