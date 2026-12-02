@@ -19,7 +19,7 @@ module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const o=[];const 
    var bin="",u=new Uint8Array(pcm.buffer);for(var i=0;i<u.length;i+=8192)bin+=String.fromCharCode.apply(null,u.subarray(i,i+8192));
    return {pk:+(20*Math.log10(pk||1e-9)).toFixed(1),rms:+(10*Math.log10(ss/L0.length||1e-12)).toFixed(1),low:Math.round(100*lowE/(ss||1)),b64:btoa(bin)}})()`),[kind,key,secs]);
  fs.mkdirSync('/tmp/h2',{recursive:true});
- for(const k of ["title","dawn","day","nature","dusk","night","rg","battle"]){const r=await render("mus",k,SEC);if(r&&r.b64){fs.writeFileSync('/tmp/h2/m_'+k+'.pcm',Buffer.from(r.b64,'base64'));o.push('tema '+k+': pico '+r.pk+' · RMS '+r.rms+' dBFS · grave '+r.low+'%')}else o.push('FAIL tema '+k)}
+ for(const k of ["title","dawn","day","nature","dusk","night","rg","battle","fest"]){const r=await render("mus",k,SEC);if(r&&r.b64){fs.writeFileSync('/tmp/h2/m_'+k+'.pcm',Buffer.from(r.b64,'base64'));o.push('tema '+k+': pico '+r.pk+' · RMS '+r.rms+' dBFS · grave '+r.low+'%')}else o.push('FAIL tema '+k)}
  for(const [k,q] of [["cidade",'["vila",11]'],["floresta_dia",'["floresta",9]'],["floresta_noite",'["floresta",23]'],["mansao",'["casa",21]'],["pristella",'["pristella",12]'],["torre",'["torre",14]']]){const r=await render("amb",q,8);if(r&&r.b64){fs.writeFileSync('/tmp/h2/a_'+k+'.pcm',Buffer.from(r.b64,'base64'));o.push('amb '+k+': pico '+r.pk+' · RMS '+r.rms+' dBFS')}else o.push('FAIL amb '+k)}
  o.forEach(x=>console.log(x));
 };

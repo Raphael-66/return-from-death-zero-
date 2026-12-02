@@ -1238,6 +1238,36 @@ html.calm #pro2 .pin,html.calm .rgcard .rgpic.ill .embbig{animation:none}
 @keyframes scr21{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 html.calm .screen:not([hidden]){animation:none}
 @media (prefers-reduced-motion:reduce){.wx21 i,.wx21.fog{animation:none;display:none}}
+#f2{position:fixed;inset:0;z-index:19;overflow:auto;background:#100e16;color:var(--paper);padding:calc(10px + env(safe-area-inset-top)) 12px calc(18px + env(safe-area-inset-bottom));animation:scr21 .35s ease both}
+#f2 .f2hd{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;max-width:520px;margin:0 auto}
+#f2 .f2k{margin:0;font-size:12.5px;color:var(--fc,#e2b867);letter-spacing:.04em}
+#f2 h2{margin:0;font-family:"Cardo",serif;font-weight:400;font-size:24px;line-height:1.1}
+#f2 .f2st{display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:13px;color:var(--mute)}#f2 .f2st b{color:var(--paper);font-variant-numeric:tabular-nums}
+#f2 .f2st .btn{margin-top:4px}
+#f2 .f2pl{max-width:520px;margin:8px auto 0;border-radius:14px;overflow:hidden;border:1px solid var(--line);box-shadow:0 0 0 1px rgba(0,0,0,.4),0 18px 40px -20px var(--fc,#e2b867)}
+#f2 .f2svg{display:block;width:100%;height:auto}
+#f2 .f2hot{cursor:pointer}#f2 .f2hot circle{transition:r .15s}#f2 .f2hot:active circle{r:13}#f2 .f2hot.lock{opacity:.45}
+#f2 .f2lt{animation:f2tw 2.4s ease-in-out infinite}@keyframes f2tw{50%{opacity:.35}}
+#f2 .f2fl{transform-box:fill-box;transform-origin:50% 0;animation:f2sw 3s ease-in-out infinite}@keyframes f2sw{50%{transform:rotate(8deg)}}
+#f2 .f2p{animation:f2bob 2.2s ease-in-out infinite}@keyframes f2bob{50%{transform:translateY(-2px)}}
+#f2 .f2fire{transform-box:fill-box;transform-origin:50% 100%;animation:f2fl .5s ease-in-out infinite alternate}@keyframes f2fl{to{transform:scale(1.06,.92)}}
+#f2 .f2pet{animation:f2fall 5s linear infinite}@keyframes f2fall{to{transform:translate(-30px,270px) rotate(320deg)}}
+#f2 .f2lan{animation:f2up 8s linear infinite}@keyframes f2up{to{transform:translate(12px,-280px)}}
+#f2 .f2spark{animation:f2sp 2s ease-out infinite}@keyframes f2sp{to{transform:translate(8px,-60px);opacity:0}}
+#f2 .f2cheer{animation:f2ch 1s ease-in-out infinite alternate}@keyframes f2ch{to{transform:translateY(-8px)}}
+#f2 .f2body{max-width:520px;margin:10px auto 0;display:flex;flex-direction:column;gap:8px}
+#f2 .f2msg{margin:0;padding:10px 12px;border-left:3px solid var(--fc,#e2b867);background:var(--ink2);border-radius:0 10px 10px 0;font-size:15px}
+#f2 .f2t{margin:0;font-size:15px;line-height:1.5;color:var(--paper)}
+#f2 .f2grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+#f2 .f2b{display:flex;gap:10px;align-items:center;min-height:54px;padding:8px 10px;background:var(--ink2);border:1px solid var(--line);border-radius:12px;color:var(--paper);text-align:left;font-size:14.5px;position:relative}
+#f2 .f2b i{font-style:normal;width:30px;height:30px;flex:none;border-radius:50%;display:grid;place-items:center;background:#100e16;border:1px solid var(--fc,#e2b867);color:var(--fc,#e2b867)}
+#f2 .f2b em{position:absolute;right:8px;top:6px;font-style:normal;font-size:11px;color:var(--mute)}#f2 .f2b.lock{opacity:.6}
+#f2 .f2sec{display:flex;align-items:center;gap:10px}#f2 .f2sec b{font-family:"Cardo",serif;font-size:19px;font-weight:400}
+#f2 .f2back{background:none;border:1px solid var(--line);color:var(--paper);border-radius:99px;padding:6px 12px;min-height:40px}
+#f2 .f2cx{margin:0;font-family:"Cardo",serif;font-size:19px;line-height:1.45}#f2 .f2cx2{margin:0;font-size:16px;line-height:1.5;color:var(--fc,#e2b867)}
+.act.f2gate{border-color:#e2b867;box-shadow:inset 0 0 0 1px #e2b867}
+html.calm #f2 *{animation:none!important}
+@media (prefers-reduced-motion:reduce){#f2 .f2pet,#f2 .f2lan,#f2 .f2spark,#f2 .f2p,#f2 .f2fl,#f2 .f2lt{animation:none}}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -4430,7 +4460,7 @@ MG.balance=function(box,o,done,isFin){
   })();
 };
 MG.memory=function(box,o,done,isFin){
-  var runes=["ᚠ","ᚢ","ᚦ","ᚨ"],cols=["#ff8fa3","#8fd3ff","#e4b867","#a9f0a0"],rounds=o.rounds||4,r=0,seq=[],idx=0,cleared=0,accept=false;
+  var runes=o.runes||["ᚠ","ᚢ","ᚦ","ᚨ"],cols=o.cols||["#ff8fa3","#8fd3ff","#e4b867","#a9f0a0"],rounds=o.rounds||4,r=0,seq=[],idx=0,cleared=0,accept=false;
   box.innerHTML='<p class="fmsg" id="mmsg">Observe a sequência.</p><div class="mgrid" id="mgrid"></div>';
   var g=$("#mgrid");
   runes.forEach(function(ch2,i){var b=document.createElement("button");b.className="rune";b.textContent=ch2;b.style.setProperty("--c",cols[i]);b.onpointerdown=function(){press(i)};g.appendChild(b)});
@@ -6481,7 +6511,7 @@ MAPTOP.push(function(lf){
 var _rh63=renderHub;
 renderHub=function(){
   _rh63();
-  try{var f=festToday();if(f&&S.mode==="free"&&PF.festSeen!==S.day){PF.festSeen=S.day;pfSave();toast("Hoje é o "+f.n+" em Irlam!");dj("vida","Dia do "+f.n+".")}}catch(_){}
+  try{var f=festToday();if(f&&S.mode==="free"&&PF.festSeen!==S.day){PF.festSeen=S.day;pfSave();toast("Hoje é dia de "+f.n+" em Irlam!");dj("vida","Dia do "+f.n+".")}}catch(_){}
 };
 PAX.push(function(lf){
   var f=festToday();if(!f||lf.loc!=="vila")return "";
@@ -9727,7 +9757,7 @@ function titlePolish(){
   if(!pc){pc=document.createElement("button");pc.id="bPerf";pc.className="perfchip";pc.type="button";pc.onclick=function(){openMenu("Conquistas")};
     var ex=$("#bExtra");if(ex&&ex.parentNode)ex.parentNode.parentNode.insertBefore(pc,ex.parentNode)}
   pc.innerHTML=ringSVG(p,22,3)+'<span>Perfeição '+Math.floor(p)+'%</span>';
-  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Versão 2.3 · funciona offline";t.appendChild(v)}
+  if(!$("#verLine")){var v=document.createElement("p");v.id="verLine";v.className="verline";v.textContent="Versão 2.0 · funciona offline";t.appendChild(v)}
   perfCheck(p);
 }
 
@@ -13366,7 +13396,7 @@ var LOGO50='<svg viewBox="0 0 512 512" aria-hidden="true"><defs>'+
  '<circle cx="300" cy="150" r="3.5" fill="#fff6e3"/><path d="M300 136v28M286 150h28" stroke="#fff6e3" stroke-width="2" stroke-linecap="round" opacity=".8"/></svg>';
 LOGO_SVG=LOGO50;
 (function(){var c=document.querySelector("#title .clock.logo");if(c)c.innerHTML=LOGO50})();
-(function(){var v=$("#verLine");if(v)v.textContent="Versão 2.3 · funciona offline"})();
+(function(){var v=$("#verLine");if(v)v.textContent="Versão 2.0 · funciona offline"})();
 
 /* ---------- Som: trilha "Horas" — temas compostos por hora e lugar, com o motivo do Retorno (Lá Mi Ré Dó) ----------
    Cada tema tem 8 compassos de colcheias (64 passos): acorde, baixo, melodia escrita, arpejo e sinos.
@@ -14366,6 +14396,172 @@ ambScene=function(){
   if(w==="Neblina")lay.forEach(function(x){x.v*=.7});
   sc.lay=lay;sc.ev=ev;return sc;
 };
+
+/* ===== Atualização 54: festivais imersivos =====
+   No dia do festival você entra na praça (tela própria) e passa a noite lá dentro, das 16h à meia-noite:
+   barracas tocáveis, minijogo da festa, comidas típicas, gente da história, concurso, banca, prêmios com fichas
+   e o grande momento das 20h, vivido com quem você convidou. Música de praça própria e multidão. */
+var FX2={
+ flores:{cor:"#f0a38f",sky:["#5d7fb8","#e9b68f"],night:false,centro:"o mastro florido",clim:"A chuva de pétalas",
+  jogo:{n:"Trançar a coroa",mg:"memory",o:{rounds:5,runes:["✿","❀","❁","✾"],help:"Repita a ordem das flores para trançar a coroa."}},
+  pratos:[["Pão de mel com flor de laranjeira",12,{san:6}],["Suco de morango gelado",10,{san:4,xp:8}],["Torta de pétalas cristalizadas",22,{san:10}]],
+  lemb:"Coroa de flores seca",
+  cx:"Ao sinal, as moças no alto do mastro abrem as cestas. Pétalas descem sobre a praça inteira, devagar, como neve cor-de-rosa.",
+  cc:"{n} tira uma pétala do seu cabelo e guarda no bolso, sem dizer por quê. Quando você pergunta, {n} só sorri.",
+  cs:"Uma criança coloca uma pétala na sua mão e sai correndo. Você guarda a pétala como se fosse uma moeda rara."},
+ lanternas:{cor:"#f6dc9c",sky:["#141a34","#3b2c4c"],night:true,centro:"a plataforma das lanternas",clim:"As lanternas sobem",
+  jogo:{n:"Soltar a lanterna",mg:"balance",o:{dur:8,zw:.32,str:1,help:"Segure a lanterna firme contra o vento até ela subir."}},
+  pratos:[["Bolinho de arroz assado",10,{san:5}],["Chá de gengibre com mel",12,{san:7}],["Espetinho de castanhas",18,{san:6,xp:10}]],
+  lemb:"Lanterna de papel dobrada",
+  cx:"As luzes da praça se apagam. Uma lanterna sobe, depois dez, depois centenas. Cada uma carrega um pedido que ninguém diz em voz alta.",
+  cc:"Vocês soltam uma lanterna juntos. {n} pergunta o que você pediu. Você pergunta de volta. Nenhum dos dois conta, e os dois sabem.",
+  cs:"Você escreve um pedido pequeno no papel e solta. A lanterna some entre as outras. Não importa qual é a sua: todas sobem."},
+ colheita2:{cor:"#e88a2a",sky:["#6a4a7a","#e8a060"],night:false,centro:"as mesas compridas",clim:"O brinde das mesas",
+  jogo:{n:"Corrida do saco",mg:"timing",o:{rounds:6,zw:.22,sp:1,help:"Pule no ritmo: toque quando o marcador estiver na faixa."}},
+  pratos:[["Sopa de abóbora com pão quente",14,{san:8}],["Milho assado na brasa",10,{san:4,xp:8}],["Torta de maçã da Vovó",20,{san:10}]],
+  lemb:"Fita do campeão da colheita",
+  cx:"Alguém bate um copo na mesa. Depois outro. A rua inteira levanta os copos ao mesmo tempo e agradece à terra, à chuva e a quem plantou.",
+  cc:"{n} senta ao seu lado na mesa comprida e enche os dois copos. \"A nós\", diz, e o brinde soa mais alto que o da rua.",
+  cs:"Uma família desconhecida abre espaço no banco para você. No fim do brinde, você já sabe o nome de todo mundo."},
+ neve:{cor:"#bfe3ff",sky:["#1c2438","#45506a"],night:true,centro:"a grande fogueira",clim:"A fogueira acesa",
+  jogo:{n:"Guerra de bolas de neve",mg:"timing",o:{rounds:6,zw:.2,sp:1.1,help:"Arremesse quando o marcador estiver na faixa."}},
+  pratos:[["Chocolate quente com canela",12,{san:7}],["Ensopado de inverno",16,{san:9}],["Biscoito de gengibre",10,{san:4,xp:8}]],
+  lemb:"Floco de vidro soprado",
+  cx:"O velho sineiro encosta a tocha na lenha. A fogueira acorda de uma vez, e o calor chega no rosto de todo mundo como um abraço.",
+  cc:"{n} se aproxima por causa do frio. Depois fica, mesmo quando o frio passa.",
+  cs:"Você estende as mãos para o fogo junto com estranhos. Por um momento, ninguém ali está sozinho."}
+};
+var FPRIZE=[["lemb",8,"Lembrança do festival","Uma por festival a cada ano, para a sua coleção."],["doce",4,"Doce da festa","Dê a alguém: amizade +6."],["bilhete",6,"Bilhete dourado","Vale ¤ 60 no Mercado."],["tonico",5,"Tônico de festa","XP +40."]];
+GD("bilhete_f","Bilhete dourado",2,60);
+function F2(){var f=festToday();if(!f)return null;var st=PF.fe2;if(!st||st.day!==S.day)st=PF.fe2={day:S.day,fi:0,com:null,j:0,food:{},cont:0,clim:0,ban:0,seen:{}};return st}
+function f2Year(){return Math.floor((S.day-1)/84)+1}
+function f2Open(){var f=festToday();return !!(f&&L().loc==="vila"&&S.h>=16&&S.h<24)}
+function f2Who(){
+  var ids=Object.keys(REL_C).filter(function(k){var C=REL_C[k];try{return charOk(k)&&arcReach()>=C.arc}catch(e){return false}});
+  ids.sort(function(a,b){return hh(S.day*7+a.length*13+a.charCodeAt(0))-hh(S.day*7+b.length*13+b.charCodeAt(0))});
+  var par=PF.rel&&PF.rel.partner;if(par&&ids.indexOf(par)>=0){ids.splice(ids.indexOf(par),1);ids.unshift(par)}
+  return ids.slice(0,4);
+}
+var F2LINE={
+ flores:["{n} está tentando equilibrar uma coroa de flores grande demais.","{n} compara duas barracas de flores como se fosse uma decisão de vida ou morte.","{n} ensina uma criança a fazer um nó de margarida.","{n} espirra por causa do pólen e finge que não foi nada."],
+ lanternas:["{n} segura uma lanterna ainda apagada, pensando no pedido.","{n} ajuda um vizinho a desamassar o papel de uma lanterna.","{n} olha o céu, esperando a hora.","{n} escreve um pedido e esconde o papel quando você chega perto."],
+ colheita2:["{n} disputa o último pedaço de torta com um menino de seis anos e perde.","{n} carrega uma cesta de milho maior do que deveria.","{n} conta quantos pratos ainda dá para provar antes do brinde.","{n} elogia a sopa de abóbora três vezes seguidas."],
+ neve:["{n} está montando um boneco de neve com um nariz torto.","{n} esquenta as mãos numa caneca de chocolate.","{n} desafia você para uma guerra de bolas de neve com o olhar.","{n} enrola um cachecol e oferece a ponta para você."]
+};
+/* ---------- a praça ---------- */
+function f2SVG(fid,st,clim){
+  var X=FX2[fid],s='<svg class="f2svg" viewBox="0 0 360 250" aria-hidden="true"><defs><linearGradient id="f2sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+X.sky[0]+'"/><stop offset="1" stop-color="'+X.sky[1]+'"/></linearGradient></defs>';
+  s+='<rect width="360" height="250" fill="url(#f2sky)"/>';
+  if(X.night)for(var i=0;i<26;i++)s+='<circle cx="'+(hh(i*7)*360).toFixed(0)+'" cy="'+(hh(i*13)*90).toFixed(0)+'" r="'+(hh(i*3)<.2?1.4:.8)+'" fill="#f3ead8" opacity=".7"/>';
+  s+='<path d="M0 150 L20 120 L44 120 L60 100 L84 100 L96 120 L130 120 L150 96 L176 96 L190 120 L230 120 L246 92 L270 92 L286 120 L320 120 L336 104 L360 104 V250 H0Z" fill="#1a1420" opacity=".9"/>';
+  s+='<rect y="168" width="360" height="82" fill="'+(fid==="neve"?"#d8e2ee":"#3a2c22")+'"/><rect y="168" width="360" height="5" fill="'+(fid==="neve"?"#f3f6fa":"#4a382a")+'"/>';
+  /* bandeirinhas / luzes */
+  var bc=["#e0475f","#e2b867","#5fcf9a","#8ea6f2","#f0a38f"];s+='<path d="M0 34 Q90 60 180 34 T360 34" fill="none" stroke="#2a2230" stroke-width="1.2"/>';
+  for(var k=0;k<18;k++){var x=k*20+8,y=34+Math.sin(k/18*Math.PI*2)*-12+12;s+=(X.night?'<circle class="f2lt" cx="'+x+'" cy="'+(y+3)+'" r="3" fill="'+X.cor+'" style="animation-delay:-'+(k*.23).toFixed(2)+'s"/>':'<path class="f2fl" d="M'+(x-5)+' '+y+'h10l-5 10z" fill="'+bc[k%5]+'"/>')}
+  /* centro (marco da festa) */
+  if(fid==="flores")s+='<rect x="176" y="70" width="6" height="100" fill="#6b4a32"/><circle cx="179" cy="68" r="10" fill="#f0a38f"/>'+[0,1,2,3,4,5].map(function(j){return '<path d="M179 74 Q'+(150+j*12)+' 120 '+(140+j*16)+' 168" stroke="'+bc[j%5]+'" stroke-width="2" fill="none"/>'}).join("");
+  else if(fid==="lanternas")s+='<rect x="150" y="140" width="60" height="28" fill="#5a3a2a"/><rect x="146" y="136" width="68" height="6" fill="#7a5038"/>'+[0,1,2].map(function(j){return '<rect x="'+(160+j*14)+'" y="118" width="10" height="14" rx="3" fill="#f6dc9c"/>'}).join("");
+  else if(fid==="colheita2")s+='<rect x="110" y="152" width="140" height="8" fill="#8a6a45"/><rect x="116" y="160" width="4" height="10" fill="#6b4a32"/><rect x="240" y="160" width="4" height="10" fill="#6b4a32"/>'+[0,1,2,3,4].map(function(j){return '<circle cx="'+(126+j*26)+'" cy="148" r="5" fill="'+["#e88a2a","#f2d04a","#e0475f","#5fcf9a","#c9a46a"][j]+'"/>'}).join("");
+  else s+='<path d="M162 168 L180 120 L198 168Z" fill="#3a2a1c"/><path class="f2fire" d="M168 160 Q180 '+(clim?100:130)+' 192 160Z" fill="#f2a03c"/><path class="f2fire" d="M174 160 Q180 '+(clim?116:142)+' 186 160Z" fill="#f6dc9c"/>';
+  /* barracas: posições dos pontos */
+  F2SPOT.forEach(function(sp){if(sp.id==="centro")return;var c=sp.c;s+='<g><rect x="'+(sp.x-22)+'" y="'+(sp.y-6)+'" width="44" height="26" fill="#2a2230"/><path d="M'+(sp.x-26)+' '+(sp.y-6)+' L'+sp.x+' '+(sp.y-22)+' L'+(sp.x+26)+' '+(sp.y-6)+'Z" fill="'+c+'"/>'+[0,1,2,3].map(function(j){return '<path d="M'+(sp.x-26+j*13)+' '+(sp.y-6)+'q6.5 7 13 0" fill="'+c+'" opacity=".8"/>'}).join("")+(X.night?'<circle cx="'+sp.x+'" cy="'+(sp.y+6)+'" r="5" fill="#f6dc9c" opacity=".85"/>':'')+'</g>'});
+  /* multidão */
+  for(var m=0;m<22;m++){var px=6+m*16.5+hh(m*5)*6,py=200+hh(m*11)*30,col=["#100e16","#1d1824","#2a2230"][m%3];s+='<g class="f2p" style="animation-delay:-'+(hh(m)*2).toFixed(2)+'s"><circle cx="'+px+'" cy="'+(py-14)+'" r="4.5" fill="'+col+'"/><path d="M'+(px-6)+' '+(py+8)+' Q'+px+' '+(py-16)+' '+(px+6)+' '+(py+8)+'Z" fill="'+col+'"/></g>'}
+  /* efeito do clímax */
+  if(clim){if(fid==="flores")for(var q=0;q<30;q++)s+='<ellipse class="f2pet" cx="'+(hh(q*9)*360).toFixed(0)+'" cy="-8" rx="3" ry="1.8" fill="'+bc[q%5]+'" style="animation-delay:-'+(hh(q*4)*5).toFixed(2)+'s;animation-duration:'+(4+hh(q*6)*3).toFixed(2)+'s"/>';
+    else if(fid==="lanternas")for(var q2=0;q2<26;q2++)s+='<rect class="f2lan" x="'+(hh(q2*9)*350).toFixed(0)+'" y="250" width="7" height="9" rx="2" fill="#f6dc9c" style="animation-delay:-'+(hh(q2*4)*7).toFixed(2)+'s;animation-duration:'+(6+hh(q2*6)*4).toFixed(2)+'s"/>';
+    else if(fid==="neve")for(var q3=0;q3<20;q3++)s+='<circle class="f2spark" cx="'+(170+hh(q3*9)*20).toFixed(0)+'" cy="140" r="1.6" fill="#f6dc9c" style="animation-delay:-'+(hh(q3*4)*2).toFixed(2)+'s"/>';
+    else s+='<g class="f2cheer">'+[0,1,2,3,4,5,6].map(function(j){return '<rect x="'+(122+j*20)+'" y="128" width="5" height="9" rx="1" fill="#f2d04a"/>'}).join("")+'</g>'}
+  /* pontos tocáveis */
+  F2SPOT.forEach(function(sp){var lock=sp.id==="centro"&&S.h<20;s+='<g class="f2hot'+(lock?" lock":"")+'" data-f2="'+sp.id+'" role="button" aria-label="'+esc(sp.n)+'"><circle cx="'+sp.x+'" cy="'+(sp.id==="centro"?98:sp.y-30)+'" r="11" fill="#100e16" stroke="#e2b867" stroke-width="1.5"/><text x="'+sp.x+'" y="'+((sp.id==="centro"?98:sp.y-30)+4.5)+'" text-anchor="middle" font-size="12" fill="#e2b867">'+sp.ic+'</text></g>'});
+  return s+'</svg>';
+}
+var F2SPOT=[{id:"comida",n:"Barraca de comida",ic:"☕",x:40,y:150,c:"#b4573f"},{id:"jogo",n:"Jogo da festa",ic:"✦",x:100,y:142,c:"#5f7a4a"},{id:"centro",n:"O grande momento",ic:"★",x:180},
+ {id:"gente",n:"Gente na festa",ic:"☺",x:262,y:142,c:"#55607a"},{id:"concurso",n:"Concurso",ic:"♛",x:320,y:150,c:"#8b3b32"},{id:"premios",n:"Prêmios",ic:"◈",x:60,y:196,c:"#6a4a7a"},{id:"banca",n:"Sua banca",ic:"⚖",x:300,y:196,c:"#8a6a45"}];
+var F2UI={open:false,sp:null};
+function f2Clock(){var h=S.h,hr=Math.floor(h),mi=Math.round((h-hr)*60);return (hr%24)+"h"+(mi?(mi<10?"0":"")+mi:"")}
+function f2Spend(h){advanceTime(h);if(S.h>=24){S.h=23.99}}
+function f2Render(msg){
+  var f=festToday(),st=F2(),X=FX2[f.id],el=$("#f2");if(!el){el=document.createElement("div");el.id="f2";el.setAttribute("role","dialog");el.setAttribute("aria-label",f.n);document.body.appendChild(el)}
+  var sp=F2UI.sp,clim=st.clim===1&&sp==="centro";
+  var h='<div class="f2hd"><div><p class="f2k">'+esc(SEAS[seasIdx(S.day)].n)+' · '+esc(f2Clock())+(S.h>=20?'':' · grande momento às 20h')+'</p><h2>'+esc(f.n)+'</h2></div><div class="f2st"><span>◈ <b>'+st.fi+'</b> fichas</span><span>¤ <b>'+S.coin+'</b></span><button class="btn small" id="f2X">Sair</button></div></div>';
+  h+='<div class="f2pl">'+f2SVG(f.id,st,st.clim>0)+'</div>';
+  h+='<div class="f2body">'+(msg?'<p class="f2msg">'+esc(msg)+'</p>':'')+f2Panel(sp,f,st,X)+'</div>';
+  el.innerHTML=h;el.style.setProperty("--fc",X.cor);el.hidden=false;F2UI.open=true;
+  el.querySelectorAll("[data-f2]").forEach(function(b){b.onclick=function(){F2UI.sp=b.getAttribute("data-f2");try{sfx("swipe")}catch(e){}f2Render()}});
+  el.querySelectorAll("[data-fa]").forEach(function(b){b.onclick=function(){f2Act(b.getAttribute("data-fa"),b.getAttribute("data-fv"))}});
+  $("#f2X").onclick=f2Close;
+}
+function f2Panel(sp,f,st,X){
+  var h='';
+  if(!sp){h+='<p class="f2t">Toque numa barraca ou escolha abaixo.</p><div class="f2grid">'+F2SPOT.map(function(x){var lock=x.id==="centro"&&S.h<20;return '<button class="f2b'+(lock?" lock":"")+'" data-f2="'+x.id+'"><i>'+x.ic+'</i><span>'+esc(x.id==="centro"?X.clim:x.id==="jogo"?X.jogo.n:x.n)+'</span>'+(lock?'<em>às 20h</em>':'')+'</button>'}).join("")+'</div>';return h}
+  h+='<div class="f2sec"><button class="f2back" data-f2="">‹ Praça</button><b>'+esc(sp==="centro"?X.clim:sp==="jogo"?X.jogo.n:F2SPOT.filter(function(x){return x.id===sp})[0].n)+'</b></div>';
+  if(sp==="comida"){X.pratos.forEach(function(p,i){var got=st.food[i];h+='<div class="item'+(got?" got":"")+'"><div><b>'+esc(p[0])+'</b><span>'+(p[2].san?"Sanidade +"+p[2].san:"")+(p[2].xp?" · XP +"+p[2].xp:"")+' · meia hora</span></div><button class="btn small" data-fa="comer" data-fv="'+i+'"'+(got||S.coin<p[1]?" disabled":"")+'>'+(got?"Provado":"¤ "+p[1])+'</button></div>'})}
+  else if(sp==="jogo"){h+='<p class="f2t">'+esc(X.jogo.o.help)+' Vale fichas para a barraca de prêmios. Até 3 vezes por festival.</p><button class="btn primary" data-fa="jogar"'+(st.j>=3?" disabled":"")+'>'+(st.j>=3?"Você já jogou bastante hoje":"Jogar · meia hora ("+st.j+"/3)")+'</button>'}
+  else if(sp==="gente"){var who=f2Who();if(!who.length)h+='<p class="f2t">Muita gente, nenhum rosto conhecido. Ainda.</p>';
+    who.forEach(function(id,i){var C=REL_C[id],ln=F2LINE[f.id][i%4].replace(/\{n\}/g,C.n),com=st.com===id,par=PF.rel&&PF.rel.partner===id;
+      h+='<div class="item'+(com?" got":"")+'"><div><b>'+esc(C.n)+(par?" ♥":"")+'</b><span>'+esc(ln)+'</span></div><button class="btn small" data-fa="passear" data-fv="'+id+'"'+(com||st.seen[id]?" disabled":"")+'>'+(com?"Com você":st.seen[id]?"Já conversaram":"Passear · 1h")+'</button></div>'});
+    if(st.com)h+='<p class="fine" style="margin:6px 0 0">'+esc(REL_C[st.com].n)+' vai ver o grande momento com você.</p>'}
+  else if(sp==="concurso"){var best=f2Best();h+='<p class="f2t">Os juízes avaliam o melhor da sua colheita'+(best?': você levaria <b>'+esc(GOODS[best].n)+'</b>.':'. Sem produto da fazenda, você se apresenta com o que tem.')+'</p><button class="btn primary" data-fa="concurso"'+(st.cont?" disabled":"")+'>'+(st.cont?"Você já competiu":"Competir · 1h")+'</button>'}
+  else if(sp==="premios"){h+='<p class="f2t">Troque as fichas dos jogos.</p>';FPRIZE.forEach(function(p){var lk=p[0]==="lemb"&&f2HasSouv(f.id);h+='<div class="item"><div><b>'+esc(p[0]==="lemb"?X.lemb:p[2])+'</b><span>'+esc(p[3])+'</span></div><button class="btn small" data-fa="premio" data-fv="'+p[0]+'"'+(st.fi<p[1]||lk?" disabled":"")+'>'+(lk?"Já tem":"◈ "+p[1])+'</button></div>'})}
+  else if(sp==="banca"){var on=FST().stall;h+='<p class="f2t">Com a banca montada, suas mercadorias valem +50% no Mercado hoje.</p><button class="btn primary" data-fa="banca"'+(on?" disabled":"")+'>'+(on?"Banca montada":"Montar a banca (grátis)")+'</button>'}
+  else if(sp==="centro"){
+    if(S.h<20)h+='<p class="f2t">'+esc(X.clim)+' acontece às 20h, perto de '+esc(X.centro)+'. Aproveite a festa até lá'+(st.com?', com '+esc(REL_C[st.com].n):'. Dá tempo de convidar alguém em "Gente na festa"')+'.</p><button class="btn" data-fa="esperar">Esperar até as 20h</button>';
+    else if(st.clim===2)h+='<p class="f2t">O momento passou, mas a festa continua.</p>';
+    else if(st.clim===1){var C=st.com&&REL_C[st.com];h+='<p class="f2cx">'+esc(X.cx)+'</p><p class="f2cx2">'+esc(C?X.cc.replace(/\{n\}/g,C.n):X.cs)+'</p><button class="btn primary" data-fa="guardar">Guardar este momento</button>'}
+    else h+='<p class="f2t">Todo mundo se junta perto de '+esc(X.centro)+'.</p><button class="btn primary" data-fa="momento">Viver o grande momento</button>'}
+  return h;
+}
+function f2Best(){var lt=LT(),best=null,bv=0;Object.keys(lt).forEach(function(k){if(k.indexOf("fz_")===0&&lt[k]>0&&GOODS[k].v>bv){bv=GOODS[k].v;best=k}});return best}
+function f2Sv(){return PF.fsv||(PF.fsv={})}
+function f2HasSouv(fid){return (f2Sv()[fid]||[]).indexOf(f2Year())>=0}
+function f2Act(a,v){
+  var f=festToday(),st=F2(),X=FX2[f.id];if(!f)return f2Close();
+  if(a==="comer"){var p=X.pratos[+v];if(!p||st.food[v]||S.coin<p[1])return;S.coin-=p[1];st.food[v]=1;if(p[2].san)S.san=clamp(S.san+p[2].san,0,100);if(p[2].xp)gainXP(p[2].xp,true);f2Spend(.5);sfx("buy");pfSave();save();f2Render(p[0]+": delicioso.")}
+  else if(a==="jogar"){if(st.j>=3)return;var o=Object.assign({title:X.jogo.n},X.jogo.o);playMG(X.jogo.mg,o,function(q){$("#overlay").hidden=true;st.j++;var g=q>=.8?5:q>=.5?3:1;st.fi+=g;f2Spend(.5);gainXP(6,true);pfSave();save();f2Render((q>=.8?"Perfeito! ":q>=.5?"Muito bem! ":"Quase! ")+"+"+g+" fichas.")})}
+  else if(a==="passear"){var C=REL_C[v];if(!C||st.seen[v])return;st.seen[v]=1;if(!st.com)st.com=v;relAdd(v,4);f2Spend(1);gainXP(5,true);pfSave();save();f2Render("Você e "+C.n+" passeiam entre as barracas. Amizade +4."+(st.com===v?" "+C.n+" vai ficar para o grande momento.":""))}
+  else if(a==="concurso"){if(st.cont)return;st.cont=1;f2Spend(1);var best=f2Best(),bonus=best?Math.min(.25,GOODS[best].v/240):0;if(best){LT()[best]--;if(!LT()[best])delete LT()[best]}
+    var x=Math.random(),win=.2+bonus+Math.min(.1,(PF.lvl||1)/300),pl=x<win?1:x<win+.4?2:x<win+.65?3:0,c=[0,150,70,30][pl];
+    if(pl){S.coin+=c;L().rep=Math.min(100,L().rep+[0,6,3,1][pl]);gainXP(14*(4-pl),true);st.fi+=[0,4,2,1][pl]}else gainXP(8,true);
+    if(pl===1){try{addGood("trofeu",1)}catch(e){}unlock("fest2win")}
+    dj("vida","Concurso do "+f.n+": "+(pl?pl+"º lugar":"sem pódio")+".");pfSave();save();
+    f2Render(pl===1?"Primeiro lugar! A praça inteira aplaude"+(best?" o seu "+GOODS[best].n.toLowerCase():"")+". ¤ +150 e um troféu.":pl?pl+"º lugar! ¤ +"+c+".":"Os juízes agradecem. Não foi desta vez.")}
+  else if(a==="premio"){var P=FPRIZE.filter(function(x){return x[0]===v})[0];if(!P||st.fi<P[1])return;
+    if(v==="lemb"){if(f2HasSouv(f.id))return;(f2Sv()[f.id]=f2Sv()[f.id]||[]).push(f2Year());if(FX2&&Object.keys(FX2).every(function(k){return (f2Sv()[k]||[]).length}))unlock("fest2all")}
+    else if(v==="doce"){var to=st.com||f2Who()[0];if(to){relAdd(to,6)}}
+    else if(v==="bilhete")addGood("bilhete_f",1);
+    else if(v==="tonico")gainXP(40,true);
+    st.fi-=P[1];sfx("buy");pfSave();save();f2Render(v==="lemb"?"Você guarda "+X.lemb.toLowerCase()+". Uma lembrança deste ano.":v==="doce"?"Você divide o doce"+(st.com||f2Who()[0]?" com "+REL_C[st.com||f2Who()[0]].n:"")+".":P[2]+" é seu.")}
+  else if(a==="banca"){FST().stall=1;pfSave();f2Render("Banca montada. Suas mercadorias valem +50% hoje.")}
+  else if(a==="esperar"){if(S.h<20){S.h=20}pfSave();save();f2Render()}
+  else if(a==="momento"){st.clim=1;f2Stinger(f.id);var C=st.com&&REL_C[st.com];if(C){relAdd(st.com,10)}S.san=clamp(S.san+8,0,100);gainXP(20,true);
+    dj("vida",X.clim+" no "+f.n+(C?", com "+C.n:"")+".");unlock("fest2");pfSave();save();f2Render()}
+  else if(a==="guardar"){st.clim=2;pfSave();F2UI.sp=null;f2Render((st.com?REL_C[st.com].n+" +10 · ":"")+"Sanidade +8. A festa segue noite adentro.")}
+}
+function f2Stinger(fid){try{aud();if(!m2Init()||!sndOk())return;var t=AC.currentTime+.05,r=fid==="neve"||fid==="lanternas"?62:67;[0,4,7,12].forEach(function(x,i){INS.bell(r+12+x,t+i*.18,0,.05)});[0,4,7].forEach(function(x){INS.choir(r+x,t+.3,4,.05);INS.str(r+x-12,t+.3,4,.04)})}catch(e){}}
+function f2Close(){var el=$("#f2");if(el)el.remove();F2UI.open=false;F2UI.sp=null;try{renderHub()}catch(e){}}
+function f2Enter(){var f=festToday();if(!f)return;if(S.h<16){S.h=16}F2UI.sp=null;F2();pfSave();save();f2Render("Você atravessa o arco de entrada. A música da praça te alcança antes das luzes.");try{tip("fest2")}catch(e){}}
+/* entrada pela vila: substitui os quatro botões antigos por um portão */
+(function(){for(var i=0;i<PAX.length;i++){if(String(PAX[i]).indexOf("fest:contest")>=0){PAX[i]=function(lf){
+  var f=festToday();if(!f||lf.loc!=="vila"||!S||S.mode!=="free")return "";var st=F2(),done=st&&st.clim===2;
+  return '<button class="act f2gate" data-ac="fest:enter"><b>✦ Entrar na festa: '+esc(f.n)+'</b><span>'+(S.h>=24?"A festa acabou.":S.h<16?"Abre às 16h. Entrar agora espera até a abertura.":"Barracas, jogos, gente da história e "+esc(FX2[f.id].clim.toLowerCase())+" às 20h."+(done?" Você já viveu o grande momento.":""))+'</span></button>';
+}}}})();
+PAH.unshift(function(a){if(a!=="fest:enter")return false;if(festToday()&&S.h<24)f2Enter();return true});
+ACH.fest2=["Dentro da festa","Viva o grande momento de um festival."];
+ACH.fest2win=["Campeão da praça","Vença um concurso de festival."];
+ACH.fest2all=["As quatro estações","Guarde a lembrança dos quatro festivais."];
+TUT.fest2=[["✦","Você está na festa","Toque nas barracas: comida, jogo, gente, concurso, prêmios e a sua banca. Cada coisa leva um tempo."],["★","O grande momento","Às 20h acontece o ponto alto. Quem você convidar para passear vive esse momento com você."]];
+TUTN.fest2="Festival";
+/* música de praça e multidão quando a festa está aberta */
+H2.fest={n:"Praça em festa",bpm:112,root:62,mo:12,lead:"flute",lead2:"lute",pad:["str"],bass:"1.5.8.5.",arp:"lute",arpp:"1.3.5.3.",perc:"k.s.ksrs",
+  ch:"I IV I V I IV V I vi IV I V vi ii V I",
+  mel:["0/1 4/1 7/2 9/1 7/1 4/2","5/2 9/2 7/2 5/2","4/1 7/1 12/2 11/1 9/1 7/2","7/2 11/2 14/4","12/1 11/1 9/1 7/1 4/2 7/2","9/2 12/2 9/2 5/2","7/1 9/1 11/2 14/2 11/2","12/4 r/4",
+       "16/2 12/2 9/2 12/2","17/2 14/2 12/2 9/2","16/1 14/1 12/2 7/2 4/2","7/2 11/2 14/2 11/2","9/2 12/2 16/4","14/2 12/2 9/2 5/2","7/2 11/2 14/2 19/2","12/4 r/4"]};
+(function(){var M=H2.fest;M.ix=m2Parse(M.mel);M.chs=M.ch.split(" ").map(function(x){return CHD[x]||CHD.I});M.v22=true;M.gm=1.1;MOODS.h2_fest=M})();
+var _mmF2=musMood;musMood=function(){if(F2UI.open&&festToday()){try{var f=festToday();H2.fest.lead=f.id==="neve"?"box":f.id==="lanternas"?"harp":"flute"}catch(e){}return "h2_fest"}return _mmF2()};
+var _ascF2=ambScene;ambScene=function(){var sc=_ascF2();if(sc&&F2UI.open){sc.key+="|fest";sc.lay=[{k:"babble",n:6,v:.06},{k:"wind",v:.015}];sc.ev=[["tilintar",.25],["sino",.01]];if(festToday()&&festToday().id==="neve")sc.lay.push({k:"fire",v:.04})}return sc};
+/* se o jogo voltar ao título ou trocar de tela, fecha a praça */
+var _ttF2=toTitle;toTitle=function(){if(F2UI.open){var el=$("#f2");if(el)el.remove();F2UI.open=false}return _ttF2.apply(this,arguments)};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

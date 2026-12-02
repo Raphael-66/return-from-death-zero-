@@ -442,3 +442,16 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
   - Reverb dos efeitos encurtado de 2,6 s para 1,4 s.
   - Render offline do tema do Retornos: de 158 para 81 ms de processamento por segundo de áudio (−49%).
 - **Grave pesado no Retornos**: o ostinato subiu uma oitava e ficou mais baixo, com acento nos tempos (grave de 17% para 3–4% da energia).
+
+## Atualização 54 — festivais imersivos (nome público continua "Versão 2.0")
+- **Decisão do dono**: o nome que o jogador vê fica **Versão 2.0**. As mudanças seguem numeradas por dentro como atualizações (esta é a 54); o rodapé não muda mais a cada pacote.
+- **O jogador entra na festa**: no dia 10 de cada estação, a vila mostra um portão ("Entrar na festa") no lugar dos quatro botões antigos. A praça vira uma tela própria (`#f2`), das 16h à meia-noite, e cada atividade gasta tempo.
+  - **Praça desenhada** por festival (`f2SVG`): céu, bandeirinhas ou luzes, barracas com toldo, multidão que balança e o marco do centro (mastro florido, plataforma das lanternas, mesas compridas, fogueira). Os pontos tocáveis abrem cada barraca.
+  - **Barracas**: comida típica (3 pratos por festival), o jogo da festa (Trançar a coroa = memória com flores; Soltar a lanterna = equilíbrio contra o vento; Corrida do saco e Guerra de bolas de neve = ritmo) que dá fichas, gente da história presente na festa (com uma fala do festival; passear com alguém faz dessa pessoa a companhia da noite), concurso (o melhor produto da fazenda aumenta a chance), prêmios com fichas e a sua banca (+50% no Mercado).
+  - **O grande momento às 20h**: chuva de pétalas, lanternas subindo, o brinde das mesas ou a fogueira acesa. Animação na praça, sinos, coral e cordas, e um texto próprio. Se alguém te acompanha, a cena é com essa pessoa (amizade +10).
+  - **Lembranças**: uma por festival a cada ano (`PF.fsv`), trocada por fichas. Conquistas "Dentro da festa", "Campeão da praça" e "As quatro estações".
+  - **Som**: tema novo "Praça em festa" (Ré maior, 112 bpm; a flauta vira caixinha na neve e harpa nas lanternas) e multidão mais cheia enquanto a praça está aberta.
+- Correção de português: "Hoje é o Noite das Lanternas" virou "Hoje é dia de Noite das Lanternas".
+- `MG.memory` aceita símbolos e cores próprios (`o.runes`, `o.cols`).
+- Estado do dia em `PF.fe2` (zera sozinho no dia seguinte); saves antigos não mudam.
+- Teste novo: `tests/v54_festivais.js` (entrou no `tests/ci.sh`).
