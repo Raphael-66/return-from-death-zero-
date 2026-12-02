@@ -463,3 +463,15 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
   - Resultado na Trilha do lago: o grave embolado (80–300 Hz) ficou 10 dB abaixo da melodia (antes, 4 dB); Feira e Ocaso, ~7 dB.
 - **Aviso de festival ao acordar** (`fwakeShow`): no dia do festival, depois do resumo da manhã, uma tela mostra a praça desenhada, o horário (abre às 16h, o grande momento às 20h), a lembrança do ano e um botão "Ir para Irlam" (ou "Entrar na festa"). Uma vez por dia (`PF.fwake`), com um acorde de alaúde e sino.
 - `tests/v54_festivais.js` ganhou o aviso (aparece, leva a Irlam, não repete, não aparece em dia comum).
+
+## Atualização 56 — as quatro canções do rádio, recompostas
+- Diagnóstico: as canções de encerramento (Atualização 38) usavam osciladores crus (seno/triângulo/serra), passavam por um filtro de 3,6 kHz e duravam ~1 min, sem forma de canção. A melodia era um "bipe".
+- **Forma de canção** (`SONG`): introdução, verso, refrão, verso, refrão, ponte, refrão final **com mudança de tom** e final. Durações: Tempo que volta 3:02, Promessa de gelo 1:37, Cidade de cristal 2:03, Além da neve 2:25.
+- **Voz cantada sem letra** (`INS.voz`): vocalise com duas serras, três formantes que mudam de vogal a cada nota (a, o, e, u, i), vibrato atrasado, deslize entre notas ligadas e um sopro no ataque. Introdução e final ficam com o instrumento do estilo; verso, refrão e ponte com a voz.
+- **Arranjos por estilo** com os instrumentos da trilha Horas II (+ piano novo, `INS.pno`, com quatro parciais e decaimento por altura):
+  - *Tempo que volta* (piano): piano em arpejo, cordas, bumbo e chocalho no refrão, coral e flauta no refrão final (+2 semitons). O refrão usa o motivo do Retorno (Lá, Mi, Ré, Dó).
+  - *Promessa de gelo* (valsa 3/4): harpa em "um-dois-três", sinos, caixinha dobrando a voz no refrão, cordas.
+  - *Cidade de cristal* (city pop): piano elétrico em arpejo, baixo sincopado, bumbo, aro e chocalho, cordas.
+  - *Além da neve* (épica): coral e sinos na introdução, cordas e violoncelo no verso, staccato, taiko, metais e coral no refrão, mudança de tom de +1.
+- Mixagem: sem o filtro de 3,6 kHz; sala curta e mono da trilha; baixo uma oitava acima e bumbo mais leve (grave 4,6 dB abaixo da região da voz). RMS entre −27,6 e −30,5 dBFS.
+- Teste novo: `tests/v56_cancoes.js` (`SECMAX=200` e `ONLY=0..3` renderizam a canção inteira, uma por vez); entrou no `tests/ci.sh` em versão curta.

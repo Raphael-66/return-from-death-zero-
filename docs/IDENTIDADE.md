@@ -82,3 +82,6 @@ Frase: **"o lugar respira por baixo da música".** Ambiência é cama, não tema
 | Retornos | Volta | Si menor (2ª frígia), 72 | harpa → coral, staccato e relógio |
 | Batalha | Luta | Ré menor, 132 | metais → cordas, taiko (coral nos chefes) |
 Regra: a melodia mora na região média (alto-falante do celular); o grave é apoio, não protagonista.
+
+## Canções do rádio (Atualização 56)
+Encerramentos são **canções**: forma com refrão e mudança de tom no final, voz sem letra (vocalise) como protagonista, um estilo por par de arcos (piano, valsa de caixinha, city pop, épico). Letra cantada nunca: a voz é instrumento.
