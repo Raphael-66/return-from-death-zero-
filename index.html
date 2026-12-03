@@ -15609,6 +15609,18 @@ finishAct=function(a,q){
 var _pp61=paneProfile;
 paneProfile=function(p){_pp61(p);try{if(PF.new61){var m=p.querySelector("#cst58");if(m)m.insertAdjacentHTML("afterbegin",'<div class="sperk" style="margin-bottom:8px"><b>Habilidades do Retornos trocadas</b><span>As que só valiam no Modo Retornos saíram. O ramo Retorno agora ajuda a levantar depois de cair, nos dois modos. '+PF.back61+' ponto'+(PF.back61>1?"s voltaram":" voltou")+' para você.</span></div>');PF.new61=0;pfSave()}}catch(e){}};
 
+/* ===== Atualização 62: toque fantasma no fim dos minijogos =====
+   Os minijogos novos respondem ao pointerdown. No celular, ao soltar o dedo, o Android ainda gera um "click"
+   no mesmo ponto, que caía no botão Continuar da tela de resultado (mesma posição do botão do minijogo) e
+   fechava o resultado na hora. Agora, quando um minijogo termina, o primeiro click que não começou com um
+   toque novo é engolido (por até 1,5 s). */
+var GH62=0,PD62=0,CK62=0;
+document.addEventListener("pointerdown",function(){PD62=Date.now();if(GH62&&PD62-GH62>30)GH62=0},true);
+document.addEventListener("click",function(e){CK62=Date.now();if(GH62&&CK62-GH62<1500){e.stopPropagation();e.preventDefault();GH62=0}},true);
+var _mg62=playMG;
+/* só arma quando o minijogo termina com o dedo ainda na tela (toque começou e o click ainda não veio) */
+playMG=function(type,o,cb){return _mg62(type,o,function(q){var n=Date.now();if(PD62>CK62&&n-PD62<600)GH62=n;cb(q)})};
+
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */
 var _toTitle8=toTitle;

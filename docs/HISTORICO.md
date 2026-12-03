@@ -564,3 +564,10 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - **Vida**: Preparo caprichado vira **Ganha-pão** (atividades que pagam moedas rendem até 30% a mais).
 - Juramento de Abraçar a Morte refeito: À beira da morte +6, Levantar +2, Determinação +2, em troca de −8 de vida máxima.
 - Teste novo: `tests/v61_retorno.js` (no CI).
+
+## Atualização 62 — tela de resultado sumindo
+- Bug (vídeo do dono): ao terminar um minijogo de treino, a tela de resultado fechava sozinha e já abria o evento seguinte.
+- Causa: os minijogos novos (Atualização 59) respondem ao `pointerdown`. No Android, ao soltar o dedo, o navegador ainda gera um `click` no mesmo ponto, e ali já estava o botão "Continuar" do resultado ("Golpear!" e "Continuar" ocupam quase a mesma faixa da tela).
+- Correção: quando um minijogo termina com o dedo ainda na tela (houve `pointerdown` e o `click` ainda não veio), o primeiro `click` que não começou com um toque novo é engolido (até 1,5 s; `GH62`). Quando o minijogo termina por um clique normal (ex.: Pular), nada muda. Vale para todos os minijogos.
+- Teste novo: `tests/v62_toque_fantasma.js` (falha sem a correção).
+- Lição para o `CLAUDE.md`: botões que agem no `pointerdown` e trocam a tela precisam desse cuidado.
