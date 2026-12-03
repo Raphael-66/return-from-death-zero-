@@ -495,3 +495,14 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - **Correção durante a produção**: o nome `LEV` já existia (era usado pelo sono) e foi sobrescrito; renomeado para `LARE`. Lição virou teste: `tests/ci.sh` agora falha com qualquer `var` repetido no nível de cima do script (exceto `MOODS`, `PLACES` e `WX`, antigos).
 - Teste novo: `tests/v57_lar.js` (entrou no `tests/ci.sh`).
 - **Parte 2 (depois)**: decoração completa com móveis e morar junto dentro do lar.
+
+## Atualização 58 — Constelações (árvore de habilidades refeita)
+- **Diagnóstico**: a árvore era uma lista vertical de "+X%" em 7 abas, sem hierarquia, sem identidade de build e com respec só total (◆ 10).
+- **Mapa em constelações** (`cstSVG`, `cstLayout`): cada ramo é desenhado como uma constelação (linhas acendem ao aprender, estrelas que dá para aprender pulsam). Toque numa estrela para ver o cartão de detalhe (`cstDetail`): tipo do nó, **onde ele age** (`NTAG`: ⚔ Batalha, ☀ Modo Livre, ✺ Retornos, ✦ Tudo), efeito atual e prévia do próximo nível.
+- **Três tipos de nó**: passo (círculo, vários níveis), notável (losango, nós de custo 2 ou únicos) e **juramento** (estrela grande no pé de cada constelação).
+- **Juramentos** (`JUR`): um por ramo, despertam no nível 10 com 8 pontos gastos no ramo; só um ativo por vez (`PF.jur`), trocar é grátis. Cada um dá um bônus forte e cobra um preço (ex.: Fúria: cartas +2 e +1 de energia, −10 de vida máxima). Efeitos via `eq` e nós virtuais em `tr` (não mexem nos pontos gastos). Se as condições deixarem de valer, o juramento adormece.
+- **Seletor de ramos** em grade 4×2 com pontos gastos, barra de progresso, ponto dourado quando há algo para aprender e ★ no ramo do juramento.
+- **Trilha de marcos** (`cstRoad`): os próximos níveis com recompensa (pontos, juramentos, títulos). **Pontos de eco** novos nos níveis 20, 30 e 40 (`ECO_LV`, `PF.ms`), pagos também a quem já passou desses níveis.
+- **Desaprender nó a nó** (`pfUnlearn`): grátis até o nível 10, depois ◆ 1; não deixa soltar um nó do qual outro depende. **Redistribuir tudo** com dois toques: grátis até o nível 10, uma vez grátis para todos nesta atualização (`PF.freeRe`), depois ◆ 10.
+- Nenhum id de nó mudou; saves antigos migram (`PF.treeV=58`). Conquista "Juramento".
+- Teste novo: `tests/v58_constelacoes.js` (entrou no `tests/ci.sh`).

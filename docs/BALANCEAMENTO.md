@@ -53,3 +53,13 @@ Alvo: um canteiro rende cerca de ¤ 4,5–6 por dia; um lavrador (¤ 12/dia, 8 c
 | Completa, 4 na equipe nível 2 | 10.600 | +149 | ~72 dias |
 
 Referência: a renda mediana do Modo Livre sem fazenda é ~¤ 55/dia.
+
+## Constelações (Atualização 58)
+- Pontos até o nível 40: 1 por nível, +1 a cada 5 níveis, +1 nos níveis 20, 30 e 40 (eco) = 50. Custo da árvore inteira: 95 (cerca de 53% alcançável), por ramo: Mente 12, Corpo 10, Laços 11, Renome 17, Retorno 9, Combate 17, Vida 19.
+- Juramento: nível 10 e 8 pontos no ramo. Valor estimado de cada um ≈ 4 a 6 pontos de árvore, menos o preço:
+  - Estrategista: sorte +10%, +1 carta / −6 vida. Muralha: +16 vida, +6 escudo, −2 sanidade por golpe / −1 carta.
+  - Coração Aberto: aliados +2, conversas +2, presentes +4 / sorte −10%. Mercador: lojas −10%, XP +15% / −5 vida.
+  - Abraçar a Morte: ◆ +2 e XP +10 por Retorno, Determinação +2 / +1 sanidade por golpe. Fúria: cartas +2, +1 energia / −10 vida.
+  - Vida Simples: +6 XP em atividades, +9 sanidade ao dormir / −5 vida.
+- Preços com dano negativo foram evitados de propósito (um bônus negativo poderia deixar uma carta com dano ≤ 0).
+- Desaprender: grátis até o nível 10, depois ◆ 1 por nível. Redistribuir tudo: grátis até o nível 10, depois ◆ 10.

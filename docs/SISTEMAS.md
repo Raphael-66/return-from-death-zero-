@@ -70,3 +70,8 @@
 - `farmWork()` é a lida manual (2h, uma por dia). `fzPick`/`fzBest` escolhem a cultura que dá tempo na estação.
 - Produtos são `GOODS` com prefixo `fz_` no `LT()`; frutas entram nas listas `any` de `DON` que pedem frutas.
 - Interface: `farmBuyUI(land)`, `farmOpen()` (abas em `FZUI.tab`), ilustração `fzSVG(o, live)`. Ação no mapa: `faz:buy`/`faz:open` (categoria `faz` em `ACAT`). Mundo: `WSEC` id `faz`.
+
+## Constelações (Atualização 58)
+- Árvore de habilidades (`BR`/`ND`, pontos em `PF.tree`, `PF.pts`) mostrada como mapa por ramo (`cstBuild`, `cstSVG`). Use `trRaw(id)` para o nível comprado; `tr(id)` inclui os nós virtuais do juramento ativo.
+- Juramentos: `JUR[ramo]` com `eq` (somas em `eq(k)`) e `tr` (níveis virtuais). Ativo: `jurAct()`; condições: `jurOk(ramo)` (nível ≥ `JUR_LV`, ≥ `JUR_PTS` pontos no ramo, `brSpent`).
+- Nó novo: adicione em `BR`, refaça `ND` e dê uma etiqueta em `NTAG` (b, l, r, t).
