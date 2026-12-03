@@ -1275,6 +1275,13 @@ html.calm #f2 *{animation:none!important}
 .fw55 .fwl i{flex:none;font-style:normal;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--ink2);border:1px solid var(--fc);color:var(--fc)}
 .fw55 .fwl b{display:block;font-family:"Cardo",serif;font-size:17px;font-weight:400}.fw55 .fwl span{font-size:14px;color:var(--mute);line-height:1.45}.fw55 .fwl span b{color:var(--paper)}
 .fw55 .btn{width:100%;margin-top:6px}
+.lar57 .larsvg{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line);margin:8px 0 4px}
+.lar57 .lark{font-family:"Cardo",serif;font-size:16px;color:var(--gold);margin:12px 0 6px;border-bottom:1px solid var(--line);padding-bottom:2px}
+.lar57 .larmsg{margin:6px 0;padding:10px 12px;border-left:3px solid var(--gold);background:var(--ink2);border-radius:0 10px 10px 0;font-size:15px}
+.lar57 .larx{font-size:16px;line-height:1.55;margin:8px 0}.lar57 .larx2{font-family:"Cardo",serif;font-size:19px;line-height:1.4;color:var(--gold);margin:10px 0 14px}
+.lar57 .larw{display:flex;flex-wrap:wrap;gap:6px}
+.lar57 .larul{margin:4px 0 10px;padding-left:18px;font-size:14px;line-height:1.6;color:var(--mute)}.lar57 .larul b{color:var(--paper)}
+.lar57 .btn{width:100%;margin-top:6px}.lar57 .item .btn,.lar57 .larw .btn{width:auto;margin-top:0}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -14694,6 +14701,176 @@ epPlay=function(e,t,spb){
 };
 var _ev56=epVol;epVol=function(){return _ev56()*1.6};
 m2Out=function(node,rv){node.connect(M2.out||AUD.mus);if(rv&&M2.send){var s=AC.createGain();s.gain.value=rv;node.connect(s);s.connect(M2.send)}};
+
+/* ===== Atualização 57: o Lar (casa própria, parte 1) =====
+   Evolui as moradias (RES, Atualização 16): você escolhe qual casa comprada é o seu LAR, e ela ganha
+   nome, cores, desenho próprio por lugar, cômodos com efeito, visitas pela manhã, jantar com amigos e
+   acontecimentos do lugar. Lugares novos: casa no bairro baixo, cabana à beira do lago e a casa da fazenda.
+   Estado em L().lar (padrão vazio). Saves antigos: nada muda até você escolher um lar. */
+RES.bairro=[["Casa no bairro baixo",1500,9,0,"Apertada entre vizinhos, escada torta e gente boa na porta."]];
+RES.floresta=[["Cabana à beira do lago",2200,12,0,"Sobre palafitas, com a água batendo embaixo do assoalho."]];
+var LKIND={vila:"chale",bairro:"bairro",capital:"nobre",floresta:"cabana",pristella:"flut",fazenda:"campo"};
+var LKN={chale:"Chalé de Irlam",bairro:"Sobrado do bairro",nobre:"Casa no distrito nobre",cabana:"Cabana do lago",flut:"Casa do canal",campo:"Casa da fazenda",pedra:"Casa de pedra"};
+var LCAP={bairro:2,chale:3,cabana:3,flut:3,pedra:3,nobre:4,campo:4};
+var LFA=[["Marfim","#e9dcc0"],["Madeira","#b98a5a"],["Azul-céu","#9fc3e0"],["Rosa-pétala","#e7b3b0"],["Verde-sálvia","#a9c3a0"]];
+var LTE=[["Terracota","#b4573f"],["Ardósia","#55607a"],["Musgo","#5f7a4a"],["Palha","#c9a24c"]];
+var LROOM={varanda:{n:"Varanda",p:400,d:"Gente passa para visitar pela manhã."},jardim:{n:"Jardim",p:350,d:"+4 de sanidade ao acordar em casa."},
+  biblioteca:{n:"Biblioteca",p:600,d:"+6 de XP ao acordar em casa."},estante:{n:"Estante de lembranças",p:300,d:"Mostra as lembranças dos festivais e os troféus. +1 de sanidade por lembrança ao acordar (até 5)."}};
+function LAR(){var lf=L();return lf.lar||(lf.lar={loc:null,nm:"",fa:0,te:0,rm:{},obra:null,day:-1,wake:-1,mv:0,jan:-1,vis:0})}
+function larReal(loc){loc=loc||LAR().loc;if(loc==="fazenda"){var F=FZ();return F?F.loc:null}return loc}
+function larKind(loc){loc=loc||LAR().loc;return LKIND[loc]||"pedra"}
+function larOwnedHere(loc){var x=resAt(loc);return !!(x&&!x.rent&&loc!=="casa")}
+function larOk(loc){if(loc==="fazenda"){var F=FZ();return !!(F&&F.built.casa)}if(!larOwnedHere(loc))return false;if(loc==="capital"&&RS().capital<2)return false;if(loc==="pristella"&&RS().pristella<2)return false;return true}
+function larName(){var A=LAR();return A.nm||(A.loc==="fazenda"&&FZ()?FZ().name:LKN[larKind()])}
+function larCap(){return LCAP[larKind()]||3}
+function larRooms(){var A=LAR();return Object.keys(A.rm).filter(function(k){return A.rm[k]})}
+/* a casa da fazenda vira moradia quando é o seu lar */
+var _resAtLar=resAt;
+resAt=function(id){var r=_resAtLar(id);if(r)return r;try{var A=L().lar;if(A&&A.loc==="fazenda"&&FZ()&&FZ().built.casa&&id===FZ().loc)return {loc:id,t:1,n:larName(),b:10,rent:0}}catch(e){}return r};
+/* ---------- desenho ---------- */
+function larSVG(o){
+  var k=o.kind,fa=LFA[o.fa%LFA.length][1],te=LTE[o.te%LTE.length][1],rm=o.rm||{},h=S?Math.floor(S.h||12)%24:12,night=h<6||h>=19,win=night?"#f6dc9c":"#8ea6f2",wo=night?".95":".5";
+  var sky=night?["#141a30","#2a2440"]:k==="cabana"?["#6a8fbf","#c8d8c0"]:["#4f6fa8","#d9b07a"];
+  var s='<svg class="larsvg" viewBox="0 0 360 200" role="img" aria-label="Desenho do seu lar"><defs><linearGradient id="larSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+sky[0]+'"/><stop offset="1" stop-color="'+sky[1]+'"/></linearGradient></defs><rect width="360" height="200" rx="10" fill="url(#larSky)"/>';
+  if(night)s+='<circle cx="318" cy="28" r="9" fill="#f3ead8" opacity=".85"/>';
+  /* fundo de cada lugar */
+  if(k==="bairro"||k==="nobre")s+='<path d="M0 120V70h34v-14h30v30h26V60h40v60zM230 120V64h34v-12h28v22h30V58h38v62z" fill="'+(k==="nobre"?"#3a3648":"#2a2230")+'"/>';
+  else if(k==="cabana")s+='<path d="M0 110 Q60 80 120 100 T240 92 T360 100 V200 H0Z" fill="#2c4a3a"/><rect y="140" width="360" height="60" fill="#3d6f8f"/><path d="M0 150 Q30 146 60 150 T120 150 T180 150 T240 150 T300 150 T360 150" stroke="#9fc3e0" stroke-opacity=".5" fill="none"/>';
+  else if(k==="flut")s+='<path d="M0 120V76h40v-10h36v54zM270 120V70h40v-8h50v58z" fill="#3a5a7a"/><rect y="148" width="360" height="52" fill="#2d6f9a"/><path d="M0 160 Q40 154 80 160 T160 160 T240 160 T320 160 T400 160" stroke="#bfe3ff" stroke-opacity=".5" fill="none"/>';
+  else if(k==="campo")s+='<path d="M0 120 Q90 100 180 116 T360 110 V200 H0Z" fill="#4a6a3a"/>'+[0,1,2,3,4].map(function(i){return '<rect x="'+(250+i*20)+'" y="150" width="14" height="10" rx="2" fill="#4a3622"/>'}).join("");
+  else s+='<path d="M0 124 Q80 104 160 118 T360 112 V200 H0Z" fill="#3d4a2a"/>'+(k==="chale"?'<circle cx="300" cy="104" r="20" fill="#2e4a2a"/><rect x="298" y="110" width="4" height="22" fill="#4a3622"/>':'');
+  if(k!=="cabana"&&k!=="flut")s+='<rect y="150" width="360" height="50" fill="'+(k==="bairro"||k==="nobre"?"#4a4048":"#3a2c22")+'"/>';
+  /* a casa */
+  var X=140,Y=68,W=92,H=72;
+  if(k==="bairro"){X=150;W=64;Y=50;H=100}
+  if(k==="nobre"){X=124;W=116;Y=60;H=90}
+  if(k==="cabana"){Y=64;H=64}
+  if(k==="flut"){Y=78;H=68}
+  if(k==="cabana")s+=[0,1,2,3].map(function(i){return '<rect x="'+(X+6+i*26)+'" y="'+(Y+H)+'" width="5" height="26" fill="#5a3f2a"/>'}).join("");
+  if(k==="flut")s+='<rect x="'+(X-6)+'" y="'+(Y+H)+'" width="'+(W+12)+'" height="8" rx="3" fill="#6b4a32"/>';
+  s+='<rect x="'+X+'" y="'+Y+'" width="'+W+'" height="'+H+'" fill="'+fa+'" stroke="#2a2230"/>';
+  if(k==="nobre")s+='<rect x="'+(X+8)+'" y="'+(Y+10)+'" width="6" height="'+(H-10)+'" fill="#f3ead8"/><rect x="'+(X+W-14)+'" y="'+(Y+10)+'" width="6" height="'+(H-10)+'" fill="#f3ead8"/><path d="M'+(X-6)+' '+Y+' L'+(X+W/2)+' '+(Y-26)+' L'+(X+W+6)+' '+Y+'Z" fill="'+te+'" stroke="#2a2230"/>';
+  else if(k==="bairro")s+='<path d="M'+(X-4)+' '+Y+' L'+(X+W/2)+' '+(Y-20)+' L'+(X+W+4)+' '+Y+'Z" fill="'+te+'" stroke="#2a2230"/><rect x="'+(X-30)+'" y="'+(Y+24)+'" width="30" height="'+(H-24)+'" fill="#6b5a5a"/><rect x="'+(X+W)+'" y="'+(Y+16)+'" width="34" height="'+(H-16)+'" fill="#5a5060"/>';
+  else s+='<path d="M'+(X-10)+' '+(Y+2)+' L'+(X+W/2)+' '+(Y-30)+' L'+(X+W+10)+' '+(Y+2)+'Z" fill="'+te+'" stroke="#2a2230"/>';
+  /* porta e janelas */
+  var dx=X+W/2-7,dy=Y+H-24;s+='<rect x="'+dx+'" y="'+dy+'" width="14" height="24" rx="2" fill="#5a3a26"/><circle cx="'+(dx+11)+'" cy="'+(dy+13)+'" r="1.2" fill="#e2b867"/>';
+  var wins=k==="bairro"?[[X+10,Y+14],[X+W-24,Y+14],[X+10,Y+44],[X+W-24,Y+44]]:[[X+10,Y+16],[X+W-24,Y+16]];
+  wins.forEach(function(w){s+='<rect x="'+w[0]+'" y="'+w[1]+'" width="14" height="13" fill="'+win+'" opacity="'+wo+'" stroke="#2a2230"/>'});
+  /* cômodos aparecem por fora */
+  if(rm.biblioteca)s+='<rect x="'+(X+W-14)+'" y="'+(Y-30)+'" width="10" height="20" fill="#6b5a4a"/><rect x="'+(X+W/2-6)+'" y="'+(Y-16)+'" width="12" height="10" rx="5" fill="'+win+'" opacity="'+wo+'"/>';
+  if(rm.varanda)s+='<rect x="'+(X-16)+'" y="'+(Y+H-6)+'" width="'+(W+32)+'" height="6" fill="#8a6a45"/><path d="M'+(X-16)+' '+(Y+H-20)+' H'+(X+W+16)+'" stroke="#8a6a45" stroke-width="2"/>'+[0,1,2,3,4,5,6].map(function(i){return '<rect x="'+(X-16+i*((W+32)/6))+'" y="'+(Y+H-20)+'" width="2" height="14" fill="#8a6a45"/>'}).join("");
+  if(rm.jardim)s+=[0,1,2,3,4,5].map(function(i){var fx=(i<3?X-40+i*10:X+W+18+(i-3)*10),fy=Y+H+(k==="cabana"||k==="flut"?-6:6);return '<circle cx="'+fx+'" cy="'+fy+'" r="4" fill="#3f6b3a"/><circle cx="'+fx+'" cy="'+(fy-3)+'" r="2" fill="'+["#f0a38f","#f6dc9c","#e7b3b0"][i%3]+'"/>'}).join("");
+  if(rm.estante)s+='<rect x="'+(X+10)+'" y="'+(Y+16)+'" width="14" height="13" fill="none" stroke="#e2b867" stroke-width="1.6"/>';
+  return s+'</svg>';
+}
+/* ---------- tela do lar ---------- */
+function larOpen(msg){
+  var A=LAR();if(!A.loc)return larPick();var here=L().loc===larReal(),rs=larRooms(),cap=larCap();
+  var h='<div class="fz53 lar57"><p class="sec" style="margin:0">Seu lar · '+esc(PLBY[larReal()]?PLBY[larReal()].n:"")+'</p><h2 style="margin:0">'+esc(larName())+'</h2>'+larSVG({kind:larKind(),fa:A.fa,te:A.te,rm:A.rm})+(msg?'<p class="larmsg">'+esc(msg)+'</p>':'');
+  h+='<p class="lark">Cômodos · '+rs.length+' de '+cap+'</p>';
+  if(A.obra)h+='<div class="fzob"><b>Em obra: '+esc(LROOM[A.obra].n)+'</b><span>Fica pronto amanhã.</span></div>';
+  Object.keys(LROOM).forEach(function(k){var R=LROOM[k],got=A.rm[k],full=rs.length>=cap;h+='<div class="item'+(got?" got":"")+'"><div><b>'+(got?"✓ ":"")+esc(R.n)+'</b><span>'+esc(R.d)+'</span></div>'+(got?'':'<button class="btn small" data-lr="'+k+'"'+(A.obra||full||S.coin<R.p?" disabled":"")+'>'+(full?"Sem espaço":"¤ "+R.p)+'</button>')+'</div>'});
+  if(A.rm.estante){var sv=f2SvN(),tr=(LT().trofeu||0);h+='<p class="fine" style="margin:4px 0 0">Na estante: '+sv+' lembrança(s) de festival'+(tr?" e "+tr+" troféu(s)":"")+'.</p>'}
+  var who=larDinnerWho();
+  h+='<p class="lark">Jantar</p>'+(!here?'<p class="fine">Vá para casa para receber alguém.</p>':S.h<17?'<p class="fine">O jantar é a partir das 17h.</p>':A.jan===S.day?'<p class="fine">Você já recebeu alguém hoje.</p>':!who.length?'<p class="fine">Ninguém próximo o bastante ainda (6 corações).</p>':'<div class="larw">'+who.map(function(id){return '<button class="btn small" data-lj="'+id+'">'+esc(REL_C[id].n)+'</button>'}).join("")+'</div>');
+  h+='<p class="lark">Do seu jeito</p><input id="larNm" class="fzin" maxlength="26" value="'+esc(A.nm||"")+'" placeholder="'+esc(larName())+'" aria-label="Nome da casa">'+
+    '<p class="fine" style="margin:6px 0 4px">Paredes</p><div class="fzsw">'+LFA.map(function(x,i){return '<button class="fzc'+(i===A.fa?" on":"")+'" data-lf="'+i+'" style="--sw:'+x[1]+'"><i></i><span>'+x[0]+'</span></button>'}).join("")+'</div>'+
+    '<p class="fine" style="margin:6px 0 4px">Telhado</p><div class="fzsw">'+LTE.map(function(x,i){return '<button class="fzc'+(i===A.te?" on":"")+'" data-lt="'+i+'" style="--sw:'+x[1]+'"><i></i><span>'+x[0]+'</span></button>'}).join("")+'</div>';
+  h+='<p class="fine" style="margin:8px 0 0">'+esc(larPerk())+'</p><button class="btn" id="larMove">Mudar de lar</button><button class="btn" id="larX">Fechar</button></div>';
+  var o=ovl(h);o.classList.add("larov");
+  function re(m){larOpen(m)}
+  o.querySelectorAll("[data-lr]").forEach(function(b){b.onclick=function(){var k=b.getAttribute("data-lr"),R=LROOM[k];if(S.coin<R.p||A.obra)return;S.coin-=R.p;A.obra=k;sfx("buy");pfSave();save();re("A obra do cômodo começou. Amanhã está pronto.")}});
+  o.querySelectorAll("[data-lf]").forEach(function(b){b.onclick=function(){A.fa=+b.getAttribute("data-lf");larNm();save();re()}});
+  o.querySelectorAll("[data-lt]").forEach(function(b){b.onclick=function(){A.te=+b.getAttribute("data-lt");larNm();save();re()}});
+  o.querySelectorAll("[data-lj]").forEach(function(b){b.onclick=function(){larDinner(b.getAttribute("data-lj"))}});
+  function larNm(){var i=$("#larNm");if(i)A.nm=String(i.value||"").trim().slice(0,26)}
+  $("#larNm").onchange=function(){larNm();save()};
+  $("#larMove").onclick=function(){larNm();save();larPick()};
+  $("#larX").onclick=function(){larNm();save();o.hidden=true;o.classList.remove("larov");renderHub()};
+}
+function larPerk(){var k=larKind();return {chale:"Em Irlam: +2 fichas ao entrar nos festivais e visitas frequentes da vizinhança.",bairro:"No bairro: os vizinhos fazem favores, mas às vezes algo some.",nobre:"No distrito nobre: recepções que rendem apoio à sua candidata, e uma taxa de ¤ 30 por semana.",
+  cabana:"No lago: +6 de sanidade a mais ao acordar; visitas são raras e especiais.",flut:"No canal: acordar com o barulho dos barcos (+3 de sanidade) e um peixe de vez em quando; a umidade custa ¤ 10 por semana.",campo:"Na fazenda: a equipe fica mais animada (+2 de ânimo por noite).",pedra:"Uma casa firme, sem surpresas."}[k]}
+function larPick(){
+  var A=LAR(),opts=Object.keys(RES).filter(function(k){return k!=="casa"&&larOk(k)}).map(function(k){return {loc:k,n:(resAt(k)||{}).n}});
+  if(FZ()&&FZ().built.casa)opts.push({loc:"fazenda",n:"Casa da fazenda · "+FZ().name});
+  var h='<div class="fz53 lar57"><p class="sec" style="margin:0">Seu lar</p><h2 style="margin:0">Onde é a sua casa?</h2><p class="fine">Escolha uma casa comprada para ser o seu lar. Ela ganha nome, cores, cômodos e visitas. Quartos de aluguel não contam.'+(A.loc?' Mudar de lar deixa os cômodos da casa atual para trás.':'')+'</p>';
+  if(!opts.length)h+='<p class="fine">Você ainda não tem casa própria. Os lugares que viram lar:</p>'+larWhere();
+  opts.forEach(function(x){h+='<div class="item'+(A.loc===x.loc?" got":"")+'"><div><b>'+esc(x.n||LKN[LKIND[x.loc]||"pedra"])+'</b><span>'+esc(LKN[LKIND[x.loc]||"pedra"])+' · '+esc(PLBY[larReal(x.loc)]?PLBY[larReal(x.loc)].n:"")+'</span></div>'+(A.loc===x.loc?'<span>Seu lar</span>':'<button class="btn small" data-lp="'+x.loc+'">Morar aqui</button>')+'</div>'});
+  h+='<button class="btn" id="lpX">Voltar</button></div>';
+  var o=ovl(h);o.classList.add("larov");
+  o.querySelectorAll("[data-lp]").forEach(function(b){b.onclick=function(){larSet(b.getAttribute("data-lp"))}});
+  $("#lpX").onclick=function(){o.hidden=true;o.classList.remove("larov");renderHub()};
+}
+function larWhere(){return '<ul class="larul"><li><b>Irlam</b>: casinha ou casa com jardim.</li><li><b>Bairro Pobre</b>: casa no bairro baixo.</li><li><b>Floresta e lago</b>: cabana sobre palafitas.</li><li><b>Capital</b>: casa no distrito nobre.</li><li><b>Pristella</b>: casa flutuante no canal.</li><li><b>Sua fazenda</b>: depois que a casa da fazenda estiver pronta.</li></ul>'}
+function larSet(loc){
+  var A=LAR(),first=!A.mv,old=A.loc;if(old&&old!==loc){A.rm={};A.obra=null;A.nm="";}A.loc=loc;A.mv=1;unlock("lar2");dj("vida","Novo lar: "+larName()+".");pfSave();save();
+  if(first){var h='<div class="fz53 lar57 larbye"><p class="sec" style="margin:0">Mudança</p><h2 style="margin:0">O quarto emprestado</h2><p class="larx">Você dobra o lençol da cama da mansão pela última vez. O quarto continua igual: a cadeira torta, a janela que range, o cheiro de cera no assoalho.</p><p class="larx">Não era seu, mas foi onde você dormiu nas noites mais difíceis. Na porta, você olha para trás um segundo a mais do que precisava.</p><p class="larx2">Agora existe um lugar que é seu. A chave pesa pouco no bolso e muito no peito.</p><button class="btn primary" id="lbOk">Abrir a porta de casa</button></div>';
+    var o=ovl(h);$("#lbOk").onclick=function(){larOpen("Bem-vindo ao seu lar. Dê um nome a ele, se quiser.")};try{aud();if(m2Init()&&sndOk()){var t=AC.currentTime+.05;[69,76,74,72].forEach(function(m,i){INS.harp(m,t+i*.35,.6,.06)})}}catch(e){}}
+  else larOpen("Mudança feita. Os cômodos da casa antiga ficaram para trás.");
+}
+/* ---------- jantar ---------- */
+function larDinnerWho(){return Object.keys(REL_C).filter(function(k){try{return charOk(k)&&heartsOf(k).v>=6}catch(e){return false}}).slice(0,6)}
+var LJAN=["{n} chega com uma travessa coberta, \"só por educação\". A comida dos dois acaba misturada no mesmo prato.","{n} repara em cada canto da casa e diz que ficou com a sua cara. Você não sabe se é elogio. É.","A conversa vai até a vela acabar. {n} vai embora devagar, como quem não quer ir.","{n} insiste em lavar a louça. Vocês lavam juntos, e metade da água vai parar no chão."];
+function larDinner(id){var A=LAR(),C=REL_C[id];if(!C||A.jan===S.day)return;A.jan=S.day;relAdd(id,6);gainXP(10,true);advanceTime(2);dj("amor","Jantar em casa com "+C.n+".");pfSave();save();
+  larOpen(LJAN[Math.floor(Math.random()*LJAN.length)].replace(/\{n\}/g,C.n)+" Amizade +6.")}
+/* ---------- a manhã em casa: bônus, visitas e acontecimentos ---------- */
+var _sdLar=sleepDay;
+sleepDay=function(){var A=null,home=false;try{A=L().lar;if(A&&A.loc&&S.mode==="free"){var sp=sleepPlace();home=!sp.far&&sp.loc===larReal()}}catch(e){}
+  var r=_sdLar.apply(this,arguments);
+  try{if(A&&A.loc){if(A.obra){A.rm[A.obra]=1;A.obra=null;if(larRooms().length>=larCap())unlock("lar4")}if(home)A.wake=S.day;pfSave();save()}}catch(e){}return r};
+function f2SvN(){var n=0,sv=PF.fsv||{};for(var k in sv)n+=sv[k].length;return n}
+var LARE={
+ chale:[{t:"Um bolo na porta",x:"A vizinha deixou um bolo de fubá ainda quente no seu degrau, com um bilhete torto: \"para a casa nova\".",san:6}],
+ bairro:[{t:"Um favor do bairro",x:"O menino da casa ao lado avisa que a carroça de frutas vai passar com preço bom. Você economiza nas compras do dia.",coin:25},{t:"Sumiu alguma coisa",x:"A cerca do quintal amanheceu aberta e algumas moedas da janela sumiram. O bairro é assim: dá e tira.",coin:-15}],
+ nobre:[{t:"Recepção no salão",x:"Um vizinho influente te convida para um chá. Você fala bem da sua candidata entre um biscoito e outro.",sup:1},{t:"A taxa do distrito",x:"Chega a cobrança semanal da guarda do distrito.",coin:-30,week:1}],
+ cabana:[{t:"Um bicho ferido",x:"Um filhote de raposa dormiu embaixo da cabana, com a pata machucada. Você enfaixa como dá. Ao meio-dia, ele já foi embora, mas deixou pegadas no seu coração.",san:8},{t:"Névoa sobre a água",x:"O lago amanhece coberto de névoa. Por alguns minutos, o mundo inteiro é só você e o barulho da água.",san:5}],
+ flut:[{t:"A umidade cobra",x:"A madeira do assoalho inchou de novo. O carpinteiro do canal cobra a visita.",coin:-10,week:1},{t:"Peixe na janela",x:"Um pescador amigo joga um peixe fresco pela sua janela, rindo. Almoço garantido.",san:4}],
+ campo:[{t:"Café com a equipe",x:"A equipe toma café na sua cozinha antes de começar. Ninguém fala muito, todo mundo sorri.",san:4}],
+ pedra:[{t:"Manhã tranquila",x:"A casa range de leve, o sol entra pela fresta. Nada acontece, e isso é bom.",san:3}]
+};
+var LVIS=["{n} bate na sua porta logo cedo, com pão e uma desculpa qualquer para conversar.","{n} passa na frente da casa, para, volta e pergunta se o chá já está pronto.","{n} aparece \"por acaso\" e fica a manhã inteira sentado na varanda.","{n} traz uma flor para o seu jardim. Ou para você. Não fica claro."];
+function larMorning(){
+  var A=L().lar;if(!A||!A.loc||A.wake!==S.day||A.day===S.day)return null;A.day=S.day;
+  var k=larKind(),san=3,xp=0,lines=[];
+  if(A.rm.jardim)san+=4;if(A.rm.biblioteca)xp+=6;if(A.rm.estante)san+=Math.min(5,f2SvN()+(LT().trofeu||0));if(k==="cabana")san+=6;if(k==="flut")san+=3;
+  if(k==="campo"&&FZ())FZ().work.forEach(function(w){w.mood=Math.min(100,w.mood+2)});
+  S.san=clamp(S.san+san,0,100);if(xp)gainXP(xp,true);
+  var out=null;
+  if(A.rm.varanda&&Math.random()<(k==="cabana"?.15:k==="chale"?.45:.35)){var who=Object.keys(REL_C).filter(function(id){try{return charOk(id)&&heartsOf(id).v>=3}catch(e){return false}});
+    if(who.length){var id=who[Math.floor(Math.random()*who.length)];out={vis:id,x:LVIS[Math.floor(Math.random()*LVIS.length)].replace(/\{n\}/g,REL_C[id].n)}}}
+  if(!out&&Math.random()<.3){var evs=(LARE[k]||LARE.pedra).filter(function(e){return !e.week||S.day%7===0});if(evs.length)out={ev:evs[Math.floor(Math.random()*evs.length)]}}
+  if(k==="nobre"&&S.day%7===0&&!(out&&out.ev&&out.ev.week)){S.coin=Math.max(0,S.coin-30)}
+  if(k==="flut"&&S.day%7===0&&!(out&&out.ev&&out.ev.week)){S.coin=Math.max(0,S.coin-10)}
+  pfSave();save();return {san:san,xp:xp,out:out};
+}
+function larMorningShow(r){
+  if(!r||!r.out)return;var o2=r.out,h;
+  if(o2.vis){var C=REL_C[o2.vis];h='<div class="fz53 lar57"><p class="sec" style="margin:0">Visita · '+esc(larName())+'</p><h2 style="margin:0">'+esc(C.n)+' veio ver você</h2><p class="larx">'+esc(o2.x)+'</p><button class="btn primary" data-lv="cha">Fazer um chá (amizade +4)</button><button class="btn" data-lv="passeio">Mostrar a casa (amizade +3, XP +6)</button></div>'}
+  else{var E=o2.ev;h='<div class="fz53 lar57"><p class="sec" style="margin:0">Manhã em '+esc(larName())+'</p><h2 style="margin:0">'+esc(E.t)+'</h2><p class="larx">'+esc(E.x)+'</p><p class="fine">'+[E.san?"Sanidade +"+E.san:"",E.coin?(E.coin>0?"¤ +":"¤ ")+E.coin:"",E.sup?"Apoio à sua candidata +1":""].filter(Boolean).join(" · ")+'</p><button class="btn primary" data-lv="ok">Bom dia</button></div>'}
+  var o=ovl(h);
+  o.querySelectorAll("[data-lv]").forEach(function(b){b.onclick=function(){var v=b.getAttribute("data-lv");
+    if(o2.vis){relAdd(o2.vis,v==="cha"?4:3);if(v==="passeio")gainXP(6,true);var A=LAR();A.vis=(A.vis||0)+1;if(A.vis>=5)unlock("lar5")}
+    else{var E=o2.ev;if(E.san)S.san=clamp(S.san+E.san,0,100);if(E.coin)S.coin=Math.max(0,S.coin+E.coin);if(E.sup){try{var T=THR(),c=T.camp||(PF.thr&&PF.thr.camp);var rg=Object.keys(T.sup||{})[0];if(c&&rg)supAdd(rg,c,1)}catch(e){}}}
+    pfSave();save();o.hidden=true;renderHub()}});
+}
+var _rhLar=renderHub;
+renderHub=function(){_rhLar.apply(this,arguments);try{var A=L().lar;if(!S||S.mode!=="free"||!A||!A.loc||A.wake!==S.day||A.day===S.day)return;
+  setTimeout(function(){if(A.day===S.day)return;if(!$("#overlay").hidden||$("#hub").hidden||B||$("#tut:not(.out)")||(typeof F2UI!=="undefined"&&F2UI.open))return;if(festToday()&&PF.fwake!==S.day)return;
+    var r=larMorning();if(r){try{toast("Acordar em casa: sanidade +"+r.san+(r.xp?" · XP +"+r.xp:""))}catch(e){}larMorningShow(r)}},900)}catch(e){}};
+/* Irlam: +2 fichas ao entrar na festa */
+var _f2eLar=f2Enter;f2Enter=function(){_f2eLar.apply(this,arguments);try{var st=F2();if(st&&larKind()==="chale"&&LAR().loc&&!st.lb){st.lb=1;st.fi+=2;f2Render("Os vizinhos guardaram duas fichas para você. +2 fichas.")}}catch(e){}};
+/* ---------- ganchos ---------- */
+ACAT.splice(1,0,["lar","Lar",/^lar/]);
+PAX.unshift(function(lf){if(!S||S.mode!=="free")return "";var A=LAR();if(A.loc&&lf.loc===larReal())return '<button class="act" data-ac="lar"><b>⌂ '+esc(larName())+'</b><span>Seu lar. Cômodos, cores, jantar'+(A.obra?" · obra em andamento":"")+'.</span></button>';
+  if(!A.loc&&(larOk(lf.loc)||(FZ()&&FZ().built.casa&&FZ().loc===lf.loc)))return '<button class="act" data-ac="lar"><b>⌂ Fazer daqui o seu lar</b><span>Escolha uma casa sua para virar lar: nome, cores, cômodos e visitas.</span></button>';return ""});
+PAH.unshift(function(a){if(a!=="lar")return false;var A=LAR();if(A.loc)larOpen();else larPick();return true});
+WSEC.push({id:"lar",n:"Lar",render:function(b){var A=LAR(),h='';
+  if(A.loc){h+='<div class="item"><div><b>⌂ '+esc(larName())+'</b><span>'+esc(PLBY[larReal()]?PLBY[larReal()].n:"")+' · cômodos '+larRooms().length+'/'+larCap()+'</span></div><button class="btn small" id="larW">Abrir</button></div>'}
+  else h+='<p class="fine" style="margin:0 0 6px">Sua casa própria vira lar: nome, cores, cômodos e visitas pela manhã.</p>'+larWhere()+'<button class="btn small" id="larW">Escolher meu lar</button>';
+  b.innerHTML=h;var w=b.querySelector("#larW");if(w)w.onclick=function(){if(A.loc)larOpen();else larPick()}}});
+ACH.lar2=["Lar, doce lar","Escolha uma casa para ser o seu lar."];
+ACH.lar4=["Casa cheia","Construa todos os cômodos que cabem no seu lar."];
+ACH.lar5=["Porta aberta","Receba 5 visitas em casa."];
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

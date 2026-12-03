@@ -475,3 +475,23 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
   - *Além da neve* (épica): coral e sinos na introdução, cordas e violoncelo no verso, staccato, taiko, metais e coral no refrão, mudança de tom de +1.
 - Mixagem: sem o filtro de 3,6 kHz; sala curta e mono da trilha; baixo uma oitava acima e bumbo mais leve (grave 4,6 dB abaixo da região da voz). RMS entre −27,6 e −30,5 dBFS.
 - Teste novo: `tests/v56_cancoes.js` (`SECMAX=200` e `ONLY=0..3` renderizam a canção inteira, uma por vez); entrou no `tests/ci.sh` em versão curta.
+
+## Atualização 57 — o Lar (casa própria, parte 1)
+- **Evolui as moradias** da Atualização 16 (`RES`) em vez de criar um sistema paralelo: as casas que o jogador já tem continuam dele, e uma casa comprada (aluguel não conta) pode virar o **lar** (`L().lar`).
+- **Lugares novos**: casa no bairro baixo (`RES.bairro`, ¤ 1.500) e cabana à beira do lago (`RES.floresta`, ¤ 2.200, sobre palafitas). A **casa da fazenda** vira moradia quando é o lar (`resAt` reconhece o lugar da fazenda; sono +10).
+- **Estilos de vida por lugar** (`LKIND`), cada um com desenho próprio (`larSVG`) e um efeito:
+  - chalé de Irlam: +2 fichas ao entrar na festa; vizinhança visita mais;
+  - sobrado do bairro: favores e pequenos sumiços;
+  - distrito nobre: recepções que rendem apoio à candidata e uma taxa de ¤ 30 por semana;
+  - cabana do lago: +6 de sanidade a mais ao acordar; visitas raras;
+  - casa do canal: +3 de sanidade e peixe na janela; umidade de ¤ 10 por semana;
+  - casa da fazenda: equipe +2 de ânimo por noite.
+- **Personalização**: nome, cor das paredes (5) e do telhado (4).
+- **Cômodos** (`LROOM`, 2 a 4 por casa, um por noite): varanda (visitas), jardim (+4 de sanidade), biblioteca (+6 de XP), estante de lembranças (mostra lembranças de festival e troféus, +1 de sanidade por item, até 5). Os cômodos aparecem no desenho.
+- **A manhã em casa** (`larMorning`): acordar no lar dá +3 de sanidade e os efeitos dos cômodos; às vezes vem uma **visita** (com varanda; quem tem 3+ corações; chá ou mostrar a casa) ou um **acontecimento do lugar** (`LARE`). O aviso de festival tem prioridade.
+- **Jantar**: a partir das 17h, receber alguém com 6+ corações (amizade +6, 2 horas, cena curta).
+- **Mudança**: a primeira vez tem uma cena de despedida do quarto emprestado na mansão. Mudar de lar deixa os cômodos para trás.
+- Hub: ação "⌂ Seu lar" no lugar da casa (categoria `lar` no `ACAT`); aba Mundo com a seção "Lar". Conquistas "Lar, doce lar", "Casa cheia" e "Porta aberta".
+- **Correção durante a produção**: o nome `LEV` já existia (era usado pelo sono) e foi sobrescrito; renomeado para `LARE`. Lição virou teste: `tests/ci.sh` agora falha com qualquer `var` repetido no nível de cima do script (exceto `MOODS`, `PLACES` e `WX`, antigos).
+- Teste novo: `tests/v57_lar.js` (entrou no `tests/ci.sh`).
+- **Parte 2 (depois)**: decoração completa com móveis e morar junto dentro do lar.

@@ -1,6 +1,6 @@
 # Retorno pela Morte — guia para o Claude
 
-Jogo de fã (não oficial, sem fins lucrativos) inspirado em Re:Zero, em **português do Brasil**, feito como PWA de um arquivo só. Dono: Raphael-66. Nome público: **Versão 2.0** (rodapé "Versão 2.0 · funciona offline"). **Decisão do dono: não mude esse número** a cada pacote; as mudanças são numeradas por dentro como "Atualização N" no histórico e nos commits (a última foi a 56). Publicado no GitHub Pages: https://raphael-66.github.io/return-from-death-zero-/
+Jogo de fã (não oficial, sem fins lucrativos) inspirado em Re:Zero, em **português do Brasil**, feito como PWA de um arquivo só. Dono: Raphael-66. Nome público: **Versão 2.0** (rodapé "Versão 2.0 · funciona offline"). **Decisão do dono: não mude esse número** a cada pacote; as mudanças são numeradas por dentro como "Atualização N" no histórico e nos commits (a última foi a 57). Publicado no GitHub Pages: https://raphael-66.github.io/return-from-death-zero-/
 
 Leia também: `docs/ARQUITETURA.md`, `docs/SISTEMAS.md`, `docs/BALANCEAMENTO.md`, `docs/HISTORICO.md`, `docs/ROADMAP.md`.
 
@@ -18,7 +18,7 @@ Leia também: `docs/ARQUITETURA.md`, `docs/SISTEMAS.md`, `docs/BALANCEAMENTO.md`
   var _velha=nomeDaFuncao;
   nomeDaFuncao=function(...){ /* antes */ _velha(...); /* depois */ };
   ```
-  A ordem importa: a última camada envolve todas as anteriores. **Dê nomes únicos às variáveis de camada** (`_psAmb`, não `_ps21`): um nome repetido faz a função chamar a si mesma. Funções muito usadas nesse padrão: `startBattle`, `endBattle`, `playCard`, `endTurn`, `renderBattle`, `renderHub`, `sleepDay`, `goPlace`, `levelize`, `eq`, `placeOf`, `sleepPlace`, `personMenu`, `paneStore`, `openMenu` (esta foi editada no lugar).
+  A ordem importa: a última camada envolve todas as anteriores. **Dê nomes únicos às variáveis de camada** (`_psAmb`, não `_ps21`): um nome repetido faz a função chamar a si mesma. O mesmo vale para dados (`var LEV` já existia): o `tests/ci.sh` acusa `var` repetido. Funções muito usadas nesse padrão: `startBattle`, `endBattle`, `playCard`, `endTurn`, `renderBattle`, `renderHub`, `sleepDay`, `goPlace`, `levelize`, `eq`, `placeOf`, `sleepPlace`, `personMenu`, `paneStore`, `openMenu` (esta foi editada no lugar).
 - Ganchos de extensão prontos: `PAX` (botões de ação no lugar do mapa), `PAH` (tratadores dessas ações), `WSEC` (seções da aba Mundo), `MAPTOP`, `ACH` (conquistas), `CARDS`/`addC` (cartas), `GD`/`tierSet` (itens/espólios).
 
 ## Fluxo de trabalho de uma atualização
