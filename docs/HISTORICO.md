@@ -533,3 +533,22 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - **Treinos novos**: Treino de esquiva, Esquiva com Ram (Arco 2) e Espada com Wilhelm (Arco 3). Garfiel passa a usar o `parry` difícil.
 - Painel de atributos refeito (marco atual, próximo marco com barra, fôlego). O cartão da história no hub não fala mais em limite por arco.
 - Conquistas "Pés leves" e "Lenda do treino". Teste novo: `tests/v59_treino.js` (no `tests/ci.sh`).
+
+## Atualização 60 — habilidades refeitas
+- O dono pediu para manter só **Golpe que dói** (`b3`), **Golpe certeiro** (`f3`) e **Reflexos** (`f1`). Todas as outras habilidades foram refeitas (ids novos `xa*`…`xg*`). Os pontos das antigas voltaram ao jogador e o redistribuir ficou grátis de novo (`PF.treeV=60`, `PF.back60`).
+- **Notáveis novos que mudam a luta**:
+  - Ponto fraco: a 3ª carta de dano da rodada causa mais.
+  - Plano guardado: a carta mais cara que sobrar fica na mão.
+  - Guarda firme: parte do escudo que sobra passa para a próxima rodada.
+  - Contra-ataque: escudo que segura o golpe inteiro devolve metade do dano.
+  - Juntos somos mais: energia por aliado na 1ª rodada.
+  - Vitória limpa: vencer sem perder vida rende ◆ e XP.
+  - Déjà vu: a revanche contra quem venceu você começa com energia e carta extra.
+  - Primeiro sangue: a primeira carta de dano da batalha causa mais.
+  - Golpe de misericórdia: mais dano quando o inimigo está com menos da metade da vida.
+  - Fúria contida: energia extra depois de perder vida.
+  - Rotina: o primeiro treino do dia não gasta fôlego.
+- Mecânicas antigas boas foram reaproveitadas em habilidades novas, juntando as repetidas: Explorador (sorte e viagens), Pescador (tentativas e faixa), Bom de negócio (comprar e vender), Cozinha de campanha. O código antigo continua perguntando pelos ids antigos; `ALIAS60` traduz para o id novo (ex.: `tr("a3")` lê `xa4`).
+- Saíram de vez: Guarda alta (escudo inicial, agora vem da Resistência), Mão cheia, Sede de batalha e Tática do vencedor.
+- Juramentos apontam para as habilidades novas (Muralha agora reforça Guarda firme).
+- Testes: `tests/v60_habilidades.js` (novo, no CI). `v58_constelacoes`, `v38_comercio` e `v43_estrada_mercado` foram atualizados para os ids novos.

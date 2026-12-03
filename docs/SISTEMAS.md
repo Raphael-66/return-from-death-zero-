@@ -80,3 +80,7 @@
 - `ATTR` tem 5 entradas (vit, res, pow, int, agi). Efeitos: `vitB`, `resRed`, `powB`, `intB`/`intXp`, `dodgeCh`. Marcos: `MARCOS[k]`, nível de marco `mk(k)`.
 - Fôlego: `FOL()` (renova a cada dia), custo `FOL_COST`; o ganho passa por `trainGain` × `TRAIN_F`.
 - Minijogos de treino: `MG.combo`, `MG.run`, `MG.parry`, `MG.dodge` (+ `memory`). A atividade com `tr` passa `o.lv` = atributo principal (`mainAttr`), e `o.hard` deixa mais difícil.
+
+## Habilidades (Atualização 60)
+- Ids atuais: `b3`, `f3`, `f1` e `xa1…xg6`. Ids antigos não existem mais na árvore, mas `tr(idAntigo)` ainda funciona por `ALIAS60` (não use ids antigos em código novo).
+- Mecânicas novas ficam nos envoltórios `_sb60` (início da batalha), `_pc60` (carta jogada; `B.pcd` conta cartas de dano na rodada, `B.fb` marca o primeiro sangue), `_et60` (fim da rodada), `_eb60h` (fim da batalha; `PF.dv` guarda o inimigo do déjà vu) e `_fa60` (Rotina).

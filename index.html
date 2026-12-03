@@ -15397,6 +15397,160 @@ ACH.marco50=["Lenda do treino","Chegue a 50 num atributo."];
 var _fa59b=finishAct;
 finishAct=function(a,q){_fa59b(a,q);try{if((PF.agi||0)>=10)unlock("agil59");if(ATTR.some(function(x){return (PF[x[0]]||0)>=50}))unlock("marco50")}catch(e){}};
 
+/* ===== Atualização 60: habilidades refeitas =====
+   Ficam só Golpe que dói (b3), Golpe certeiro (f3) e Reflexos (f1). Todo o resto foi redesenhado:
+   cada ramo tem passos (crescem aos poucos) e notáveis que mudam o jeito de lutar ou de viver.
+   Mecânicas antigas que valiam a pena foram reaproveitadas por "apelido" (ALIAS60): o código antigo
+   pergunta tr("a3") e recebe o nível da habilidade nova que herdou aquele efeito.
+   Os pontos de todas as habilidades antigas (menos as 3 mantidas) voltam ao jogador. */
+var KEEP60=["b3","f3","f1"];
+(function(){
+  if(PF.treeV>=60)return;
+  var back=0;
+  for(var id in PF.tree){if(KEEP60.indexOf(id)>=0)continue;var n=ND[id],r=PF.tree[id]||0;if(r)back+=r*((n&&n.cost)||1);delete PF.tree[id]}
+  PF.pts=(PF.pts||0)+back;PF.treeV=60;PF.back60=back;PF.new60=1;PF.freeRe=1;pfSave();
+})();
+(function(){
+  var keep={};BR.forEach(function(b){b.nodes.forEach(function(n){keep[n.id]=n})});
+  var nb={
+   a:{d:"Ler a luta antes que ela aconteça.",nodes:[
+    T("xa1","Estudar o inimigo",2,1,"",null,1,function(r){return r?"Na batalha, você vê os próximos "+(r+1)+" ataques do inimigo":""}),
+    T("xa3","Ponto fraco",3,2,"A 3ª carta de dano jogada na mesma rodada causa +{v}","xa1"),
+    T("xa2","Plano guardado",1,1,"A carta mais cara que sobrar na mão fica para a próxima rodada","xa3",2),
+    T("xa4","Mente fria",2,1,"Perde {v} de sanidade a menos por golpe; com 2, a mão não encolhe com sanidade baixa","xa1"),
+    T("xa6","Explorador",3,4,"",null,1,function(r){return r?"Sorte +"+(r*4)+"% e viagens "+(r*10)+"% mais rápidas no Modo Livre":""}),
+    T("xa5","Olhar atento",1,1,"Nos eventos do Modo Livre, cada escolha mostra se tende a ser boa, ruim ou arriscada","xa6",2)]},
+   b:{d:"Aguentar, e fazer o golpe voltar.",nodes:[
+    T("xb1","Guarda firme",3,20,"{v}% do escudo que sobrar passa para a próxima rodada"),
+    keep.b3,
+    T("xb2","Contra-ataque",1,1,"Quando o escudo segura um golpe inteiro, metade do dano volta para o inimigo","xb1",2),
+    T("xb3","Pele grossa",3,5,"+{v} de vida máxima em batalha"),
+    T("xb4","Segundo fôlego",1,1,"Uma vez por batalha, um golpe que derrubaria você deixa com 1 de vida","xb3",2)]},
+   c:{d:"Ninguém luta sozinho.",nodes:[
+    T("xc2","Lado a lado",3,1,"Cartas de aliados: +{v} de dano e defesa"),
+    T("xc3","Juntos somos mais",1,1,"Primeira rodada: +1 de energia por aliado na luta (até 2)","xc2",2),
+    T("xc1","Conversa boa",3,1,"Conversas rendem +{v} de relação"),
+    T("xc4","Presente certeiro",2,2,"Presentes queridos rendem +{v} de relação; com 2, aniversário vale ×4","xc1"),
+    T("xc5","Promessa",1,1,"Faltar a convites não magoa ninguém, e cada convite rende +5 de relação","xc4",2)]},
+   d:{d:"Ser alguém que o mundo escuta, e que paga bem.",nodes:[
+    T("xd1","Boa fama",3,1,"+{v} de reputação sempre que você ganhar reputação"),
+    T("xd2","Bom de negócio",3,5,"",null,1,function(r){return r?"Lojas "+(r*5)+"% mais baratas e vendas "+(r*5)+"% mais caras":""}),
+    T("xd4","Patrão respeitado",3,8,"Seus negócios produzem {v}% a mais","xd2"),
+    T("xd5","Nome na capital",1,1,"Todo XP ganho aumenta 20%","xd2",2),
+    T("xd3","Butim",3,1,"+{v} ◆ em cada vitória","xd1"),
+    T("xd6","Vitória limpa",1,1,"Vencer sem perder vida rende +2 ◆ e +15 XP","xd3",2)]},
+   e:{d:"Fazer da morte uma professora.",nodes:[
+    T("xe1","Aprender com a dor",3,5,"+{v} XP a cada morte"),
+    T("xe2","Olhar da bruxa",1,1,"No Retornos, os pontos de efeito ficam verdes (bom) ou vermelhos (ruim)","xe1"),
+    T("xe3","Passe livre",2,1,"+{v} carta(s) comum(ns) puláveis por arco no Retornos","xe2"),
+    T("xe4","Memória da morte",3,1,"+{v} ◆ a cada Retorno","xe1"),
+    T("xe5","Déjà vu",1,1,"Depois de perder para um inimigo, a revanche começa com +2 de energia e +1 carta","xe4",2)]},
+   f:{d:"Vencer rápido, sofrer pouco.",nodes:[
+    keep.f3,keep.f1,
+    T("xf2","Primeiro sangue",2,4,"A primeira carta de dano de cada batalha causa +{v}","f3"),
+    T("xf1","Golpe de misericórdia",3,2,"Cartas de dano +{v} quando o inimigo tem menos da metade da vida","xf2"),
+    T("xf3","Fúria contida",1,1,"Se você perdeu vida na rodada, a próxima começa com +1 de energia","f1",2),
+    T("xf4","Recuperar o fôlego",3,3,"Após vencer, recupera {v} de Corpo (ou sanidade fora dos Retornos)")]},
+   g:{d:"Quem vive bem, luta melhor.",nodes:[
+    T("xg1","Dia produtivo",3,2,"+{v} XP em atividades do Modo Livre"),
+    Object.assign({},keep.g7,{id:"xg5"}),
+    T("xg6","Rotina",1,1,"O primeiro treino de cada dia não gasta fôlego","xg1",2),
+    T("xg2","Sono tranquilo",3,3,"Dormir restaura +{v} de sanidade"),
+    T("xg3","Pescador",3,2,"",null,1,function(r){return r?"+"+(r*2)+" tentativas de pesca e faixa verde "+(r*3)+"% maior":""}),
+    T("xg4","Cozinha de campanha",2,1,"",null,1,function(r){return r?"Peixes comidos restauram "+(r*15)+"% a mais e vendem por +"+r+" ◆":""})]}
+  };
+  nb.g.nodes[1].req="xg1";nb.g.nodes[5].req="xg3";nb.d.nodes[1].req="xd1";
+  BR.forEach(function(b){if(nb[b.id]){b.d=nb[b.id].d;b.nodes=nb[b.id].nodes}});
+  keep.b3.req="xb1";keep.f3.req=null;keep.f1.req="f3";
+  ND={};BR.forEach(function(b){b.nodes.forEach(function(n){n.br=b.id;ND[n.id]=n})});
+})();
+/* o código antigo continua perguntando pelos ids antigos: cada um lê a habilidade nova que herdou o efeito */
+var ALIAS60={
+ mk1:"xa1",a3:"xa4",mk4:"xa5",mk2:"xa6",mk3:"xa6",
+ b4:"xb3",k2:"xb4",
+ l1:"xc1",c3:"xc2",l2:"xc4",l4:"xc5",l3:function(t){return t("xc4")>=2?1:0},
+ r1:"xd1",d3:"xd2",r2:"xd2",r3:"xd4",d4:"xd5",d6:"xd3",
+ e2:"xe1",e3:"xe2",e4:"xe3",e6:"xe4",
+ f4:"xf4",
+ g1:"xg1",g2:"xg2",g3:"xg3",g4:"xg3",g5:"xg4",g6:"xg4",g7:"xg5"
+};
+var _trAl60=tr;
+tr=function(id){var a=ALIAS60[id];if(a===undefined)return _trAl60(id);return typeof a==="function"?a(_trAl60):_trAl60(a)};
+/* juramentos apontam para as habilidades novas */
+JUR.b={n:"Juramento da Muralha",bom:"+16 de vida máxima, −2 de sanidade perdida por golpe e Guarda firme +2",preco:"−1 carta na mão",eq:{hp:16,drain:2,draw:-1},tr:{xb1:2}};
+JUR.c.tr={xc2:2,xc1:2,xc4:2};
+JUR.e.tr={xe4:2,xe1:2};
+JUR.g.tr={xg1:3,xg2:3};
+NTAG={xa1:"b",xa3:"b",xa2:"b",xa4:"b",xa6:"l",xa5:"l",xb1:"b",b3:"b",xb2:"b",xb3:"b",xb4:"b",xc2:"b",xc3:"b",xc1:"l",xc4:"l",xc5:"l",
+ xd1:"l",xd2:"l",xd4:"l",xd5:"t",xd3:"b",xd6:"b",xe1:"r",xe2:"r",xe3:"r",xe4:"r",xe5:"b",f3:"b",f1:"b",xf2:"b",xf1:"b",xf3:"b",xf4:"b",
+ xg1:"l",xg5:"r",xg6:"l",xg2:"l",xg3:"l",xg4:"l"};
+/* ---------- efeitos novos em batalha ---------- */
+function owners60(){var s={};(B.pile.concat(B.hand,B.disc)).forEach(function(id){var c=CARDS[id];if(c&&c.o&&c.o!=="subaru"&&DECKS[c.o])s[c.o]=1});return Object.keys(s).length}
+var _sb60=startBattle;
+startBattle=function(cfg){
+  _sb60(cfg);
+  try{if(!B||B.done)return;B.pc=0;B.fb=0;var p=[];
+    if(tr("xc3")){var n=Math.min(2,owners60());if(n){B.en+=n;p.push("+"+n+" energia (aliados)")}}
+    if(tr("xe5")&&PF.dv&&B.cfg&&PF.dv===B.cfg.enemy){B.en+=2;draw(1);p.push("déjà vu: +2 energia e +1 carta");PF.dv=null;pfSave()}
+    if(p.length){B.log+=" "+p.join(", ")+".";renderBattle()}}catch(e){}
+};
+var _pc60=playCard;
+playCard=function(i){
+  if(!B||B.done)return _pc60(i);
+  var c=CARDS[B.hand[i]],ok=c&&c.c<=B.en,half=B.ehp<B.cfg.hp/2;
+  _pc60(i);
+  try{if(!ok||!B||B.done)return;
+    if(c.dmg)B.pcd=(B.pcd||0)+1;
+    if(!c.dmg)return;var ex=0,why=[];
+    if(tr("xf2")&&!B.fb){ex+=4*tr("xf2");why.push("primeiro sangue")}
+    B.fb=1;
+    if(half&&tr("xf1")){ex+=2*tr("xf1");why.push("misericórdia")}
+    if(B.pcd===3&&tr("xa3")){ex+=2*tr("xa3");why.push("ponto fraco")}
+    if(!ex)return;
+    B.ehp-=ex;B.log+=" +"+ex+" ("+why.join(", ")+").";
+    if(B.ehp<=0){endBattle(true);return}
+    renderBattle();
+  }catch(e){}
+};
+var _et60=endTurn;
+endTurn=function(){
+  if(!B||B.done)return _et60();
+  var keepId=null,dmg=0,pre=B.pblk;
+  try{
+    if(tr("xa2")&&B.hand.length){var bi=-1;B.hand.forEach(function(id,k){if(bi<0||CARDS[id].c>CARDS[B.hand[bi]].c)bi=k});keepId=B.hand.splice(bi,1)[0]}
+    dmg=nextIntent();
+  }catch(e){}
+  _et60();
+  try{
+    if(!B||B.done)return;
+    var add=[];B.pcd=0;
+    if(keepId){B.hand.push(keepId);add.push(CARDS[keepId].n+" ficou na mão")}
+    if(tr("xb1")&&pre>dmg){var k=Math.round((pre-dmg)*0.2*tr("xb1"));if(k){B.pblk+=k;add.push("+"+k+" de escudo guardado")}}
+    if(tr("xb2")&&dmg>0&&pre>=dmg){var back=Math.ceil(dmg/2);B.ehp-=back;add.push("contra-ataque de "+back);if(B.ehp<=0){B.log+=" "+add.join(", ")+".";endBattle(true);return}}
+    if(tr("xf3")&&/Você perdeu \d+ de vida/.test(B.log)){B.en+=1;add.push("fúria contida: +1 energia")}
+    if(add.length){B.log+=" "+add.join(", ")+".";renderBattle()}
+  }catch(e){}
+};
+var _eb60h=endBattle;
+endBattle=function(win){
+  var was=B&&B.done,cfg=B&&B.cfg,clean=B&&B.php>=maxHp();
+  _eb60h(win);
+  try{if(was||!cfg)return;
+    if(win&&clean&&tr("xd6")&&S){S.frags=(S.frags||0)+2;save();gainXP(15,true);toast("Vitória limpa: +2 ◆ e +15 XP")}
+    if(!win&&tr("xe5")&&cfg.enemy){PF.dv=cfg.enemy;pfSave()}
+  }catch(e){}
+};
+/* Rotina: o primeiro treino do dia não gasta fôlego */
+var _fa60=finishAct;
+finishAct=function(a,q){
+  var free=a&&a.tr&&S&&tr("xg6")&&S.rotD!==S.day;
+  _fa60(a,q);
+  try{if(free){S.rotD=S.day;S.fol=Math.min(FOL_MAX,(S.fol||0)+FOL_COST);save();setTimeout(function(){toast("Rotina: este treino não gastou fôlego")},900)}}catch(e){}
+};
+/* aviso único */
+var _pp60=paneProfile;
+paneProfile=function(p){_pp60(p);try{if(PF.new60){var m=p.querySelector("#cst58");if(m)m.insertAdjacentHTML("afterbegin",'<div class="sperk" style="margin-bottom:8px"><b>Habilidades refeitas</b><span>Golpe que dói, Golpe certeiro e Reflexos ficaram. As outras foram refeitas, com notáveis que mudam a luta: contra-ataque, plano guardado, ponto fraco, déjà vu e mais. '+(PF.back60?PF.back60+' ponto'+(PF.back60>1?"s voltaram":" voltou")+' para você. ':'')+'Redistribuir está grátis de novo.</span></div>');PF.new60=0;pfSave()}}catch(e){}};
+
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */
 var _toTitle8=toTitle;
