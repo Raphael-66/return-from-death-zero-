@@ -75,3 +75,8 @@
 - Árvore de habilidades (`BR`/`ND`, pontos em `PF.tree`, `PF.pts`) mostrada como mapa por ramo (`cstBuild`, `cstSVG`). Use `trRaw(id)` para o nível comprado; `tr(id)` inclui os nós virtuais do juramento ativo.
 - Juramentos: `JUR[ramo]` com `eq` (somas em `eq(k)`) e `tr` (níveis virtuais). Ativo: `jurAct()`; condições: `jurOk(ramo)` (nível ≥ `JUR_LV`, ≥ `JUR_PTS` pontos no ramo, `brSpent`).
 - Nó novo: adicione em `BR`, refaça `ND` e dê uma etiqueta em `NTAG` (b, l, r, t).
+
+## Atributos e treino (Atualização 59)
+- `ATTR` tem 5 entradas (vit, res, pow, int, agi). Efeitos: `vitB`, `resRed`, `powB`, `intB`/`intXp`, `dodgeCh`. Marcos: `MARCOS[k]`, nível de marco `mk(k)`.
+- Fôlego: `FOL()` (renova a cada dia), custo `FOL_COST`; o ganho passa por `trainGain` × `TRAIN_F`.
+- Minijogos de treino: `MG.combo`, `MG.run`, `MG.parry`, `MG.dodge` (+ `memory`). A atividade com `tr` passa `o.lv` = atributo principal (`mainAttr`), e `o.hard` deixa mais difícil.

@@ -1,6 +1,6 @@
 # Retorno pela Morte — guia para o Claude
 
-Jogo de fã (não oficial, sem fins lucrativos) inspirado em Re:Zero, em **português do Brasil**, feito como PWA de um arquivo só. Dono: Raphael-66. Nome público: **Versão 2.0** (rodapé "Versão 2.0 · funciona offline"). **Decisão do dono: não mude esse número** a cada pacote; as mudanças são numeradas por dentro como "Atualização N" no histórico e nos commits (a última foi a 58). Publicado no GitHub Pages: https://raphael-66.github.io/return-from-death-zero-/
+Jogo de fã (não oficial, sem fins lucrativos) inspirado em Re:Zero, em **português do Brasil**, feito como PWA de um arquivo só. Dono: Raphael-66. Nome público: **Versão 2.0** (rodapé "Versão 2.0 · funciona offline"). **Decisão do dono: não mude esse número** a cada pacote; as mudanças são numeradas por dentro como "Atualização N" no histórico e nos commits (a última foi a 59). Publicado no GitHub Pages: https://raphael-66.github.io/return-from-death-zero-/
 
 Leia também: `docs/ARQUITETURA.md`, `docs/SISTEMAS.md`, `docs/BALANCEAMENTO.md`, `docs/HISTORICO.md`, `docs/ROADMAP.md`.
 

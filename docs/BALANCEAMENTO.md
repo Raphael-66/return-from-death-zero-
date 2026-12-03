@@ -63,3 +63,13 @@ Referência: a renda mediana do Modo Livre sem fazenda é ~¤ 55/dia.
   - Vida Simples: +6 XP em atividades, +9 sanidade ao dormir / −5 vida.
 - Preços com dano negativo foram evitados de propósito (um bônus negativo poderia deixar uma carta com dano ≤ 0).
 - Desaprender: grátis até o nível 10, depois ◆ 1 por nível. Redistribuir tudo: grátis até o nível 10, depois ◆ 10.
+
+## Treino e nível dos inimigos (Atualização 59)
+- `refLv = max(arcBaseLv(arco) + (nível−1)×0,25, round(nível×0,95))`. Nível 1 → 5, 10 → 10, 20 → 19, 40 → 38, 60 → 57.
+- Antes, no teto de cada arco, o nível de referência já ficava perto do nível do jogador (ex.: Arco 8, nível 40 → ~39), mas os atributos puxavam os inimigos para cima.
+- Simulação rápida (perfil novo, sem árvore, sem equipamento; poder do jogador / recomendado):
+  - nível 40: sem treino 34/84, treino médio (atributos = 0,4 × nível) 56/84, treino pesado (0,9 × nível) 90/84;
+  - nível 60: sem treino 34/113, treino médio 68/113, treino pesado 124/113.
+  
+  Árvore, equipamentos, cartas e laços completam a diferença: quem treina pesado passa do recomendado.
+- Sessões perfeitas para chegar a um atributo: 10 → ~10, 25 → ~35, 50 → ~108. Com 4 treinos cheios por dia, 50 num atributo leva umas 4 semanas de jogo.

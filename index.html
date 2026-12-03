@@ -1338,6 +1338,31 @@ html.calm #f2 *{animation:none!important}
 .cst58 .lgm{width:10px;height:10px;border-radius:50%;border:2px solid var(--mute)}
 .cst58 .lgn{width:9px;height:9px;border:2px solid var(--mute);transform:rotate(45deg)}
 .cst58 .lgj{color:var(--gold);font-size:14px}
+/* Atualização 59: treinos e atributos */
+.fz2{position:absolute;top:0;bottom:0;background:rgba(226,184,103,.75);border-inline:2px solid var(--gold)}
+.rdist{height:14px}
+.rfill{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:7px}
+.rhold,#cGo{width:100%;min-height:64px;font-size:18px;touch-action:none;user-select:none;-webkit-user-select:none}
+.parry{display:grid;place-items:center;height:180px;overflow:hidden}
+.pring{--f:0;position:relative;width:96px;height:96px;border-radius:50%;border:3px solid var(--line);display:grid;place-items:center;background:var(--ink2)}
+.pring::before{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #ff9aa8;transform:scale(calc(1.75 - .75 * var(--f)));opacity:.8}
+.pring.now{border-color:#8ff0a4}.pring.now::before{border-color:#8ff0a4}
+.pring.ok{border-color:#8ff0a4}.pring.bad{border-color:#ff7b93}
+.pring b{font-size:40px;color:var(--paper)}
+.pbtns{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:8px 0}
+.pbtns .btn{min-height:58px;font-size:20px;touch-action:manipulation;text-align:center;justify-content:center}
+.dodge{position:relative;height:230px;border-radius:14px;background:linear-gradient(#141020,#1d1a2e);border:1px solid var(--line);overflow:hidden;touch-action:manipulation;margin:6px 0}
+.dodge .dl{position:absolute;top:0;bottom:0;left:33.33%;border-left:1px dashed #3b3346}.dodge .dl.l2{left:66.66%}
+.dme{position:absolute;top:84%;transform:translate(-50%,-50%);font-size:26px;color:var(--gold);transition:left .08s}
+.dob{position:absolute;width:22px;height:22px;margin-left:-11px;border-radius:6px;background:#ff9aa8;transform:rotate(45deg)}
+.dob.hit{background:#fff}
+.a59 .attr{gap:2px}
+.abar{height:5px;border-radius:3px;background:#2a2433;overflow:hidden;margin:3px 0 1px}
+.abar i{display:block;height:100%;background:var(--gold)}
+.amk{color:#8fe0a8;font-size:12.5px}
+.fol59{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:13px;color:var(--mute)}
+.fol59 .abar{flex:1;height:8px;margin:0}
+.fol59 b{color:var(--paper)}
 html.calm *,html.calm *::before,html.calm *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 html.calm .motes{display:none}
 @media (prefers-reduced-motion:reduce){.motes{display:none}.sig .r1,.sig .r2{animation:none}}
@@ -15128,6 +15153,249 @@ paneProfile=function(p){
   }catch(err){}
 };
 ACH.jur58=["Juramento","Faça seu primeiro juramento numa constelação."];
+
+/* ===== Atualização 59: treino e atributos sem teto, inimigos pelo nível =====
+   - Sai o limite por arco de nível e atributos (laços e romance continuam presos à história).
+   - Nível máximo 60. Inimigos sobem com o NÍVEL do Subaru (nunca com atributos, cartas ou árvore), com mínimo por arco.
+   - Cinco atributos (entra Agilidade), cada um com papel claro e marcos nos pontos 10, 25 e 50.
+   - Fôlego diário no lugar do teto: treinar cansa, dormir recupera.
+   - Um minijogo próprio por atributo, com dificuldade que acompanha o atributo e recordes. */
+LV_MAX=60;
+TITLES.push([44,"Coração que não desiste"],[50,"Estrela de Lugunica"],[56,"Quem venceu o destino"]);
+PF.agi=PF.agi||0;
+ATTR.push(["agi","Agilidade","➶"]);
+/* sem limite por arco para nível e atributos */
+lvCap=function(){return LV_MAX};
+atCap=function(){return 1e9};
+/* nível de referência: segue o nível do Subaru, com mínimo por arco; atributos não puxam mais os inimigos */
+function scaleLv(){return Math.round((PF.lvl||1)*0.95)}
+refLv=function(){return Math.max(2,Math.round(Math.max(arcBaseLv(curArc())+((PF.lvl||1)-1)*0.25,scaleLv())))};
+refPow=function(lv){var a=clamp((lv-2)/3,0.7,20);return {d:16+2.3*(a-1),b:11+2.2*(a-1),h:32+3.6*(a-1)}};
+var _lvl59=levelize;
+levelize=function(cfg){
+  if(cfg&&!cfg.lv&&BATLV[cfg.enemy]){cfg=Object.assign({},cfg,{lv:Math.max(BATLV[cfg.enemy],scaleLv()+1)})}
+  return _lvl59(cfg);
+};
+var _nsb59=nextStoryBoss;
+nextStoryBoss=function(){var o=_nsb59();o.lv=Math.max(o.lv,scaleLv()+1);return o};
+/* ---------- efeitos dos atributos ---------- */
+function soft(v,k,a,b){return v<=k?Math.floor(v*a):Math.floor(k*a+(v-k)*b)}
+vitB=function(){return soft(PF.vit||0,20,1.5,1)};
+powB=function(){return soft(PF.pow||0,10,.5,.25)};
+intB=function(){return Math.floor((PF.int||0)/2)};
+function intXp(){return Math.round((PF.int||0)/2)}
+function dodgeCh(){var a=PF.agi||0;return 0.4*a/(a+50)+((a>=25)?0.05:0)}
+var MARCOS={
+ vit:[[10,"Recupera 1 de vida por rodada"],[25,"Recupera 2 de vida por rodada"],[50,"Recupera 3 de vida por rodada"]],
+ res:[[10,"Começa a batalha com 4 de escudo"],[25,"Escudo inicial 8 e −1 de sanidade perdida por golpe"],[50,"Escudo inicial 14 e −2 de sanidade perdida por golpe"]],
+ pow:[[10,"Todas as cartas +1"],[25,"Todas as cartas +2"],[50,"Todas as cartas +3"]],
+ int:[[10,"+1 carta na primeira mão"],[25,"+1 carta na mão sempre"],[50,"+2 cartas e +1 energia na primeira rodada"]],
+ agi:[[10,"+1 energia na primeira rodada"],[25,"Esquiva +5%"],[50,"+1 energia em toda rodada"]]
+};
+function mk(k){var v=PF[k]||0,n=0;MARCOS[k].forEach(function(m){if(v>=m[0])n++});return n}
+function regenB(){return mk("vit")}
+function shieldB(){return [0,4,8,14][mk("res")]}
+var _eq59=eq;
+eq=function(k){var v=_eq59(k);try{
+  if(k==="dmg")v+=mk("pow");
+  else if(k==="drain")v+=Math.max(0,mk("res")-1);
+  else if(k==="draw")v+=mk("int")>=2?1:0;
+  else if(k==="en")v+=mk("agi")>=3?1:0;
+  else if(k==="xp")v+=intXp();
+}catch(e){}return v};
+var _sb59=startBattle;
+startBattle=function(cfg){
+  _sb59(cfg);
+  try{if(!B||B.done)return;var sh=shieldB(),mi=mk("int"),ma=mk("agi"),cd=mi>=3?2:mi>=1?1:0,ex=(mi>=3?1:0)+(ma>=1?1:0),p=[];
+    if(sh){B.pblk=(B.pblk||0)+sh;p.push("escudo "+sh)}
+    if(cd){draw(cd);p.push("+"+cd+" carta"+(cd>1?"s":""))}
+    if(ex){B.en+=ex;p.push("+"+ex+" energia")}
+    if(p.length){B.log=(B.log||"")+" Treino: "+p.join(", ")+".";renderBattle()}}catch(e){}
+};
+var _et59=endTurn;
+endTurn=function(){
+  if(!B||B.done)return _et59();
+  var d=0,per=0;
+  try{var T=foeTr(),hits=T.multi||1,dmg=nextIntent(),ch=dodgeCh();per=Math.ceil(dmg/hits);
+    for(var k=0;k<hits;k++)if(Math.random()<ch)d++;
+    if(d)B.pblk+=d*per;}catch(e){}
+  _et59();
+  try{if(!B||B.done)return;var add="";
+    if(d)add+=" ➶ Você esquivou de "+(d>1?d+" golpes":"um golpe")+"!";
+    var r=regenB();if(r&&B.php<maxHp()){var h=Math.min(r,maxHp()-B.php);B.php+=h;add+=" ♥ Fôlego: +"+h+" de vida."}
+    if(add){B.log+=add;renderBattle()}}catch(e){}
+};
+var _mp59=myPower;
+myPower=function(){var m=_mp59();try{m=Math.round(m*(1+dodgeCh()*0.35)+regenB()*2+shieldB()*0.3)}catch(e){}return m};
+/* ---------- treino: curva nova e fôlego ---------- */
+var TRAIN_F=1,FOL_MAX=100,FOL_COST=25;
+trainGain=function(cur,q,base){return base*q*(hasSk("disciplina")?1.25:1)/(1+(cur||0)*0.09)*TRAIN_F};
+function FOL(){if(!S)return {v:FOL_MAX};if(S.folD!==S.day){S.folD=S.day;S.fol=FOL_MAX}return {v:S.fol}}
+function folMul(){return FOL().v>=FOL_COST?1:0.35}
+var _fa59=finishAct;
+finishAct=function(a,q){
+  if(!a||!a.tr||!S)return _fa59(a,q);
+  FOL();TRAIN_F=folMul();var tired=TRAIN_F<1;
+  try{_fa59(a,q)}finally{TRAIN_F=1}
+  S.fol=Math.max(0,S.fol-FOL_COST);save();
+  try{toast(tired?"Exausto: o treino rendeu pouco. Durma para recuperar o fôlego.":"Fôlego "+S.fol+"/"+FOL_MAX)}catch(e){}
+};
+/* descrição das atividades de treino mostra o fôlego */
+var _aa59=allActs;
+allActs=function(){var l=_aa59();try{var f=FOL().v;l.forEach(function(a){if(!a.tr)return;if(a.d0===undefined)a.d0=a.d||"";a.d=a.d0+" · fôlego "+f+"/"+FOL_MAX+(f<FOL_COST?" (exausto)":"")})}catch(e){}return l};
+/* ---------- atividades de treino: minijogos próprios ---------- */
+function mainAttr(a){var b=null,v=-1;for(var k in a.tr)if(a.tr[k]>v){v=a.tr[k];b=k}return b}
+setAct("Treinar com a espada",{mg:"combo",mo:{rounds:8,help:"Golpeie quando o marcador passar pela faixa. O centro dourado vale mais, e acertos seguidos fazem combo."},tr:{pow:1.5},d:"Força · combo de golpes"});
+setAct("Corrida pela floresta",{mg:"run",mo:{dur:10,help:"Segure para correr. Mantenha o coração na faixa verde: acima dela você perde o fôlego."},tr:{vit:1.5},d:"Vitalidade · corrida de fôlego"});
+setAct("Treino de resistência",{mg:"parry",mo:{n:10,help:"Golpes vêm da esquerda, de cima ou da direita. Apare no lado certo quando o anel fechar."},tr:{res:1.5},d:"Resistência · aparar golpes"});
+setAct("Treinar com Garfiel",{mg:"parry",mo:{n:12,hard:1.25,help:"Garfiel ataca rápido e sem aviso bonito. Apare no lado certo quando o anel fechar."},d:"Vitalidade e Resistência · aparar (difícil)"});
+setAct("Estudar a história de Lugunica",{d:"Intelecto · memória de runas"});
+setAct("Ler com Beatrice",{d:"Vínculo com Beatrice e Intelecto · memória"});
+ACTS.push(
+ {n:"Treino de esquiva",d:"Agilidade · esquivar",g:"Treino",xp:12,mg:"dodge",mo:{dur:12,help:"Toque numa faixa para mudar de lado e desviar do que cai."},tr:{agi:1.5},fx:{san:-1},
+  out:["Você desvia de pedras, galhos e da própria sombra até as pernas aprenderem sozinhas.","No fim, você já sente o vento antes da pedra. Quase."]},
+ {n:"Esquiva com Ram",arc:2,d:"Agilidade e vínculo com Ram · esquivar (difícil)",g:"Treino",xp:16,mg:"dodge",mo:{dur:12,hard:1.3,help:"Ram não pega leve. Troque de faixa e desvie."},tr:{agi:1.9},fx:{san:-2,aff:{ram:1}},
+  out:["Ram arremessa o que encontra pela frente e comenta cada tropeço seu. No fim, admite que você caiu menos.","Uma tarde inteira desviando de vassouradas. Ram chama de treino. Você chama de sobrevivência."]},
+ {n:"Espada com Wilhelm",arc:3,d:"Força e Agilidade · combo (difícil)",g:"Treino",xp:20,mg:"combo",mo:{rounds:9,hard:1.3,help:"Wilhelm quer precisão. Golpeie no centro dourado e mantenha o combo."},tr:{pow:1.8,agi:.6},fx:{san:-3},
+  out:["Wilhelm corrige um detalhe de cada vez, sem levantar a voz. Cada correção dói nos braços e fica para sempre.","Ele só diz 'de novo'. Na décima vez, o golpe sai limpo, e ele assente uma única vez."]}
+);
+/* dificuldade pelo atributo e recordes */
+var CUR59=null;
+var _da59=doAct;
+doAct=function(i){var a=allActs()[i];CUR59=a&&a.tr?a:null;try{_da59(i)}finally{CUR59=null}};
+var _mg59=playMG;
+playMG=function(type,o,cb){
+  o=o||{};var a=CUR59;CUR59=null;
+  if(a&&a.tr&&a.mg===type){var k=mainAttr(a);o=Object.assign({},o,{lv:PF[k]||0})}
+  var rk=type+(o.hard?"+":"");
+  return _mg59(type,o,function(q){
+    try{PF.mgr=PF.mgr||{};if(type!=="topics"&&PF.mgr[rk]===undefined){PF.mgr[rk]=Math.round(q*100)/100;pfSave()}else if(type!=="topics"&&q>(PF.mgr[rk]||0)+0.001){var old=PF.mgr[rk];PF.mgr[rk]=Math.round(q*100)/100;pfSave();if(old)toast("Novo recorde: "+Math.round(q*100)+"%")}}catch(e){}
+    cb(q);
+  });
+};
+function mgDiff(o){return Math.min(1.6,(1+(o.lv||0)*0.012)*(o.hard||1))}
+/* Força: combo de golpes */
+MG.combo=function(box,o,done,isFin){
+  var n=o.rounds||8,i=0,sum=0,cb=0,best=0,df=mgDiff(o),zw=Math.max(.12,.26/df),gw=zw*.36,t0=performance.now(),zc=.5;
+  box.innerHTML='<div class="fbar"><div class="fz" id="cz"></div><div class="fz2" id="cg"></div><div class="fm" id="cm"></div></div><div class="fpips"><span id="cc">Combo 0</span><span id="ci">Golpe 1/'+n+'</span></div><p class="fmsg" id="cmsg">Prepare o golpe.</p><button class="btn primary" id="cGo">Golpear!</button>';
+  function zone(){zc=zw/2+Math.random()*(1-zw);$("#cz").style.left=((zc-zw/2)*100)+"%";$("#cz").style.width=(zw*100)+"%";$("#cg").style.left=((zc-gw/2)*100)+"%";$("#cg").style.width=(gw*100)+"%"}
+  function pos(){var sp=.75*df*(1+Math.min(cb,6)*.06),ph=((performance.now()-t0)/1000*sp)%2;return ph<1?ph:2-ph}
+  zone();
+  $("#cGo").onpointerdown=function(){
+    if(isFin())return;var d=Math.abs(pos()-zc),s=0,m;
+    if(d<=gw/2){s=1;cb++;m="Perfeito!";sfx("ok");vib(18)}else if(d<=zw/2){s=.65;cb++;m="Bom golpe.";sfx("ok");vib(10)}else{cb=0;m="Errou.";sfx("bad");vib(30)}
+    best=Math.max(best,cb);sum+=s+(s?Math.min(cb-1,4)*.03:0);i++;
+    $("#cmsg").textContent=m+(cb>1?" Combo ×"+cb:"");$("#cc").textContent="Combo "+cb+" · melhor "+best;
+    if(i>=n){done(Math.min(1,sum/n));return}
+    $("#ci").textContent="Golpe "+(i+1)+"/"+n;zone();
+  };
+  (function loop(){if(isFin()||!$("#cm"))return;$("#cm").style.left=(pos()*100)+"%";requestAnimationFrame(loop)})();
+};
+/* Vitalidade: corrida de fôlego */
+MG.run=function(box,o,done,isFin){
+  var dur=o.dur||10,df=mgDiff(o),lo=.5,hi=Math.max(.68,.86-(df-1)*.25),h=.2,dist=0,t=0,hold=false,col=0,last=performance.now();
+  box.innerHTML='<p class="fine" style="margin:6px 0 2px">Coração</p><div class="fbar"><div class="fz" style="left:'+(lo*100)+'%;width:'+((hi-lo)*100)+'%"></div><div class="fm" id="rh"></div></div>'+
+   '<p class="fine" style="margin:6px 0 2px">Distância</p><div class="fbar rdist"><div class="rfill" id="rd"></div></div><div class="fpips"><span id="rt">Tempo '+dur+'s</span><span id="rs">Pronto</span></div><button class="btn primary rhold" id="rGo">Segure para correr</button>';
+  var b=$("#rGo");
+  b.onpointerdown=function(e){hold=true;try{b.setPointerCapture(e.pointerId)}catch(_){}};
+  b.onpointerup=b.onpointercancel=b.onpointerleave=function(){hold=false};
+  (function loop(){
+    if(isFin()||!$("#rh"))return;
+    var now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;
+    var sp=0;
+    if(col>0){col-=dt;h=Math.max(0,h-.5*dt);$("#rs").textContent="Sem fôlego!"}
+    else if(hold){h+=.32*df*dt;sp=1}else{h=Math.max(0,h-.36*dt);sp=.35}
+    if(h>=1){h=1;col=1.1;sfx("bad");vib(40)}
+    var inb=h>=lo&&h<=hi;if(col<=0)$("#rs").textContent=inb?"No ritmo":h>hi?"Cuidado!":"Devagar";
+    dist+=sp*(inb?1:.45)*dt;
+    var q=Math.min(1,dist/(dur*.72));
+    $("#rh").style.left=(h*100)+"%";$("#rd").style.width=(q*100)+"%";$("#rt").textContent="Tempo "+Math.max(0,Math.ceil(dur-t))+"s";
+    if(t>=dur){done(q);return}
+    requestAnimationFrame(loop);
+  })();
+};
+/* Resistência: aparar golpes */
+MG.parry=function(box,o,done,isFin){
+  var n=o.n||10,df=mgDiff(o),T=Math.max(.55,1.15/df),i=0,sum=0,dir=0,st=0,on=false,ans=false,DIRS=["←","↑","→"];
+  box.innerHTML='<div class="parry"><div class="pring" id="pr"><b id="pd">·</b></div></div><div class="fpips"><span id="pi">Golpe 1/'+n+'</span><span id="pq">Aparados 0</span></div><p class="fmsg" id="pm">Fique atento.</p><div class="pbtns">'+DIRS.map(function(d,k){return '<button class="btn" data-pd="'+k+'">'+d+'</button>'}).join("")+'</div>';
+  var got=0;
+  function next(){
+    if(isFin())return;if(i>=n){done(sum/n);return}
+    dir=Math.floor(Math.random()*3);on=true;ans=false;st=performance.now()+300+Math.random()*500;
+    $("#pd").textContent=DIRS[dir];$("#pi").textContent="Golpe "+(i+1)+"/"+n;$("#pr").className="pring";
+  }
+  function resolve(s,m){if(!on)return;on=false;ans=true;sum+=s;if(s>0)got++;i++;$("#pm").textContent=m;$("#pq").textContent="Aparados "+got;$("#pr").className="pring "+(s>0?"ok":"bad");setTimeout(next,450)}
+  box.querySelectorAll("[data-pd]").forEach(function(b){b.onpointerdown=function(){
+    if(!on||isFin())return;var k=+b.getAttribute("data-pd"),now=performance.now(),f=(now-st)/1000/T;
+    if(f<.55){sfx("bad");vib(30);resolve(0,"Cedo demais!");return}
+    if(k!==dir){sfx("bad");vib(30);resolve(0,"Lado errado!");return}
+    if(f<=1.08){sfx("ok");vib(15);resolve(f>=.8?1:.7,f>=.8?"Aparada perfeita!":"Aparou.")}
+  }});
+  (function loop(){
+    if(isFin()||!$("#pr"))return;
+    if(on){var f=(performance.now()-st)/1000/T,r=$("#pr");
+      r.style.setProperty("--f",Math.max(0,Math.min(1,f)).toFixed(3));
+      if(f>=.8&&f<=1.08)r.classList.add("now");else r.classList.remove("now");
+      if(f>1.08){sfx("bad");resolve(0,"O golpe passou.")}}
+    requestAnimationFrame(loop);
+  })();
+  setTimeout(next,400);
+};
+/* Agilidade: esquivar */
+MG.dodge=function(box,o,done,isFin){
+  var dur=o.dur||12,df=mgDiff(o),lane=1,t=0,last=performance.now(),obs=[],nx=.8,hits=0,seen=0;
+  box.innerHTML='<div class="dodge" id="dg"><i class="dl"></i><i class="dl l2"></i><b class="dme" id="dme">◆</b></div><div class="fpips"><span id="dt">Tempo '+dur+'s</span><span id="dh">Atingido 0</span></div><div class="pbtns">'+[0,1,2].map(function(k){return '<button class="btn" data-dl="'+k+'">'+["Esquerda","Meio","Direita"][k]+'</button>'}).join("")+'</div>';
+  var g=$("#dg");
+  function place(){$("#dme").style.left=(lane*33.33+16.66)+"%"}place();
+  box.querySelectorAll("[data-dl]").forEach(function(b){b.onpointerdown=function(){lane=+b.getAttribute("data-dl");place();sfx("swipe")}});
+  g.onpointerdown=function(e){var r=g.getBoundingClientRect();lane=Math.max(0,Math.min(2,Math.floor((e.clientX-r.left)/r.width*3)));place()};
+  (function loop(){
+    if(isFin()||!$("#dg"))return;
+    var now=performance.now(),dt=Math.min(.05,(now-last)/1000);last=now;t+=dt;nx-=dt;
+    if(nx<=0&&t<dur-1){var free=Math.floor(Math.random()*3),k=0;for(;k<3;k++){if(k===free)continue;if(Math.random()<.55*Math.min(1.4,df)){var e=document.createElement("i");e.className="dob";e.style.left=(k*33.33+16.66)+"%";g.appendChild(e);obs.push({l:k,y:-.1,e:e,hit:false})}}
+      nx=Math.max(.45,1.1/df-t*.02)}
+    var sp=.55*df;
+    obs=obs.filter(function(x){x.y+=sp*dt;x.e.style.top=(x.y*100)+"%";
+      if(!x.hit&&x.y>=.78&&x.y<=.92){if(x.l===lane){x.hit=true;hits++;sfx("bad");vib(35);x.e.classList.add("hit");$("#dh").textContent="Atingido "+hits}}
+      if(x.y>1.05){if(!x.hit)seen++;x.e.remove();return false}return true});
+    $("#dt").textContent="Tempo "+Math.max(0,Math.ceil(dur-t))+"s";
+    if(t>=dur){done(Math.max(0,Math.min(1,1-hits/6)));return}
+    requestAnimationFrame(loop);
+  })();
+};
+/* Intelecto: memória com mais rodadas conforme o atributo */
+var _mem59=MG.memory;
+MG.memory=function(box,o,done,isFin){o=Object.assign({},o);if(o.lv)o.rounds=(o.rounds||4)+Math.min(3,Math.floor(o.lv/15));return _mem59(box,o,done,isFin)};
+/* ---------- painel de atributos ---------- */
+attrHTML=function(){
+  var f=S?FOL().v:FOL_MAX;
+  var eff={vit:"Vida em batalha +"+vitB(),res:"Dano recebido −"+Math.round(resRed()*100)+"%",pow:"Cartas de Subaru +"+powB(),int:"XP +"+intXp()+"%"+(intB()?" · Mente inicial +"+intB():""),agi:"Esquiva "+Math.round(dodgeCh()*100)+"% por golpe"};
+  var h='<p class="sec" style="margin:10px 0 4px">Atributos</p><div class="attrs a59">';
+  ATTR.forEach(function(a){
+    var k=a[0],v=PF[k]||0,M=MARCOS[k],nx=null,got=[];M.forEach(function(m){if(v>=m[0])got.push(m[1]);else if(!nx)nx=m});
+    var prev=0;M.forEach(function(m){if(v>=m[0])prev=m[0]});var pct=nx?Math.round((v-prev)/(nx[0]-prev)*100):100;
+    h+='<div class="attr"><b>'+a[2]+' '+a[1]+' <span>'+v.toFixed(1)+'</span></b><span>'+eff[k]+'</span>'+
+      (got.length?'<span class="amk">✓ '+esc(got[got.length-1])+'</span>':'')+
+      (nx?'<div class="abar"><i style="width:'+pct+'%"></i></div><span class="fine">Marco '+nx[0]+': '+esc(nx[1])+'</span>':'<span class="fine">Todos os marcos conquistados</span>')+'</div>';
+  });
+  h+='</div><div class="fol59"><span>Fôlego de hoje</span><div class="abar"><i style="width:'+Math.round(f/FOL_MAX*100)+'%"></i></div><b>'+f+'/'+FOL_MAX+'</b></div>';
+  return h+'<p class="fine" style="margin:4px 0 0">Treine no Modo Livre (Atividades › Treino). Cada treino gasta '+FOL_COST+' de fôlego; dormir recupera. Quanto mais alto o atributo, mais lento é subir, mas não há limite. Os inimigos acompanham o seu nível, não os seus atributos: quem treina fica mais forte de verdade.</p>';
+};
+/* hub: o cartão da história deixa de falar em limite por arco */
+var _rh59=renderHub;
+renderHub=function(){
+  _rh59();
+  try{var sl=document.querySelector(".storylink");if(!sl)return;[].forEach.call(sl.querySelectorAll("p.sec"),function(p){if(/Limites do Arco/.test(p.textContent)){p.textContent="O que a história ainda prende";var n=p.nextElementSibling;if(n)n.textContent="Laços até "+STG[stCap()][0]+". Romance: namoro no Arco 3, noivado no 5, casamento no 6, filhos no 7. Nível e atributos não têm mais limite por arco."}});
+    [].forEach.call(sl.querySelectorAll("p.fine"),function(p){if(/atributos \(Vitalidade, Resistência, Força\)/.test(p.textContent))p.textContent=p.textContent.replace("atributos (Vitalidade, Resistência, Força)","atributos (treinos)")})}catch(e){}
+};
+/* migração: quem estava travado no limite do arco volta a ganhar XP normalmente; aviso único */
+(function(){if(PF.v59)return;PF.v59=1;PF.new59=1;pfSave()})();
+var _pp59=paneProfile;
+paneProfile=function(p){_pp59(p);try{if(PF.new59){var a=p.querySelector(".attrs");if(a)a.insertAdjacentHTML("beforebegin",'<div class="sperk" style="margin:6px 0"><b>Treino sem teto</b><span>O limite por arco acabou. Agora são 5 atributos, com marcos em 10, 25 e 50, e o nível vai até 60. Os inimigos acompanham o seu nível.</span></div>');PF.new59=0;pfSave()}}catch(e){}};
+ACH.agil59=["Pés leves","Chegue a 10 de Agilidade."];
+ACH.marco50=["Lenda do treino","Chegue a 50 num atributo."];
+var _fa59b=finishAct;
+finishAct=function(a,q){_fa59b(a,q);try{if((PF.agi||0)>=10)unlock("agil59");if(ATTR.some(function(x){return (PF[x[0]]||0)>=50}))unlock("marco50")}catch(e){}};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

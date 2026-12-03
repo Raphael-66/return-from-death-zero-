@@ -506,3 +506,30 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - **Desaprender nó a nó** (`pfUnlearn`): grátis até o nível 10, depois ◆ 1; não deixa soltar um nó do qual outro depende. **Redistribuir tudo** com dois toques: grátis até o nível 10, uma vez grátis para todos nesta atualização (`PF.freeRe`), depois ◆ 10.
 - Nenhum id de nó mudou; saves antigos migram (`PF.treeV=58`). Conquista "Juramento".
 - Teste novo: `tests/v58_constelacoes.js` (entrou no `tests/ci.sh`).
+
+## Atualização 59 — treino sem teto e inimigos pelo nível
+- **Sai o limite por arco** de nível e atributos (`lvCap`, `atCap`). Laços e etapas do romance continuam presos à história. **Nível máximo 60** (títulos novos em 44, 50 e 56).
+- **Inimigos pelo nível** (estilo Odyssey, sem copiar o seu poder): `refLv()` = maior entre o mínimo do arco (`arcBaseLv` + nível × 0,25) e o nível do Subaru × 0,95. Atributos não puxam mais os inimigos (antes `vit+res` subia o nível deles). `refPow` cresce até o nível ~62. Chefes da história usam o nível fixo do arco ou o seu nível + 1, o que for maior (`levelize`, `nextStoryBoss`).
+- **Cinco atributos** (entra **Agilidade**, `PF.agi`):
+  - Vitalidade: +1,5 de vida por ponto até 20, depois +1.
+  - Resistência: dano recebido −% (`resRed`).
+  - Força: cartas de Subaru +1 a cada 2 pontos até 10, depois a cada 4.
+  - Intelecto: XP +1% a cada 2 pontos e Mente inicial no Retornos.
+  - Agilidade: chance de esquivar de cada golpe, até cerca de 20% em 50 pontos.
+- **Marcos** em 10, 25 e 50 (`MARCOS`), por exemplo:
+  - recuperar vida por rodada;
+  - escudo inicial;
+  - todas as cartas +1/+2/+3;
+  - cartas e energia extras na primeira rodada;
+  - +1 de energia em toda rodada.
+- **Curva de treino** mais suave (`1/(1+atributo×0,09)`), sem teto.
+- **Fôlego diário** (`S.fol`, 100): cada treino gasta 25. Exausto, o treino rende 35%. Dormir recupera. A descrição das atividades mostra o fôlego.
+- **Minijogos próprios** (dificuldade sobe com o atributo, `mgDiff`; recordes em `PF.mgr`):
+  - `combo`: Força, golpes com centro dourado e combo;
+  - `run`: Vitalidade, segurar para correr com o coração na faixa;
+  - `parry`: Resistência, aparar no lado certo quando o anel fecha;
+  - `dodge`: Agilidade, trocar de faixa e desviar;
+  - `memory`: Intelecto, mais rodadas com Intelecto alto.
+- **Treinos novos**: Treino de esquiva, Esquiva com Ram (Arco 2) e Espada com Wilhelm (Arco 3). Garfiel passa a usar o `parry` difícil.
+- Painel de atributos refeito (marco atual, próximo marco com barra, fôlego). O cartão da história no hub não fala mais em limite por arco.
+- Conquistas "Pés leves" e "Lenda do treino". Teste novo: `tests/v59_treino.js` (no `tests/ci.sh`).
