@@ -2,7 +2,7 @@
 module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const o=[];
  const st=async(n,c,want)=>{try{const r=JSON.stringify(await ev(c));const bad=want!==undefined&&r!==JSON.stringify(want);o.push((bad?'FAIL ':'')+n+': '+r.slice(0,300)+(bad?' (esperado '+JSON.stringify(want)+')':''))}catch(e){o.push('FAIL '+n+': '+e.message.slice(0,300))}};
  await ev(`gset("rpm_pf",{xp:0,lvl:30,pts:0,tree:{mk1:2,a3:1,b3:2,f3:3,f1:1,k2:1,g7:2},prep:[0,0,0,0],treeV:58,ms:[20,30]})`);await p.reload();await p.waitForTimeout(500);
- await st('migração devolve só as antigas',`[PF.tree,PF.pts,PF.treeV,PF.freeRe]`,[{b3:2,f3:3,f1:1},7,60,1]);
+ await st('migração devolve só as antigas',`[PF.tree,PF.pts,PF.treeV,PF.freeRe]`,[{b3:2,f3:3,f1:1},7,61,1]);
  await ev(`SET.tips=false;META.maxArc=3`);await ev(`document.querySelector('#bFree').click()`);
  await ev(`(function(){document.querySelector('#overlay').hidden=true;var t=document.querySelector('#tut');if(t)t.remove();PF.agi=0;PF.vit=0;PF.res=0;PF.int=0;PF.pow=0;PF.jur=null})()`);
  await st('ids antigos leem as novas',`(function(){PF.tree={xa4:2,xc4:2,xa6:3,xb3:1,xd2:2};return [tr("a3"),tr("l3"),tr("mk3"),tr("mk2"),tr("b4"),tr("r2"),tr("d3"),tr("k1"),tr("f5")]})()`,[2,1,3,3,1,2,2,0,0]);
@@ -13,7 +13,7 @@ module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const o=[];
  await st('fúria contida',`(function(){PF.tree={f3:1,f1:2,xf3:1};${sb}B.pblk=0;B.hand=[];endTurn();return B.en===enMax()+1})()`,true);
  await st('plano guardado',`(function(){PF.tree={xa1:1,xa3:1,xa2:1};startBattle({enemy:"Boneco de treino",hp:300,intents:[10],win:"_hub",lose:"_hubl",allies:["emilia"],lvd:true});var big=B.hand.slice().sort(function(a,b){return CARDS[b].c-CARDS[a].c})[0];endTurn();return B.hand.indexOf(big)>=0&&B.hand.length===handSize()+1})()`,true);
  await st('ponto fraco na 3ª carta de dano',`(function(){PF.tree={xa1:1,xa3:3};${sb}B.en=20;var n=0,ok=false;for(var k=0;k<3;k++){var i=B.hand.findIndex(function(id){return CARDS[id].dmg});if(i<0)break;var c=CARDS[B.hand[i]],e0=B.ehp,exp=(c.dmg+bonus(c.o))*(c.multi||1);playCard(i);n++;if(n===3)ok=(e0-B.ehp===exp+6)}return n<3||ok})()`,true);
- await st('déjà vu na revanche',`(function(){PF.tree={xe1:1,xe4:1,xe5:1};${sb}endBattle(false);var dv=PF.dv;document.querySelector('#overlay').hidden=true;${sb}return [dv,B.en===enMax()+2,PF.dv]})()`,["Boneco de treino",true,null]);
+ await st('déjà vu na revanche',`(function(){PF.tree={xr3:1,xr4:1,xe5:1};${sb}endBattle(false);var dv=PF.dv;document.querySelector('#overlay').hidden=true;${sb}return [dv,B.en===enMax()+2,PF.dv]})()`,["Boneco de treino",true,null]);
  await st('vitória limpa',`(function(){PF.tree={xd1:1,xd3:1,xd6:1};${sb}var f0=S.frags;B.ehp=1;var i=B.hand.findIndex(function(id){return CARDS[id].dmg});B.en=9;playCard(i);return [B.done,S.frags-f0>=2]})()`,[true,true]);
  await ev(`document.querySelector('#overlay').hidden=true`);
  await st('rotina: primeiro treino do dia sem fôlego',`(function(){PF.tree={xg1:1,xg6:1};S.folD=-1;var a=allActs().filter(function(x){return x.n==="Treinar com a espada"})[0];finishAct(a,1);var f1=S.fol;finishAct(a,1);return [f1,S.fol]})()`,[100,75]);

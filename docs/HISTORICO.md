@@ -552,3 +552,15 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - Saíram de vez: Guarda alta (escudo inicial, agora vem da Resistência), Mão cheia, Sede de batalha e Tática do vencedor.
 - Juramentos apontam para as habilidades novas (Muralha agora reforça Guarda firme).
 - Testes: `tests/v60_habilidades.js` (novo, no CI). `v58_constelacoes`, `v38_comercio` e `v43_estrada_mercado` foram atualizados para os ids novos.
+
+## Atualização 61 — fora as habilidades que só valiam no Retornos
+- Saem Aprender com a dor, Olhar da bruxa, Passe livre, Memória da morte e Preparo caprichado. Os pontos voltam (`PF.treeV=61`, `PF.back61`). Os apelidos antigos `e2`, `e3`, `e4`, `e6`, `g7` deixam de existir (valem 0).
+- O ramo **Retorno** vira "levantar depois de cair", e tudo nele vale nos dois modos:
+  - À beira da morte: cartas de dano mais fortes com menos de 30% de vida.
+  - Última chance: na primeira queda abaixo de 30%, +10 de escudo e +1 de energia.
+  - Nada a perder: derrota ainda rende XP e 1 ◆.
+  - Levantar: abaixo da metade da vida, recupera vida a cada rodada.
+  - Déjà vu fica.
+- **Vida**: Preparo caprichado vira **Ganha-pão** (atividades que pagam moedas rendem até 30% a mais).
+- Juramento de Abraçar a Morte refeito: À beira da morte +6, Levantar +2, Determinação +2, em troca de −8 de vida máxima.
+- Teste novo: `tests/v61_retorno.js` (no CI).

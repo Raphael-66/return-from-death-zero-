@@ -4,7 +4,7 @@ module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const o=[];const 
  const click=sel=>ev(`(function(){var e=document.querySelector('${sel}');if(!e)return "sem "+'${sel}';e.dispatchEvent(new MouseEvent("click",{bubbles:true}));return 1})()`);
  await ev(`SET.tips=false;META.maxArc=6`);await ev(`document.querySelector('#bFree').click()`);
  await ev(`(function(){document.querySelector('#overlay').hidden=true;var t=document.querySelector('#tut');if(t)t.remove()})()`);
- await st('migração: redistribuir grátis e aviso',`[PF.treeV,PF.freeRe,typeof PF.ms]`,[60,1,"object"]);
+ await st('migração: redistribuir grátis e aviso',`[PF.treeV,PF.freeRe,typeof PF.ms]`,[61,1,"object"]);
  await st('marcos de eco não pagam duas vezes',`(function(){PF.lvl=19;PF.xp=0;PF.pts=0;PF.ms=[];gainXP(xpNeed(19)+1,true);var a=PF.pts;pfEco();return [PF.lvl,a,PF.pts,PF.ms]})()`,[20,3,3,[20]]);
  await st('abre o perfil com o mapa',`(function(){PF.lvl=18;PF.pts=6;PF.tree={};PF.jur=null;PFUI.br="a";PFUI.sel=null;openMenu("Perfil");var m=document.querySelector('#cst58');return [!!m,!!document.querySelector('#pfBr'),!!document.querySelector('#pane > .tree'),m.querySelectorAll('[data-cbr]').length,m.querySelectorAll('svg [data-sn]').length]})()`,[true,false,false,7,7]);
  await st('aviso de novidade aparece uma vez',`(function(){var a=!!document.querySelector('#cst58 .sperk');openMenu("Perfil");return [a,!!document.querySelector('#cst58 .sperk')]})()`,[true,false]);
@@ -30,6 +30,6 @@ module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const o=[];const 
  await st('teclado: Enter seleciona estrela',`(function(){PFUI.br="g";openMenu("Perfil");var g=document.querySelector('#cst58 [data-sn="xg3"]');g.focus();g.dispatchEvent(new KeyboardEvent("keydown",{key:"Enter",bubbles:true}));return PFUI.sel})()`,"xg3");
  await st('sem rolagem lateral',`document.documentElement.scrollWidth<=innerWidth`,true);
  await ev(`gset("rpm_pf",{xp:0,lvl:32,pts:1,tree:{f3:2,k1:1},prep:[0,0,0,0],treeV:37})`);await p.reload();await p.waitForTimeout(500);
- await st('save antigo (árvore 37) migra',`[PF.lvl,PF.pts,PF.ms,PF.freeRe,PF.tree.f3,PF.jur||null,PF.treeV]`,[32,4,[20,30],1,2,null,60]);
+ await st('save antigo (árvore 37) migra',`[PF.lvl,PF.pts,PF.ms,PF.freeRe,PF.tree.f3,PF.jur||null,PF.treeV]`,[32,4,[20,30],1,2,null,61]);
  o.forEach(x=>console.log(x));
 };

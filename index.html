@@ -15551,6 +15551,64 @@ finishAct=function(a,q){
 var _pp60=paneProfile;
 paneProfile=function(p){_pp60(p);try{if(PF.new60){var m=p.querySelector("#cst58");if(m)m.insertAdjacentHTML("afterbegin",'<div class="sperk" style="margin-bottom:8px"><b>Habilidades refeitas</b><span>Golpe que dói, Golpe certeiro e Reflexos ficaram. As outras foram refeitas, com notáveis que mudam a luta: contra-ataque, plano guardado, ponto fraco, déjà vu e mais. '+(PF.back60?PF.back60+' ponto'+(PF.back60>1?"s voltaram":" voltou")+' para você. ':'')+'Redistribuir está grátis de novo.</span></div>');PF.new60=0;pfSave()}}catch(e){}};
 
+/* ===== Atualização 61: fora as habilidades que só valiam no Modo Retornos =====
+   Saem: Aprender com a dor, Olhar da bruxa, Passe livre, Memória da morte (ramo Retorno) e Preparo caprichado (Vida).
+   O ramo Retorno vira "levantar depois de cair": habilidades de vida baixa e de derrota que valem nos dois modos.
+   Déjà vu fica. Os pontos das que saíram voltam. */
+var OUT61=["xe1","xe2","xe3","xe4","xg5"];
+(function(){
+  if(PF.treeV>=61)return;
+  var back=0;OUT61.forEach(function(id){var r=PF.tree[id]||0;if(r){back+=r*((ND[id]&&ND[id].cost)||1);delete PF.tree[id]}});
+  PF.pts=(PF.pts||0)+back;PF.treeV=61;if(back){PF.back61=back;PF.new61=1}pfSave();
+})();
+(function(){
+  var dv=ND.xe5,e=BR.filter(function(b){return b.id==="e"})[0],g=BR.filter(function(b){return b.id==="g"})[0];
+  e.d="Levantar depois de cair.";
+  e.nodes=[
+    T("xr1","À beira da morte",3,2,"Com menos de 30% de vida, cartas de dano +{v}"),
+    T("xr2","Última chance",1,1,"A primeira vez que a vida cai abaixo de 30% na batalha: +10 de escudo e +1 de energia","xr1",2),
+    T("xr3","Nada a perder",2,10,"Perder uma batalha ainda rende {v} XP e 1 ◆"),
+    T("xr4","Levantar",3,1,"Abaixo da metade da vida, recupera {v} de vida a cada rodada","xr3"),
+    dv];
+  dv.req="xr4";
+  g.nodes=g.nodes.map(function(n){return n.id==="xg5"?T("xg7","Ganha-pão",3,10,"Atividades que pagam moedas rendem {v}% a mais","xg1"):n});
+  ND={};BR.forEach(function(b){b.nodes.forEach(function(n){n.br=b.id;ND[n.id]=n})});
+  ["e2","e3","e4","e6","g7"].forEach(function(k){delete ALIAS60[k]});
+  NTAG.xr1="b";NTAG.xr2="b";NTAG.xr3="b";NTAG.xr4="b";NTAG.xg7="l";
+  JUR.e={n:"Juramento de Abraçar a Morte",bom:"À beira da morte +6, Levantar +2 e Determinação +2",preco:"−8 de vida máxima",eq:{det:2,hp:-8},tr:{xr1:3,xr4:2}};
+})();
+var _pc61=playCard;
+playCard=function(i){
+  if(!B||B.done)return _pc61(i);
+  var c=CARDS[B.hand[i]],ok=c&&c.c<=B.en,low=B.php<maxHp()*0.3;
+  _pc61(i);
+  try{if(!ok||!c.dmg||!low||!tr("xr1")||!B||B.done)return;var ex=2*tr("xr1");B.ehp-=ex;B.log+=" +"+ex+" (à beira da morte).";
+    if(B.ehp<=0){endBattle(true);return}renderBattle()}catch(e){}
+};
+var _et61=endTurn;
+endTurn=function(){
+  if(!B||B.done)return _et61();
+  _et61();
+  try{if(!B||B.done)return;var add=[],mh=maxHp();
+    if(tr("xr4")&&B.php<mh/2){var h=Math.min(tr("xr4"),mh-B.php);if(h>0){B.php+=h;add.push("levantou: +"+h+" de vida")}}
+    if(tr("xr2")&&!B.lc&&B.php<mh*0.3){B.lc=1;B.pblk+=10;B.en+=1;add.push("última chance: +10 de escudo e +1 energia")}
+    if(add.length){B.log+=" "+add.join(", ")+".";renderBattle()}}catch(e){}
+};
+var _eb61=endBattle;
+endBattle=function(win){
+  var was=B&&B.done;
+  _eb61(win);
+  try{if(was||win||!tr("xr3")||!S)return;var x=10*tr("xr3");S.frags=(S.frags||0)+1;save();gainXP(x,true);setTimeout(function(){toast("Nada a perder: +"+x+" XP e +1 ◆")},600)}catch(e){}
+};
+var _fa61=finishAct;
+finishAct=function(a,q){
+  var c0=S?(S.coin||0):0;
+  _fa61(a,q);
+  try{if(!S||!tr("xg7"))return;var g=(S.coin||0)-c0;if(g>0){var x=Math.round(g*0.1*tr("xg7"));if(x){S.coin+=x;save();setTimeout(function(){toast("Ganha-pão: +"+x+" moedas")},1200)}}}catch(e){}
+};
+var _pp61=paneProfile;
+paneProfile=function(p){_pp61(p);try{if(PF.new61){var m=p.querySelector("#cst58");if(m)m.insertAdjacentHTML("afterbegin",'<div class="sperk" style="margin-bottom:8px"><b>Habilidades do Retornos trocadas</b><span>As que só valiam no Modo Retornos saíram. O ramo Retorno agora ajuda a levantar depois de cair, nos dois modos. '+PF.back61+' ponto'+(PF.back61>1?"s voltaram":" voltou")+' para você.</span></div>');PF.new61=0;pfSave()}}catch(e){}};
+
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */
 var _toTitle8=toTitle;
