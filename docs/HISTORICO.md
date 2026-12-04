@@ -571,3 +571,22 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - Correção: quando um minijogo termina com o dedo ainda na tela (houve `pointerdown` e o `click` ainda não veio), o primeiro `click` que não começou com um toque novo é engolido (até 1,5 s; `GH62`). Quando o minijogo termina por um clique normal (ex.: Pular), nada muda. Vale para todos os minijogos.
 - Teste novo: `tests/v62_toque_fantasma.js` (falha sem a correção).
 - Lição para o `CLAUDE.md`: botões que agem no `pointerdown` e trocam a tela precisam desse cuidado.
+
+## Atualização 63 — trilha sonora nova: "vila lo-fi"
+- O dono mandou duas referências em MP3: um tema de vila em paz de anime e um lo-fi de fim de tarde. As duas foram analisadas por espectrograma: andamento, tom, faixas de frequência, dinâmica, forma e swing. Nada delas foi copiado.
+- Decisões do dono: batalha em **lo-fi mais intenso**; tristeza e Retornos com **piano lo-fi melancólico**.
+- Motor novo `m3Step` (temas em `H3`, momentos `h3_*`):
+  - **Três estilos**:
+    - `vila`: dedilhado (`INS.pluck`), flauta, baixo caminhando (`m3Walk`), percussão leve.
+    - `lofi`: piano elétrico com acordes de 7ª/9ª (`ch3`, `Q3`), batida em semicolcheias com swing (`lkick`, `lsnare`, `hat`), baixo com harmônico para o alto-falante do celular (`INS.sub`), vinil (`m3Vinyl`).
+    - `pno`: piano sozinho, abafado.
+  - **Barramento de fita** (`m3Bus`): passa-baixa por tema, saturação leve e o "respirar" no bumbo (`m3Duck`).
+- **Dez temas originais**:
+  - estilo vila: aurora, feira, lago e festival;
+  - estilo lo-fi: título (introdução abafada que abre no compasso 5), ocaso, noturno e beira do lago;
+  - luta: lo-fi intenso; no chefe, coro e taiko;
+  - Volta (Retornos): piano melancólico.
+- Um tema liga a trilha toda: graus 5 3 2 3 | 1 2 3 5 6 (`MOTIF3`), em maior na vila e no lo-fi e em menor na Volta.
+- Cada música tem três voltas: o tema, uma variação com outro instrumento e um respiro.
+- Volume medido igual ao da trilha antiga (RMS ≈ −28 a −31 dBFS no render). As canções do rádio não mudaram. O motor antigo (`H2`/`m2Step`) continua no código, sem uso, como referência.
+- Teste novo: `tests/v63_trilha.js` (render offline de todos os temas, compassos com 8 colcheias, mapeamento dos momentos).

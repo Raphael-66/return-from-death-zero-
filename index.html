@@ -15621,6 +15621,141 @@ var _mg62=playMG;
 /* só arma quando o minijogo termina com o dedo ainda na tela (toque começou e o click ainda não veio) */
 playMG=function(type,o,cb){return _mg62(type,o,function(q){var n=Date.now();if(PD62>CK62&&n-PD62<600)GH62=n;cb(q)})};
 
+/* ===== Atualização 63: trilha sonora nova, "vila lo-fi" =====
+   Referências do dono (analisadas por espectrograma, sem copiar nada): um tema de vila em paz de anime
+   (dedilhados acústicos, baixo que caminha, ~117 BPM, sabor mixolídio, bem dinâmico) e um lo-fi de fim de tarde
+   (~76 BPM, acordes de jazz com sétima e nona, bumbo que faz o resto "respirar", agudos cortados, chiado de vinil).
+   Decisões do dono: batalha em lo-fi mais intenso; tristeza e Retornos com piano lo-fi melancólico.
+   Tudo é original. Um tema curto liga a trilha inteira: sol–mi–ré–mi | dó–ré–mi–sol–lá (graus 5 3 2 3 | 1 2 3 5 6).
+   Estilos: "vila" (dedilhado, flauta, baixo caminhando, percussão leve), "lofi" (piano elétrico, batida com swing,
+   fita e vinil) e "pno" (piano sozinho, abafado, muito silêncio). Ciclo de 16 compassos com 3 voltas:
+   1ª tema, 2ª variação, 3ª respiro (só harmonia e o tema bem baixinho). */
+var M3={c:null};
+function m3Bus(){
+  if(M3.c===AC&&M3.lp)return M3;
+  var lp=AC.createBiquadFilter();lp.type="lowpass";lp.frequency.value=6000;lp.Q.value=.5;
+  var sat=AC.createWaveShaper(),n=1024,cv=new Float32Array(n);for(var i=0;i<n;i++){var x=i/(n-1)*2-1;cv[i]=Math.tanh(x*1.6)/Math.tanh(1.6)}sat.curve=cv;
+  var pre=AC.createGain();pre.gain.value=.9;var post=AC.createGain();post.gain.value=.8;
+  var duck=AC.createGain();duck.gain.value=1;
+  duck.connect(lp);lp.connect(pre);pre.connect(sat);sat.connect(post);post.connect(AUD.mus);
+  M3.c=AC;M3.lp=lp;M3.duck=duck;M3.dry=lp;return M3;
+}
+/* acordes por símbolo: grau (com b/#) + qualidade */
+var Q3={maj:[0,4,7],m:[0,3,7],add9:[0,4,7,14],maj7:[0,4,7,11],maj9:[0,4,7,11,14],m7:[0,3,7,10],m9:[0,3,7,10,14],dom9:[0,4,7,10,14],"7":[0,4,7,10],"7b9":[0,4,7,10,13],sus:[0,5,7,10],m7b5:[0,3,6,10]};
+var DG3={"1":0,"2":2,"3":4,"4":5,"5":7,"6":9,"7":11};
+function ch3(tok){var m=/^([b#]?)([1-7])(.*)$/.exec(tok);if(!m)return [0,4,7];var d=DG3[m[2]]+(m[1]==="b"?-1:m[1]==="#"?1:0),q=Q3[m[3]||"maj"]||Q3.maj;return q.map(function(x){return x+d})}
+/* voz dos acordes: sem a fundamental (o baixo cuida), fechada entre Sol3 e Fá5 */
+function m3Voice(ch,r){var xs=ch.length>3?ch.slice(1):ch.slice(),out=[];xs.forEach(function(x){var n=r+x;while(n<55)n+=12;while(n>77)n-=12;if(out.indexOf(n)<0)out.push(n)});out.sort(function(a,b){return a-b});return out}
+/* instrumentos novos */
+INS.pluck=function(m,t,d,v){var f=mf(m),end=t+1.3,g=AC.createGain(),lp=AC.createBiquadFilter();lp.type="lowpass";lp.Q.value=1.2;lp.frequency.setValueAtTime(Math.min(9000,f*7),t);lp.frequency.exponentialRampToValueAtTime(Math.max(300,f*1.4),t+.35);
+  var a=m2Osc("triangle",f,t,end,-3),b=m2Osc("sawtooth",f,t,end,3),bg=AC.createGain();bg.gain.value=.35;a.connect(lp);b.connect(bg);bg.connect(lp);lp.connect(g);m2Env(g,t,.002,v,0,Math.min(1.1,.5+d*.5));m2Out(g,.25);m2Nz(t,.012,v*.3,"bandpass",3200,2,0)};
+INS.sub=function(m,t,d,v){var f=mf(m),dur=Math.max(.2,d),end=t+dur+.3,o=m2Osc("sine",f,t,end),o2=m2Osc("triangle",f*2,t,end),g2=AC.createGain();g2.gain.value=.32;var g=AC.createGain();o.connect(g);o2.connect(g2);g2.connect(g);m2Env(g,t,.012,v,dur*.6,.22);m2Out(g,0)};
+INS.lkick=function(t,v){var o=m2Osc("sine",150,t,t+.45);o.frequency.exponentialRampToValueAtTime(46,t+.13);var g=AC.createGain();o.connect(g);m2Env(g,t,.002,v,0,.36);m2Out(g,0);m2Nz(t,.008,v*.25,"lowpass",1800,.7,0)};
+INS.lsnare=function(t,v){m2Nz(t,.16,v,"bandpass",1700,.7,.25);var o=m2Osc("sine",190,t,t+.12),g=AC.createGain();o.connect(g);m2Env(g,t,.002,v*.45,0,.08);m2Out(g,.1)};
+INS.hat=function(t,v,open){m2Nz(t,open?.13:.035,v,"highpass",6800,.8,0)};
+function m3Vinyl(t,dur,v){var s=AC.createBufferSource();s.buffer=m2Noise();var hp=AC.createBiquadFilter();hp.type="bandpass";hp.frequency.value=3200;hp.Q.value=.4;var g=AC.createGain();g.gain.setValueAtTime(v,t);g.gain.setValueAtTime(v,t+dur);s.connect(hp);hp.connect(g);m2Out(g,0);s.start(t,Math.random());s.stop(t+dur+.02);
+  for(var i=0;i<3;i++)if(Math.random()<.55)m2Nz(t+Math.random()*dur,.004,v*4+Math.random()*v*6,"highpass",2200,.7,0)}
+function m3Duck(t,depth){if(!M3.duck)return;var g=M3.duck.gain;g.cancelScheduledValues(t);g.setValueAtTime(1,t);g.linearRampToValueAtTime(1-depth,t+.012);g.linearRampToValueAtTime(1,t+.28)}
+/* os temas */
+var MOTIF3=[7,4,2,4];
+var H3={
+ title:{n:"Livro aberto",sty:"lofi",bpm:72,root:50,mo:12,lead:"pluck",lead2:"ep",lp:5600,din:4,sw:.28,vin:.004,
+  k:"x......x..x.....",s:"....x.......x...",h:"x.x.x.x.x.x.x.x.",bass:"1.....1.",
+  ch:"4maj9 3m7 6m9 1maj9 4maj9 3m7 2m9 5sus 6m9 3m7 4maj9 1maj9 2m9 3m7 4maj9 5sus",
+  mel:["7/2 4/1 2/1 4/3 r/1","r/1 0/1 2/1 4/1 7/1 9/2 r/1","11/2 9/2 7/2 4/2","4/6 r/2","7/2 4/1 2/1 4/3 r/1","r/1 4/1 7/1 9/1 11/1 14/2 r/1","12/2 11/1 9/1 7/2 5/2","9/2 7/4 r/2",
+       "r/1 14/1 16/1 14/1 11/2 9/2","11/3 9/1 7/4","r/1 7/1 9/1 12/1 14/2 12/2","11/4 9/2 7/2","7/2 4/1 2/1 4/3 r/1","r/1 0/1 2/1 4/1 7/1 9/2 r/1","9/2 11/2 14/2 11/2","9/6 r/2"]},
+ dawn:{n:"Aurora",sty:"vila",bpm:88,root:55,mo:12,lead:"flute",lead2:"pluck",lp:9000,strum:"x...x.x.",perc:"",
+  ch:"1add9 b7maj 4maj 1add9 6m 4maj 2m 5sus 1add9 b7maj 4maj 6m 2m 4maj 5sus 1add9",
+  mel:["4/2 7/2 9/1 7/1 4/2","10/3 9/1 7/4","r/1 12/1 14/1 12/1 9/2 7/2","4/6 r/2","7/2 4/1 2/1 4/3 r/1","r/1 0/1 2/1 4/1 7/1 9/2 r/1","12/2 9/2 7/2 5/2","7/4 r/4",
+       "16/2 14/2 12/2 11/2","10/2 12/2 14/4","16/3 14/1 12/4","11/2 9/2 7/4","9/2 12/2 14/2 12/2","16/3 14/1 12/2 9/2","14/4 12/2 9/2","12/6 r/2"]},
+ day:{n:"Feira de Irlam",sty:"vila",bpm:112,root:57,mo:12,lead:"flute",lead2:"pluck",lp:9500,strum:"x.xx.xx.",perc:"k.s.k.ss",
+  ch:"1 b7 4 1 6m 2m 4 5sus 1 b7 4 6m 2m 4 5m 1",
+  mel:["7/1 9/1 12/2 9/1 7/1 4/2","5/2 2/2 r/1 2/1 5/1 7/1","9/2 12/2 14/1 12/1 9/2","7/4 r/2 4/1 7/1","7/2 4/1 2/1 4/3 r/1","r/1 0/1 2/1 4/1 7/1 9/2 r/1","12/2 9/1 7/1 5/2 9/2","7/2 9/2 7/2 r/2",
+       "12/1 14/1 16/2 14/1 12/1 9/2","10/2 14/2 17/2 14/2","17/3 16/1 14/2 12/2","16/4 r/2 12/1 14/1","14/2 12/2 9/2 7/2","9/3 12/1 14/4","14/2 12/2 10/2 7/2","12/6 r/2"]},
+ nature:{n:"Trilha do lago",sty:"vila",bpm:80,root:53,mo:12,lead:"flute",lead2:"pluck",lp:8000,arp:"1358.853",perc:"",
+  ch:"1maj7 2 1maj7 2 6m7 4maj7 2m7 5sus 1maj7 2 3m7 6m7 4maj7 2 5sus 1maj7",
+  mel:["12/3 11/1 7/4","6/2 9/2 14/4","16/3 14/1 12/2 11/2","9/6 r/2","7/2 4/1 2/1 4/3 r/1","r/1 0/1 2/1 4/1 7/1 9/2 r/1","12/2 9/2 7/2 5/2","7/6 r/2",
+       "19/3 16/1 14/4","18/2 14/2 9/4","16/3 14/1 11/4","12/2 9/2 7/4","9/2 12/2 16/2 14/2","18/4 14/4","12/4 14/2 12/2","12/6 r/2"]},
+ dusk:{n:"Ocaso",sty:"lofi",bpm:78,root:51,mo:12,lead:"ep",lead2:"pluck",lp:5200,sw:.3,vin:.005,
+  k:"x.....x...x.....",s:"....x.......x...",h:"x.x.x.x.x.xxx.x.",bass:"1..1..5.",
+  ch:"4maj9 3m7 2m9 1maj9 4maj9 5sus 3m7 6m9 2m9 5sus 1maj9 6m9 4maj9 3m7 2m9 5sus",
+  mel:["16/3 14/1 12/4","11/2 14/2 r/1 11/1 7/2","9/2 7/1 5/1 7/3 r/1","r/2 2/1 4/1 7/4","7/2 4/1 2/1 4/3 r/1","r/1 0/1 2/1 4/1 7/1 9/2 r/1","11/3 9/1 7/4","12/6 r/2",
+       "14/2 12/2 9/2 12/2","14/6 r/2","16/3 14/1 11/2 7/2","14/3 12/1 9/4","19/2 16/2 14/2 12/2","14/3 11/1 7/4","12/2 9/2 7/2 5/2","7/6 r/2"]},
+ night:{n:"Noturno",sty:"lofi",bpm:68,root:52,mo:12,lead:"ep",lead2:"pno",lp:4200,sw:.32,vin:.006,soft:1,
+  k:"x.........x.....",s:"....x.......x...",h:"x...x...x...x.x.",bass:"1.......",
+  ch:"1m9 4dom9 1m9 4dom9 b3maj7 b7maj7 2m7 5m7 1m9 4dom9 b3maj7 b7maj7 2m7 5m7 4dom9 1m9",
+  mel:["7/2 3/1 2/1 3/3 r/1","r/1 0/1 2/1 3/1 7/1 9/2 r/1","14/3 12/1 10/4","9/6 r/2","7/2 10/2 14/2 15/2","14/3 12/1 9/4","12/2 9/2 5/2 2/2","7/6 r/2",
+       "7/2 3/1 2/1 3/3 r/1","r/1 3/1 7/1 9/1 12/1 14/2 r/1","15/3 14/1 10/4","9/6 r/2","9/2 12/2 14/2 12/2","10/3 7/1 5/4","7/2 9/2 3/4","0/6 r/2"]},
+ rg:{n:"Volta",sty:"pno",bpm:66,root:45,mo:12,lead:"pno",lead2:"pno",lp:3800,sw:.3,vin:.007,soft:1,
+  k:"x..........x....",s:"........x.......",h:"",bass:"1.......",
+  ch:"1m9 b6maj7 b3maj7 5m7 4m9 b6maj7 4m7 b7sus 1m9 b6maj7 b3maj7 b7maj 4m9 b6maj7 57 1m9",
+  mel:["7/2 3/1 2/1 3/3 r/1","r/1 0/1 2/1 3/1 7/1 8/2 r/1","10/3 7/1 3/4","2/6 r/2","8/2 7/1 5/1 7/3 r/1","12/3 10/1 7/4","5/2 7/2 8/2 12/2","10/6 r/2",
+       "15/3 14/1 12/4","12/2 10/2 7/2 3/2","7/3 3/1 2/4","2/4 r/4","8/2 12/2 15/2 12/2","14/3 12/1 10/4","11/3 7/1 2/4","0/6 r/2"]},
+ battle:{n:"Luta",sty:"lofi",bpm:92,root:50,mo:12,lead:"pluck",lead2:"ep",lp:7200,sw:.18,vin:.003,fight:1,
+  k:"x.....x.x.x.....",s:"....x..x....x...",h:"xxxxxxxxxxxxxxxx",bass:"1.18.1.8",
+  ch:"1m9 1m9 b6maj7 b7 1m9 4m9 57b9 57b9 b6maj7 b7 1m9 1m9 4m9 b6maj7 57b9 1m9",
+  mel:["7/1 7/1 3/1 2/1 3/2 r/1 0/1","2/1 3/1 7/1 10/1 12/2 10/1 7/1","8/2 7/1 3/1 7/3 r/1","10/2 14/2 12/2 10/2","7/1 7/1 3/1 2/1 3/2 r/1 0/1","5/1 8/1 12/1 15/1 14/2 12/2","14/2 11/1 8/1 7/2 r/2","r/2 7/1 8/1 11/1 14/1 17/2",
+       "15/2 14/1 12/1 8/2 12/2","14/2 12/1 10/1 14/4","15/3 14/1 12/2 10/2","12/6 r/2","17/2 15/2 12/2 8/2","15/2 19/2 17/2 15/2","14/3 11/1 8/2 7/2","12/4 r/4"]},
+ fest:{n:"Praça em festa",sty:"vila",bpm:120,root:62,mo:12,lead:"flute",lead2:"pluck",lp:10000,strum:"x.xx.xx.",perc:"k.r.k.rs",
+  ch:"1 4 5 1 6m 4 2m 5 1 4 5 6m 4 5 1 1",
+  mel:["0/1 4/1 7/1 9/1 7/2 4/2","5/1 9/1 12/1 14/1 12/2 9/2","11/2 9/1 7/1 4/2 7/2","12/4 r/2 9/1 11/1","14/2 11/1 9/1 11/3 r/1","r/1 7/1 9/1 11/1 14/1 16/2 r/1","16/2 14/2 12/2 11/2","7/4 r/4",
+       "12/1 14/1 16/2 14/1 12/1 9/2","14/2 17/2 19/2 17/2","16/3 14/1 11/4","14/2 11/2 9/4","7/1 9/1 11/1 12/1 14/2 12/2","16/2 14/2 11/2 9/2","12/2 16/2 19/2 16/2","12/6 r/2"]}
+};
+H3.fish=Object.assign({},H3.dusk,{n:"Beira do lago",bpm:72,lead:"pluck",lead2:"ep",k:"x.........x.....",h:"x...x...x...x...",lp:4800});
+Object.keys(H3).forEach(function(k){var M=H3[k];M.ix=m2Parse(M.mel);M.chs=M.ch.split(" ").map(ch3);M.v63=true;MOODS["h3_"+k]=M});
+function m3Boss(){try{return !!(B&&B.cfg&&/boss|super/.test(B.cfg.tier||""))}catch(e){return false}}
+function m3Walk(ch,nx,r,b8){var root=r-12+ch[0];while(root>r-5)root-=12;if(b8===0)return root;if(b8===2)return root+(ch[1]-ch[0]);if(b8===4)return root+(ch[2]-ch[0]);
+  var nr=r-12+nx[0];while(nr>r-5)nr-=12;while(nr<root-7)nr+=12;return nr+(nr>root?-1:nr<root?1:2)}
+function m3Step(M,t,sd){
+  if(!m2Init())return;var X=m3Bus(),oo=M2.out;
+  var st=MUS.step%128,pass=Math.floor(MUS.step/128)%3,bar=st>>3,b8=st&7,ch=M.chs[bar],nx=M.chs[(bar+1)%16],r=M.root,boss=M.fight&&m3Boss(),rest=pass===2&&!M.fight;
+  var wow=.05*Math.sin(t*2*Math.PI*.35),hum=function(){return (Math.random()-.5)*.012};
+  try{
+    /* fita: o filtro segue o tema; o título começa abafado e abre no compasso 5 */
+    if(b8===0){var cut=M.lp*(boss?1.25:1);if(M===H3.title&&pass===0&&bar<M.din)cut=1500;if(rest)cut*=.75;X.lp.frequency.setTargetAtTime(cut,t,bar===0||bar===M.din?.6:.2)}
+    M2.out=X.duck;
+    /* acordes */
+    var vs=m3Voice(ch,r);
+    if(M.sty==="lofi"||M.sty==="pno"){
+      if(b8===0){var v0=(M.soft?.02:.024)*(M.fight?1.1:1);vs.forEach(function(n,i){INS.ep(n+wow,t+i*.018+hum(),sd*(M.fight?2.5:7.5),v0*(rest?.8:1))})}
+      if(M.fight&&(b8===3||b8===6)&&pass!==2)vs.forEach(function(n,i){INS.ep(n,t+i*.01,sd*.8,.014)});
+      if(boss&&b8===0)vs.forEach(function(n){INS.choir(n+12,t,sd*8,.02)});
+    }else{
+      var sc=M.strum&&M.strum.charAt(b8);
+      if(sc==="x")vs.forEach(function(n,i){INS.pluck(n+wow,t+i*.016+hum(),sd,(rest?.016:.022)*(b8===0?1.2:1))});
+      if(b8===0)vs.forEach(function(n){INS.str(n,t,sd*8,rest?.006:.008)});
+      if(M.arp){var ac=M.arp.charAt(b8);if(ac&&ac!=="."){var pk=m2Pick(ch,ac);if(pk!=null){var an=r+12+pk;while(an>r+26)an-=12;INS.pluck(an+wow,t+hum(),sd*2,rest?.018:.026)}}}
+    }
+    /* baixo (na fita, sem o "respirar") */
+    M2.out=X.dry;
+    if(M.sty==="vila"){if(b8%2===0)INS.bass(m3Walk(ch,nx,r,b8)+12,t,sd*1.8,rest?.03:.04)}
+    else{var bc=M.bass.charAt(b8);if(bc&&bc!=="."){var bn=r-12+m2Pick(ch,bc==="8"?"8":bc==="5"?"5":"1");while(bn>r-3)bn-=12;INS.sub(bn+12,t,sd*(M.fight?.9:3),(M.fight?.05:.045)*(rest?.8:1))}}
+    /* melodia: 1ª volta instrumento principal, 2ª o segundo (uma oitava acima no lo-fi), 3ª respira */
+    M2.out=X.duck;
+    var mel=M.ix[st];
+    if(mel&&!rest)mel.forEach(function(n){var ins=pass===1&&M.lead2?M.lead2:M.lead,m=r+M.mo+n[0]+(pass===1&&M.sty==="lofi"&&!M.fight?12:0),
+      v={flute:.055,pluck:.06,ep:.065,pno:.075}[ins]||.06;
+      if(M.sty==="pno"&&pass===1)v*=.85;INS[ins](m+wow,t+hum(),n[1]*sd,v*(boss?1.1:1))});
+    /* respiro: o tema baixinho no começo da 3ª volta */
+    if(rest&&st<8&&b8%2===0)INS[M.sty==="vila"?"pluck":"pno"](r+M.mo+(M.sty==="vila"?MOTIF3:MOTIF3.map(function(x){return x===4?3:x}))[b8/2],t,sd*2,.035);
+    /* bateria (16 avos, com swing) */
+    M2.out=X.dry;
+    var drums=M.sty!=="vila"&&(M.k||"").length&&!(rest&&!M.fight)&&!(M===H3.title&&pass===0&&bar<M.din)&&!(M.sty==="pno"&&pass!==1);
+    if(drums)for(var q=0;q<2;q++){var i16=b8*2+q,tt=t+q*(sd/2)+(q?M.sw*(sd/2):0)+hum()*.4,dv=M.soft?.75:1;
+      if(M.k.charAt(i16)==="x"){INS.lkick(tt,(M.fight?.2:.16)*dv);m3Duck(tt,M.fight?.4:.32)}
+      if(M.s.charAt(i16)==="x")INS.lsnare(tt,(M.fight?.09:.06)*dv);
+      if(M.h&&M.h.charAt(i16)==="x")INS.hat(tt,(i16%4===0?.022:.013)*(M.fight?1.2:1)*dv,M.fight&&i16===14&&bar%2===1);
+      if(boss&&q===0&&b8%4===2)INS.taiko(tt,.14)}
+    if(M.sty==="vila"&&M.perc&&!rest){var pc=M.perc.charAt(b8);if(pc==="k")INS.lkick(t,.045);else if(pc==="s")INS.shaker(t,.035);else if(pc==="r")INS.rim(t,.05);if(b8%2===1)INS.shaker(t+hum(),.02)}
+    /* vinil */
+    if(M.vin&&b8%2===0)m3Vinyl(t,sd*2,M.vin*(rest?1.3:1));
+  }finally{M2.out=oo}
+  MUS.step++;
+}
+/* liga os momentos: tudo que tocava "h2_X" passa a tocar "h3_X" (inclusive o festival) */
+var _mm63=musMood;musMood=function(){var m=_mm63();if(!m)return m;var k=String(m).replace(/^h[0-9]+_/,"");return H3[k]?"h3_"+k:m};
+var _ms63=musStep;musStep=function(M,t,sd){if(M&&M.v63)return m3Step(M,t,sd);return _ms63(M,t,sd)};
+
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */
 var _toTitle8=toTitle;
