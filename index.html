@@ -15838,6 +15838,52 @@ paneSet=function(p){_pst64(p);try{var d=PF.atc64||{},ks=Object.keys(d).filter(fu
   else h+='<div class="atc64">'+ks.map(function(k){return '<div><span>'+esc(k)+'</span><b>'+d[k].a+' tentativa'+(d[k].a>1?"s":"")+' · '+d[k].w+' vitória'+(d[k].w===1?"":"s")+'</b></div>'}).join("")+'</div><p class="fine" style="margin:4px 0 0">Se uma luta pede muitas tentativas, conte para quem faz o jogo: isso ajuda a acertar a dificuldade.</p>';
   p.insertAdjacentHTML("beforeend",h)}catch(e){}};
 
+/* ===== Atualização 65: fase 1 do plano para a nota 4,0, a dificuldade ===== */
+/* 1) Bônus fixos por carta achatados: até +4 conta inteiro, acima disso vale a metade. Golpe certeiro, Golpe que dói,
+   Lado a lado, Força e marcos continuam somando, mas sem dobrar o dano das cartas baratas. */
+var SOFT65=4;
+var _bon65=bonus;
+bonus=function(o){var b=_bon65(o);return b>SOFT65?SOFT65+Math.floor((b-SOFT65)/2):b};
+/* 2) Chefes da história calibrados por arco com o robô (tests/v64_dificuldade.js): o jogador "normal" deve vencer de 55% a 85%. */
+var BOSSMUL65={1:.9,2:1.29,3:1.44,4:1.4,5:1.33,6:1.3,7:1.3,8:1.3},BOSSATK65={1:1,2:1,3:1,4:1,5:1,6:1.24,7:1.62,8:1.4},BOSSARC65={};
+(function(){var m={elsa:1,lobos:2,baleia:3,garfiel:4,regulus:5,torre:6,imperio:7,mortos:8};Object.keys(m).forEach(function(k){if(BAT[k])BOSSARC65[BAT[k].enemy]=m[k]})})();
+var _lvl65=levelize;
+levelize=function(cfg){
+  var a=cfg&&BOSSARC65[cfg.enemy];
+  if(a&&!cfg.m65){cfg=Object.assign({},cfg,{m65:1,mul:(cfg.mul||1)*BOSSMUL65[a]*(cfg.assist65?.82:1)})}
+  var o=_lvl65(cfg),k=a?BOSSATK65[a]:1;
+  if(a&&k!==1&&o&&!o.k65){o.k65=1;o.intents=o.intents.map(function(v){return Math.round(v*k)});if(o.i2)o.i2=o.i2.map(function(v){return Math.round(v*k)})}
+  return o;
+};
+/* 3) Ajuda opcional (estilo Celeste): depois de 2 derrotas seguidas para o mesmo chefe da história, o jogo pergunta
+   se você quer ajuda. Aceitando, o chefe fica 18% mais fraco nessa luta (vida e golpes). O inimigo continua seguindo
+   só o seu nível; a ajuda é sempre escolha sua e pode ser desligada em Ajustes. */
+function asNeed65(cfg){
+  if(!cfg||cfg.assist65||cfg.ask65||cfg.lvd||SET.assist65===false||!BOSSARC65[cfg.enemy])return false;
+  var d=PF.atc64&&PF.atc64[cfg.enemy];if(!d||d.w>0)return false;
+  return (d.a-d.w)>=2;
+}
+var _sb65=startBattle;
+startBattle=function(cfg){
+  var ov=$("#overlay");
+  if(asNeed65(cfg)&&ov&&ov.hidden){
+    var nm=cfg.enemy,n=PF.atc64[nm].a;
+    var o=ovl('<p class="sec" style="margin:0">Ajuda opcional</p><h2 style="margin:4px 0">Mais uma vez: '+esc(nm)+'</h2>'+
+      '<p style="margin:0 0 10px">Você já tentou '+n+' vezes. Quer uma ajuda nesta luta? O inimigo fica <b>18% mais fraco</b> (vida e golpes). Sem vergonha nenhuma: é para a história seguir.</p>'+
+      '<div class="stack"><button class="btn primary" id="as65y">Aceitar ajuda</button><button class="btn" id="as65n">Lutar sem ajuda</button></div>'+
+      '<p class="fine" style="margin:8px 0 0">Dá para desligar esta pergunta em Ajustes.</p>');
+    var go=function(help){o.hidden=true;var c=Object.assign({},cfg,help?{assist65:1}:{ask65:1});_sb65(c);if(help&&B&&!B.done){B.log+=" Ajuda aceita: o inimigo está mais fraco.";renderBattle()}};
+    $("#as65y").onclick=function(){go(true)};$("#as65n").onclick=function(){go(false)};
+    return;
+  }
+  _sb65(cfg);
+};
+var _pst65=paneSet;
+paneSet=function(p){_pst65(p);try{var on=SET.assist65!==false,sec=p.querySelector(".atc64")||p.querySelector("p.sec:last-of-type");
+  var h='<div class="item'+(on?" got":"")+'" style="margin-top:10px"><div><b>Ajuda opcional nos chefes</b><span>Depois de 2 derrotas seguidas para o mesmo chefe, o jogo oferece uma luta mais leve.</span></div><button class="btn small" data-k="assist65">'+(on?"Ligado":"Desligado")+'</button></div>';
+  var t=[].filter.call(p.querySelectorAll("p.sec"),function(x){return /Lutas mais difíceis/.test(x.textContent)})[0];
+  if(t)t.insertAdjacentHTML("beforebegin",h);else p.insertAdjacentHTML("beforeend",h)}catch(e){}};
+
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */
 var _toTitle8=toTitle;

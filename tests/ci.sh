@@ -12,7 +12,7 @@ d=[k for k,v in c.items() if v>1 and k not in ('MOODS','PLACES','WX')]
 print('var repetido:',d) if d else None;sys.exit(1 if d else 0)" || { echo "::error::nome de var repetido no script (veja acima)"; exit 1; }
 fail=0
 run(){ out=$(timeout 600 "$@" 2>&1); echo "$out" | tail -4; if echo "$out" | grep -qE "^FAIL|PAGEERR|CONSOLE |TESTERR"; then echo "::error::falhou: $*"; fail=1; fi; }
-for t in flow rg v20_versao v21_ambiente v22_trilha v54_festivais v56_cancoes v57_lar v58_constelacoes v59_treino v60_habilidades v61_retorno v62_toque_fantasma v63_trilha v64_primeira v51_fosseis v51_hub_rolagem v51_matriz_ui v52_cenas v53_fazenda v53_monkey_fazenda; do echo "== $t"; run node tests/harness.js tests/$t.js; done
+for t in flow rg v20_versao v21_ambiente v22_trilha v54_festivais v56_cancoes v57_lar v58_constelacoes v59_treino v60_habilidades v61_retorno v62_toque_fantasma v63_trilha v64_primeira v65_dificuldade v51_fosseis v51_hub_rolagem v51_matriz_ui v52_cenas v53_fazenda v53_monkey_fazenda; do echo "== $t"; run node tests/harness.js tests/$t.js; done
 echo "== monkey livre"; MODE=free SMART=1 N=300 run node tests/harness.js tests/monkey.js
 echo "== monkey retornos"; MODE=rg SMART=1 N=300 run node tests/harness.js tests/monkey.js
 exit $fail

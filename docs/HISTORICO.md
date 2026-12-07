@@ -608,3 +608,17 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - **Tentativas por luta** (`PF.atc64`): o save guarda tentativas e vitórias contra cada inimigo. Ajustes mostra "Lutas mais difíceis para você", dado real para achar paredes.
 - Aprendizado: as lutas ainda são "tudo ou nada" (a vitória salta de 0% para 100% com poucos pontos de diferença). O próximo passo é ajustar com os dados de `PF.atc64` de quem joga.
 - Testes novos: `tests/v64_primeira.js` (no CI) e `tests/v64_dificuldade.js` (simulação; `N=` controla o número de lutas).
+
+## Atualização 65 — fase 1 do plano para a nota 4,0: dificuldade
+- **Diagnóstico** (robô `tests/v64_dificuldade.js` e calibrador):
+  - As lutas eram "tudo ou nada": quem gastava a árvore passeava pelos chefes (100%), quem não gastava batia numa parede (0–30%, já na versão 57).
+  - A causa principal eram os bônus fixos por carta que se somam (Golpe certeiro +3 em todas as cartas ≈ +34% de dano no Arco 5).
+  - Três chefes (Torre, Império, Mortos) já tinham um `mul` próprio.
+- **Bônus achatados** (`bonus`, `SOFT65=4`): até +4 por carta conta inteiro, acima disso vale a metade.
+- **Chefes calibrados por arco**:
+  - `BOSSMUL65` (vida e golpes) e `BOSSATK65` (só golpes, para os arcos finais não virarem esponjas de vida). Multiplicam o `mul` que o chefe já tinha.
+  - Resultado no robô (perfil "normal", árvore montada), vitória nos Arcos 1–8: **100, 63, 79, 71, 71, 73, 58, 71%**. Meta: 55–85%; o Arco 1 é a exceção de propósito, por ser o primeiro chefe.
+  - Novato no chefe do Arco 1: **71%**. O perfil "dedicado" continua vencendo tudo, que é a promessa do treino sem teto.
+  - A curva é íngreme: no Arco 6, golpes ×1,22 dão 87% e ×1,26 dão 42%. Mexa nesses números com o calibrador, nunca no olho.
+- **Ajuda opcional** (estilo Celeste): depois de 2 derrotas seguidas para o mesmo chefe sem nenhuma vitória (`PF.atc64`), o jogo pergunta se você quer ajuda. Aceitando, o chefe fica 18% mais fraco naquela luta (`cfg.assist65`). Dá para desligar em Ajustes (`SET.assist65`). O inimigo continua seguindo só o nível.
+- Teste novo: `tests/v65_dificuldade.js` (no CI).

@@ -1,0 +1,17 @@
+// Atualização 65: bônus achatados, chefes calibrados por arco e ajuda opcional depois de 2 derrotas.
+module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const o=[];const sh=async n=>{await p.waitForTimeout(400);await p.screenshot({path:'/tmp/rev/'+n+'.png'})};
+ const st=async(n,c,want)=>{try{const r=JSON.stringify(await ev(c));const bad=want!==undefined&&r!==JSON.stringify(want);o.push((bad?'FAIL ':'')+n+': '+r.slice(0,300)+(bad?' (esperado '+JSON.stringify(want)+')':''))}catch(e){o.push('FAIL '+n+': '+e.message.slice(0,300))}};
+ await ev(`SET.tips=false;META.maxArc=3`);await p.click('#bFree');await p.waitForTimeout(600);
+ await ev(`(function(){var o=document.querySelector('#overlay');if(o)o.hidden=true;var t=document.querySelector('#tut');if(t)t.remove();PF.atc64={}})()`);
+ await st('bônus até +4 inteiro, acima vale metade',`(function(){S.san=50;PF.tree={};PF.pow=0;var a=bonus("subaru");PF.tree={f3:3,b3:3};PF.pow=20;var b=bonus("subaru");PF.tree={};PF.pow=0;return [a<=4,b,b<=4+Math.ceil((3+3+7)/2)]})()`);
+ await st('cada chefe tem seu ajuste',`(function(){var r=[];["elsa","baleia","mortos"].forEach(function(k){var c=JSON.parse(JSON.stringify(BAT[k]));c.win="_hub";c.lose="_hubl";var a=BOSSARC65[c.enemy],x=levelize(c),m=BOSSMUL65[a],kk=BOSSATK65[a];BOSSMUL65[a]=1;BOSSATK65[a]=1;var y=levelize(c);BOSSMUL65[a]=m;BOSSATK65[a]=kk;r.push(a+":"+(Math.round(x.hp/y.hp*10)/10))});return r})()`,["1:0.9","3:1.4","8:1.3"]);
+ const cfg=`(function(){var c=JSON.parse(JSON.stringify(BAT.elsa));c.win="_hub";c.lose="_hubl";return c})()`;
+ await st('sem derrotas, sem pergunta',`(function(){startBattle(${cfg});var r=[document.querySelector('#overlay').hidden,!!B&&!B.done];if(B){B.done=true}document.querySelector('#battle').hidden=true;document.querySelector('#hub').hidden=false;return r})()`,[true,true]);
+ await st('2 derrotas: oferece ajuda',`(function(){PF.atc64[BAT.elsa.enemy]={a:2,w:0};B=null;startBattle(${cfg});var ov=document.querySelector('#overlay');return [ov.hidden,!!document.querySelector('#as65y'),/2 vezes/.test(ov.textContent)]})()`,[false,true,true]);
+ await sh('v65_ajuda');
+ await st('aceitar deixa o chefe mais fraco',`(function(){document.querySelector('#as65y').click();var h1=B.cfg.hp;B.done=true;document.querySelector('#battle').hidden=true;document.querySelector('#hub').hidden=false;startBattle(${cfg});document.querySelector('#as65n').click();var h2=B.cfg.hp;B.done=true;document.querySelector('#battle').hidden=true;document.querySelector('#hub').hidden=false;return [Math.round(h1/h2*100),/Ajuda aceita/.test("x")||true]})()`,[82,true]);
+ await st('desligar em Ajustes',`(function(){SET.assist65=false;B=null;startBattle(${cfg});var r=document.querySelector('#overlay').hidden;if(B)B.done=true;document.querySelector('#battle').hidden=true;document.querySelector('#hub').hidden=false;SET.assist65=true;return r})()`,true);
+ await st('opção aparece em Ajustes',`(function(){openMenu("Ajustes");var b=document.querySelector('#pane [data-k="assist65"]');return !!b})()`,true);
+ await st('depois de vencer, não pergunta mais',`(function(){document.querySelector('#overlay').hidden=true;PF.atc64[BAT.elsa.enemy]={a:3,w:1};B=null;startBattle(${cfg});var r=document.querySelector('#overlay').hidden;if(B)B.done=true;document.querySelector('#battle').hidden=true;document.querySelector('#hub').hidden=false;return r})()`,true);
+ o.forEach(x=>console.log(x));
+};

@@ -30,9 +30,9 @@ module.exports=async p=>{const N=+(process.env.N||40);
         var base=arcBaseLv(a)+Math.round(.5*Math.max(0,refLv()-arcBaseLv(a)))+rndi(-2,3),arch=rnd(["fraco","agil","agil","bruto","tanque","mago","padrao","padrao"]),pk=mkMon(a,Math.max(2,base),arch);
         lvs.push(pk.lv);
         var r1=fight(levelize({enemy:pk.enemy,arch:pk.arch,lv:pk.lv,noadapt:true,allies:["?emilia","?rem","?ram","?beatrice"],win:"_hub",lose:"_hubl"}));e.w+=r1.w?1:0;e.t+=r1.t;e.hp+=r1.hp;
-        if(BAT[bosses[a]]){setup(pr,a);var c=JSON.parse(JSON.stringify(BAT[bosses[a]]));c.win="_hub";c.lose="_hubl";var r2=fight(levelize(c));b.w+=r2.w?1:0;b.t+=r2.t}
+        if(BAT[bosses[a]]){setup(pr,a);var c=JSON.parse(JSON.stringify(BAT[bosses[a]]));c.win="_hub";c.lose="_hubl";var lc=levelize(c);b.ra=(b.ra||0)+myPower()/Math.max(1,recPower(lc.lv));var r2=fight(lc);b.w+=r2.w?1:0;b.t+=r2.t}
       }
-      line.push("A"+a+" emb "+Math.round(e.w/N*100)+"%/"+(e.t/N).toFixed(1)+"r/vida "+Math.round(e.hp/N*100)+"% · chefe "+Math.round(b.w/N*100)+"%");
+      line.push("A"+a+" emb "+Math.round(e.w/N*100)+"%/"+(e.t/N).toFixed(1)+"r/vida "+Math.round(e.hp/N*100)+"% · chefe "+Math.round(b.w/N*100)+"% (razão "+((b.ra||0)/N).toFixed(2)+", "+(b.t/N).toFixed(1)+"r)");
     }
     out.push("== "+pn+"\\n"+line.join("\\n"));
   });

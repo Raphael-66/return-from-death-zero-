@@ -79,3 +79,10 @@ Referência: a renda mediana do Modo Livre sem fazenda é ~¤ 55/dia.
 - A razão de poder (`myPower()/recPower(lv)`) prevê bem o resultado; os limites do rótulo saíram daí (1,1 / 0,9 / 0,6).
 - Energia é o recurso mais forte: cada +1 por rodada vale cerca de +33% de ações. Toda fonte nova de energia permanente precisa passar pelo robô antes.
 - Metas para os próximos ajustes: emboscadas do jogador normal entre 80 e 95% de vitória; chefes entre 55 e 85% (≈1,2 a 1,8 tentativas). Use os dados reais de `PF.atc64`.
+
+## Chefes calibrados (Atualização 65)
+- Calibrador (não está no CI, é ferramenta): `PROF=normal ARCS=6 MULS=1.1,1.2,1.3 N=12 node tests/harness.js tests/calibrar_chefes.js` (com `CUR=1` mede os valores atuais). Varie `BOSSMUL65[arco]` (vida e golpes) ou, com `ATK=1 BASE=<mul>`, `BOSSATK65[arco]` (só golpes).
+- Valores atuais: `BOSSMUL65={1:.9,2:1.29,3:1.44,4:1.4,5:1.33,6:1.3,7:1.3,8:1.3}`, `BOSSATK65={6:1.24,7:1.62,8:1.4}` (os demais 1).
+- Bônus fixo por carta: até +4 inteiro, acima vale metade (`SOFT65`).
+- Ajuda opcional: −18% de vida e golpes no chefe, oferecida depois de 2 derrotas sem vitória.
+- Ao mudar cartas, árvore ou atributos, rode `tests/v64_dificuldade.js` e confira se os chefes do perfil normal continuam entre 55% e 85%.
