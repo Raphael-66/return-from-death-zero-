@@ -1,9 +1,10 @@
 // Calibrador dos chefes da história (ferramenta, fora do CI). Vitória do robô por arco e perfil.
 // Valores atuais:      CUR=1 PROF=normal N=24 node tests/harness.js tests/calibrar_chefes.js
 // Variar vida+golpes:  PROF=normal ARCS=6 MULS=1.1,1.2,1.3 N=12 node tests/harness.js tests/calibrar_chefes.js
+// Variar o peso do treino (KA66):  K=1 PROF=dedicado ARCS=3 MULS=.4,.6,.8 N=12 node tests/harness.js tests/calibrar_chefes.js
 // Variar só golpes:    ATK=1 BASE=1.3 PROF=normal ARCS=7 MULS=1.4,1.6 N=12 node tests/harness.js tests/calibrar_chefes.js
 module.exports=async p=>{const N=+(process.env.N||12);const MULS=(process.env.MULS||'1,1.3,1.6,1.9,2.2').split(',').map(Number);const ARCS=(process.env.ARCS||'1,2,3,4,5,6,7,8').split(',').map(Number);const PROF=(process.env.PROF||'novato,normal,dedicado').split(',');
- const process_ATK=process.env.ATK||'',process_BASE=+(process.env.BASE||1),process_CUR=process.env.CUR||'';const r=await p.evaluate(([N,MULS,ARCS,PROF,process_ATK,process_BASE,process_CUR])=>{window.__CFG={N,MULS,ARCS,PROF,ATK:!!process_ATK,BASE:process_BASE,CUR:!!process_CUR};return __T(`(function(){
+ const process_ATK=process.env.ATK||'',process_BASE=+(process.env.BASE||1),process_CUR=process.env.CUR||'',process_K=process.env.K||'';const r=await p.evaluate(([N,MULS,ARCS,PROF,process_ATK,process_BASE,process_CUR,process_K])=>{window.__CFG={N,MULS,ARCS,PROF,ATK:!!process_ATK,BASE:process_BASE,CUR:!!process_CUR,K:!!process_K};return __T(`(function(){
   var C=window.__CFG,N=C.N,out=[];renderBattle=function(){};toast=function(){};sfx=function(){};if(typeof vib==="function")vib=function(){};
   function policy(){var g=0;while(!B.done&&g++<20){var T=foeTr(),inc=nextIntent(),need=Math.max(0,inc-B.pblk),best=-1,bv=0;
     for(var i=0;i<B.hand.length;i++){var c=CARDS[B.hand[i]];if(!c||c.c>B.en)continue;var b=bonus(c.o),v=0;
@@ -25,9 +26,9 @@ module.exports=async p=>{const N=+(process.env.N||12);const MULS=(process.env.MU
 
   var bosses={1:"elsa",2:"lobos",3:"baleia",4:"garfiel",5:"regulus",6:"torre",7:"imperio",8:"mortos"};
   C.PROF.forEach(function(pn){out.push("== "+pn);
-    C.ARCS.forEach(function(a){var row=[];C.MULS.forEach(function(m){var keepM=BOSSMUL65[a],keepK=BOSSATK65[a];if(C.CUR){}else if(C.ATK){BOSSATK65[a]=m;BOSSMUL65[a]=C.BASE}else BOSSMUL65[a]=m;var w=0,t=0;
+    C.ARCS.forEach(function(a){var row=[];C.MULS.forEach(function(m){var keepM=BOSSMUL65[a],keepK=BOSSATK65[a];if(C.CUR){}else if(C.K){var keepKA=KA66[a];KA66[a]=m;C._kk=keepKA}else if(C.ATK){BOSSATK65[a]=m;BOSSMUL65[a]=C.BASE}else BOSSMUL65[a]=m;var w=0,t=0;
       for(var i=0;i<N;i++){var pr=PR[pn](a);setup(pr,a);var c=JSON.parse(JSON.stringify(BAT[bosses[a]]));c.win="_hub";c.lose="_hubl";var r2=fight(levelize(c));w+=r2.w?1:0;t+=r2.t}
-      BOSSMUL65[a]=keepM;BOSSATK65[a]=keepK;row.push("×"+m+": "+Math.round(w/N*100)+"%/"+(t/N).toFixed(1)+"r")});out.push("A"+a+"  "+row.join(" | "))})});
-  return out.join("\\n")})()`)},[N,MULS,ARCS,PROF,process_ATK,process_BASE,process_CUR]);
+      BOSSMUL65[a]=keepM;BOSSATK65[a]=keepK;if(C.K)KA66[a]=C._kk;row.push("×"+m+": "+Math.round(w/N*100)+"%/"+(t/N).toFixed(1)+"r")});out.push("A"+a+"  "+row.join(" | "))})});
+  return out.join("\\n")})()`)},[N,MULS,ARCS,PROF,process_ATK,process_BASE,process_CUR,process_K]);
  console.log(r.replace(/\\n/g,"\n"));
 };

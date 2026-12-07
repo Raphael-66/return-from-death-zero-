@@ -86,3 +86,8 @@ Referência: a renda mediana do Modo Livre sem fazenda é ~¤ 55/dia.
 - Bônus fixo por carta: até +4 inteiro, acima vale metade (`SOFT65`).
 - Ajuda opcional: −18% de vida e golpes no chefe, oferecida depois de 2 derrotas sem vitória.
 - Ao mudar cartas, árvore ou atributos, rode `tests/v64_dificuldade.js` e confira se os chefes do perfil normal continuam entre 55% e 85%.
+
+## Chefes e treino (Atualização 66)
+- Os chefes dos arcos acompanham o índice de treino (`trainIdx66` = média dos atributos ÷ nível). Acima de 0,3: golpes ×(1 + KA66·(índice − 0,3)), vida pela raiz.
+- Metas no robô: perfil normal entre 50 e 70% (o Arco 1 pode ser mais fácil); quem treinou muito entre 60 e 75%. Ruído com 30 lutas: ±10%.
+- Valores atuais em `HISTORICO.md` (Atualização 66). Recalibre com `tests/calibrar_chefes.js` (modos `CUR=1`, `MULS`, `ATK=1`, `K=1`).

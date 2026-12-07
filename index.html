@@ -15845,7 +15845,7 @@ var SOFT65=4;
 var _bon65=bonus;
 bonus=function(o){var b=_bon65(o);return b>SOFT65?SOFT65+Math.floor((b-SOFT65)/2):b};
 /* 2) Chefes da história calibrados por arco com o robô (tests/v64_dificuldade.js): o jogador "normal" deve vencer de 55% a 85%. */
-var BOSSMUL65={1:.9,2:1.29,3:1.44,4:1.4,5:1.33,6:1.3,7:1.3,8:1.3},BOSSATK65={1:1,2:1,3:1,4:1,5:1,6:1.24,7:1.62,8:1.4},BOSSARC65={};
+var BOSSMUL65={1:.9,2:1.29,3:1.48,4:1.43,5:1.36,6:1.3,7:1.3,8:1.3},BOSSATK65={1:1,2:1,3:1,4:1,5:1,6:1.24,7:1.67,8:1.4},BOSSARC65={};
 (function(){var m={elsa:1,lobos:2,baleia:3,garfiel:4,regulus:5,torre:6,imperio:7,mortos:8};Object.keys(m).forEach(function(k){if(BAT[k])BOSSARC65[BAT[k].enemy]=m[k]})})();
 var _lvl65=levelize;
 levelize=function(cfg){
@@ -15883,6 +15883,22 @@ paneSet=function(p){_pst65(p);try{var on=SET.assist65!==false,sec=p.querySelecto
   var h='<div class="item'+(on?" got":"")+'" style="margin-top:10px"><div><b>Ajuda opcional nos chefes</b><span>Depois de 2 derrotas seguidas para o mesmo chefe, o jogo oferece uma luta mais leve.</span></div><button class="btn small" data-k="assist65">'+(on?"Ligado":"Desligado")+'</button></div>';
   var t=[].filter.call(p.querySelectorAll("p.sec"),function(x){return /Lutas mais difíceis/.test(x.textContent)})[0];
   if(t)t.insertAdjacentHTML("beforebegin",h);else p.insertAdjacentHTML("beforeend",h)}catch(e){}};
+
+/* ===== Atualização 66: chefes dos arcos difíceis até para quem treina =====
+   Pedido do dono: mesmo quem treina muito precisa suar para vencer os chefes dos arcos.
+   Os chefes da história acompanham o quanto você treinou acima do normal (índice de treino, trainIdx66):
+   golpes ×(1+K66·(índice−0,3)) e vida pela raiz disso. Treinar ainda ajuda, mas nunca vira passeio.
+   As emboscadas e caçadas continuam seguindo só o nível. */
+var KA66={1:1.85,2:1.22,3:.75,4:1,5:1.15,6:.62,7:.7,8:.65},TH66=.3,HPX66=.5;
+/* índice de treino: média dos 5 atributos dividida pelo nível (jogador normal ≈ 0,3; quem treina muito ≈ 0,8) */
+function trainIdx66(){var s=0;["vit","res","pow","int","agi"].forEach(function(k){s+=PF[k]||0});return s/5/Math.max(1,PF.lvl||1)}
+var _lvl66=levelize;
+levelize=function(cfg){
+  var o=_lvl66(cfg);
+  try{if(o&&BOSSARC65[o.enemy]&&!o.p66&&S){o.p66=1;var ti=trainIdx66();
+    if(ti>TH66){var f=1+(KA66[BOSSARC65[o.enemy]]||1)*(ti-TH66),fh=Math.pow(f,HPX66);o.hp=Math.round(o.hp*fh);o.intents=o.intents.map(function(v){return Math.round(v*f)});if(o.i2)o.i2=o.i2.map(function(v){return Math.round(v*f)});o.f66=+f.toFixed(2)}}}catch(e){}
+  return o;
+};
 
 /* tela inicial: Modo Retornos (principal) e Modo Livre, ligados entre si.
    O antigo modo história em slots só aparece para quem ainda tem save nele. */

@@ -622,3 +622,15 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
   - A curva é íngreme: no Arco 6, golpes ×1,22 dão 87% e ×1,26 dão 42%. Mexa nesses números com o calibrador, nunca no olho.
 - **Ajuda opcional** (estilo Celeste): depois de 2 derrotas seguidas para o mesmo chefe sem nenhuma vitória (`PF.atc64`), o jogo pergunta se você quer ajuda. Aceitando, o chefe fica 18% mais fraco naquela luta (`cfg.assist65`). Dá para desligar em Ajustes (`SET.assist65`). O inimigo continua seguindo só o nível.
 - Teste novo: `tests/v65_dificuldade.js` (no CI).
+
+## Atualização 66 — chefes dos arcos difíceis até para quem treina
+- Pedido do dono: deixar o jogo mais difícil, inclusive para quem treina muito, nos chefes dos arcos.
+- **Índice de treino** (`trainIdx66`): média dos 5 atributos dividida pelo nível. O jogador normal fica em ≈ 0,3; quem treina muito, em ≈ 0,8.
+- Acima de 0,3, os **chefes da história** crescem: golpes ×(1 + `KA66[arco]`·(índice − 0,3)) e vida pela raiz disso, para a luta ficar perigosa sem virar esponja. Emboscadas e caçadas continuam seguindo só o nível.
+- Tentativa descartada: adaptar pelo "poder calculado" (`myPower`). Ele não enxerga bem as habilidades da árvore, então derrubava quem treinava no começo e quase não pesava no fim.
+- **Calibração** (`tests/calibrar_chefes.js`, 30 lutas por arco, ruído ≈ ±10%):
+  - perfil normal, Arcos 1–8: 100, 60, 53, 57, 60, 67, 77, 60%;
+  - quem treinou muito: 63, 50–80, 60, 63, 57, 70, 63, 73%.
+  - Valores: `KA66={1:1.85,2:1.22,3:.75,4:1,5:1.15,6:.62,7:.7,8:.65}`, `BOSSMUL65` do Arco 3 para 1,48, do 4 para 1,43 e do 5 para 1,36; `BOSSATK65` do Arco 7 para 1,67.
+- A ajuda opcional depois de 2 derrotas (−18%) continua valendo para todos.
+- O calibrador ganhou o modo `K=1` (varia `KA66`). Teste novo: `tests/v66_mestres.js` (no CI).
