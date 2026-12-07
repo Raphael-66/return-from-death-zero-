@@ -590,3 +590,21 @@ Pergunta da rodada: "O Modo Livre funciona e se mantém legível para quem joga 
 - Cada música tem três voltas: o tema, uma variação com outro instrumento e um respiro.
 - Volume medido igual ao da trilha antiga (RMS ≈ −28 a −31 dBFS no render). As canções do rádio não mudaram. O motor antigo (`H2`/`m2Step`) continua no código, sem uso, como referência.
 - Teste novo: `tests/v63_trilha.js` (render offline de todos os temas, compassos com 8 colcheias, mapeamento dos momentos).
+
+## Atualização 64 — melhorias da avaliação (Barra de Qualidade 3,5/5)
+- **Primeira impressão**:
+  - Um perfil novo (`PF.fr64`, marcado ao criar) não recebe mais os avisos de atualização para veteranos (Constelações novas, Habilidades refeitas, Treino sem teto…).
+  - Os avisos curtos (`toast`) sobem para o topo e não pegam toques quando há escolhas embaixo (cartas do Retornos, batalha, janelas). Antes, "Conquista: O primeiro passo" cobria os botões da primeira carta.
+- **Menu que cresce**: num perfil novo (`PF.tabs64`), as abas Família, Pesca, Mercado, Pedidos, Negócios, Bestiário, Códice e Relíquias só aparecem quando o sistema entra no jogo (`GATE64`, `tabOk64`), com o aviso "Nova aba no Menu". O jogador novo começa com 12 abas em vez de 18. Perfis antigos veem tudo, como antes. Uma aba pedida direto por um botão sempre abre.
+- **Números do topo com nome**: tocar em ↺ ☾ ◆ ¤ mostra o que cada um é (`stInfo64`). Até o primeiro toque, eles ficam sublinhados.
+- **Dificuldade medida** (`tests/v64_dificuldade.js`): robô com 3 perfis (novato, normal com árvore montada, dedicado) contra emboscadas e chefes de cada arco.
+  - A parede nos chefes para quem não investe já existia na versão 57.
+  - Com a árvore, as lutas viravam passeio. A maior culpada era **Reflexos** (+2 de energia = 67% mais ações; sozinha levava o chefe do Arco 5 de 0% para 75%). Ela continua, mas agora o nível 1 dá +1 de energia e o nível 2 dá +1 de energia e +1 carta na mão.
+- **Rótulo de perigo por poder** (`diffLabel`): compara seu poder com o recomendado, não o nível. Calibrado com o robô:
+  - razão ≥ 1,1 venceu 100% → Fácil;
+  - 0,9–1,1 venceu 89% → Equilibrado;
+  - 0,6–0,9 venceu 30–44% → Difícil;
+  - abaixo de 0,6 venceu 9% → Mortal.
+- **Tentativas por luta** (`PF.atc64`): o save guarda tentativas e vitórias contra cada inimigo. Ajustes mostra "Lutas mais difíceis para você", dado real para achar paredes.
+- Aprendizado: as lutas ainda são "tudo ou nada" (a vitória salta de 0% para 100% com poucos pontos de diferença). O próximo passo é ajustar com os dados de `PF.atc64` de quem joga.
+- Testes novos: `tests/v64_primeira.js` (no CI) e `tests/v64_dificuldade.js` (simulação; `N=` controla o número de lutas).

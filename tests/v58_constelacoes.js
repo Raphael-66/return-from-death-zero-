@@ -7,7 +7,7 @@ module.exports=async p=>{const ev=s=>p.evaluate(s2=>__T(s2),s);const o=[];const 
  await st('migração: redistribuir grátis e aviso',`[PF.treeV,PF.freeRe,typeof PF.ms]`,[61,1,"object"]);
  await st('marcos de eco não pagam duas vezes',`(function(){PF.lvl=19;PF.xp=0;PF.pts=0;PF.ms=[];gainXP(xpNeed(19)+1,true);var a=PF.pts;pfEco();return [PF.lvl,a,PF.pts,PF.ms]})()`,[20,3,3,[20]]);
  await st('abre o perfil com o mapa',`(function(){PF.lvl=18;PF.pts=6;PF.tree={};PF.jur=null;PFUI.br="a";PFUI.sel=null;openMenu("Perfil");var m=document.querySelector('#cst58');return [!!m,!!document.querySelector('#pfBr'),!!document.querySelector('#pane > .tree'),m.querySelectorAll('[data-cbr]').length,m.querySelectorAll('svg [data-sn]').length]})()`,[true,false,false,7,7]);
- await st('aviso de novidade aparece uma vez',`(function(){var a=!!document.querySelector('#cst58 .sperk');openMenu("Perfil");return [a,!!document.querySelector('#cst58 .sperk')]})()`,[true,false]);
+ await st('aviso de novidade aparece uma vez (veterano)',`(function(){PF.new58=1;openMenu("Perfil");var a=!!document.querySelector('#cst58 .sperk');openMenu("Perfil");return [a,!!document.querySelector('#cst58 .sperk')]})()`,[true,false]);
  await click('#cst58 [data-sn="xa1"]');await click('#cst58 [data-cb="xa1"]');
  await st('aprende pelo mapa',`[PF.tree.xa1,PF.pts,!!document.querySelector('#cst58 [data-sn="xa1"].own')]`,[1,5,true]);
  await click('#cst58 [data-sn="xa3"]');await click('#cst58 [data-cb="xa3"]');

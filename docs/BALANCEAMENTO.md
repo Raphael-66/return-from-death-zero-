@@ -73,3 +73,9 @@ Referência: a renda mediana do Modo Livre sem fazenda é ~¤ 55/dia.
   
   Árvore, equipamentos, cartas e laços completam a diferença: quem treina pesado passa do recomendado.
 - Sessões perfeitas para chegar a um atributo: 10 → ~10, 25 → ~35, 50 → ~108. Com 4 treinos cheios por dia, 50 num atributo leva umas 4 semanas de jogo.
+
+## Dificuldade medida (Atualização 64)
+- Ferramenta: `N=24 node tests/harness.js tests/v64_dificuldade.js` (emboscadas e chefes por arco, 3 perfis, e vitória por razão de poder).
+- A razão de poder (`myPower()/recPower(lv)`) prevê bem o resultado; os limites do rótulo saíram daí (1,1 / 0,9 / 0,6).
+- Energia é o recurso mais forte: cada +1 por rodada vale cerca de +33% de ações. Toda fonte nova de energia permanente precisa passar pelo robô antes.
+- Metas para os próximos ajustes: emboscadas do jogador normal entre 80 e 95% de vitória; chefes entre 55 e 85% (≈1,2 a 1,8 tentativas). Use os dados reais de `PF.atc64`.
